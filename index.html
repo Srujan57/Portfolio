@@ -98,9 +98,9 @@
           <path class="chalk" d="M140 180Q226 206 255 115"/>
           <path class="chalk" d="M255 115Q336 56 394 115"/>
         </g>
-        <g class="node" data-node="1"><circle class="pulse" cx="140" cy="50" r="13"/><circle class="disc" cx="140" cy="50" r="13"/><text x="140" y="80">Performance</text></g>
-        <g class="node" data-node="2"><circle class="pulse" cx="140" cy="115" r="13"/><circle class="disc" cx="140" cy="115" r="13"/><text x="140" y="145">Contract</text></g>
-        <g class="node" data-node="3"><circle class="pulse" cx="140" cy="180" r="13"/><circle class="disc" cx="140" cy="180" r="13"/><text x="140" y="210">Market history</text></g>
+        <g class="node" data-node="1"><circle class="pulse" cx="140" cy="50" r="13"/><circle class="disc" cx="140" cy="50" r="13"/><text x="140" y="80">Inherent ability</text></g>
+        <g class="node" data-node="2"><circle class="pulse" cx="140" cy="115" r="13"/><circle class="disc" cx="140" cy="115" r="13"/><text x="140" y="145">Club utility</text></g>
+        <g class="node" data-node="3"><circle class="pulse" cx="140" cy="180" r="13"/><circle class="disc" cx="140" cy="180" r="13"/><text x="140" y="210">Market perception</text></g>
         <g class="node avg" data-node="4"><circle class="pulse" cx="255" cy="115" r="14"/><path d="M244 104l22 22M266 104l-22 22"/><text x="255" y="146">Average</text></g>
         <g id="pitch-trail"></g>
         <g class="ball" id="pitch-ball" tabindex="0" role="button" aria-label="Take the shot: flick or press the ball">
@@ -129,42 +129,26 @@
         <p>Newest first. Each role is a pit stop.</p>
       </div>
       <div class="track-tools" id="track-tools" hidden>
-        <div class="seg" role="group" aria-label="Choose the car" id="car-pick">
-          <button type="button" data-car="f1" aria-pressed="true">F1 car</button>
-          <button type="button" data-car="super" aria-pressed="false">Supercar</button>
-        </div>
         <button class="btn btn--small" type="button" id="list-toggle" aria-pressed="false">Show as list</button>
       </div>
-      <div class="track-wrap" id="track-wrap" data-car="f1">
+      <div class="track-wrap" id="track-wrap">
       <div class="car" id="car" aria-hidden="true" hidden>
         <!-- Original F1-style car, top view, nose pointing down the track. No team or brand marks. -->
-        <svg class="car-f1" viewBox="0 0 40 80" width="30" height="60" focusable="false">
-          <g transform="rotate(180 20 40)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round">
-            <rect x="3" y="12" width="7" height="12" rx="2" fill="var(--ink)"/>
-            <rect x="30" y="12" width="7" height="12" rx="2" fill="var(--ink)"/>
-            <rect x="2" y="50" width="8" height="15" rx="2" fill="var(--ink)"/>
-            <rect x="30" y="50" width="8" height="15" rx="2" fill="var(--ink)"/>
-            <path d="M10 18h20M10 57h20" fill="none"/>
-            <rect x="4" y="3" width="32" height="6" rx="1.5" fill="var(--card)"/>
-            <path d="M17 9h6l-.6 19h-4.8z" fill="var(--track)"/>
-            <path d="M14 27h12l3 26H11z" fill="var(--track)"/>
-            <path d="M16 53h8v14h-8z" fill="var(--track)"/>
-            <rect x="6" y="67" width="28" height="7" rx="1.5" fill="var(--card)"/>
-            <ellipse cx="20" cy="38" rx="3.6" ry="5.2" fill="var(--ink)"/>
-            <path d="M14.5 33.5Q20 29 25.5 33.5" fill="none"/>
-          </g>
-        </svg>
-        <!-- Original supercar, top view, nose pointing down the track. No badge. -->
-        <svg class="car-super" viewBox="0 0 40 80" width="30" height="60" focusable="false">
-          <g transform="rotate(180 20 40)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round">
-            <rect x="2" y="14" width="6" height="13" rx="2" fill="var(--ink)"/>
-            <rect x="32" y="14" width="6" height="13" rx="2" fill="var(--ink)"/>
-            <rect x="2" y="52" width="6" height="15" rx="2" fill="var(--ink)"/>
-            <rect x="32" y="52" width="6" height="15" rx="2" fill="var(--ink)"/>
-            <path d="M20 4C29 4 33 14 33 27L34 56C34 68 28 76 20 76S6 68 6 56L7 27C7 14 11 4 20 4Z" fill="var(--pool)"/>
-            <path d="M12.5 29h15l-2 15h-11z" fill="var(--ink)"/>
-            <path d="M14 47h12v13H14z" fill="var(--card)"/>
-            <path d="M20 8v18M8 72h24" fill="none"/>
+        <svg class="car-f1" viewBox="0 0 40 90" width="30" height="68" focusable="false">
+          <g stroke="#f1eee2" stroke-width=".9" stroke-linejoin="round">
+            <rect x="5" y="2" width="30" height="7" rx="1.5" fill="#f5f1e6"/>
+            <rect x="2" y="15" width="8" height="16" rx="2.5" fill="#151a22"/>
+            <rect x="30" y="15" width="8" height="16" rx="2.5" fill="#151a22"/>
+            <rect x="2.5" y="58" width="7" height="14" rx="2.5" fill="#151a22"/>
+            <rect x="30.5" y="58" width="7" height="14" rx="2.5" fill="#151a22"/>
+            <path d="M10 22h20M10 65h20" fill="none" stroke="#151a22" stroke-width="2.2"/>
+            <path d="M16 9h8l1 14 5 6-1 22-4 6h-10l-4-6-1-22 5-6z" fill="#e0452f"/>
+            <path d="M12 38h16l-1 16H13z" fill="#c43723"/>
+            <path d="M18 50h4l1.5 24-3.5 8-3.5-8z" fill="#e0452f"/>
+            <ellipse cx="20" cy="37" rx="3.4" ry="4.6" fill="#151a22"/>
+            <path d="M14.6 32.5Q20 28.5 25.4 32.5" fill="none" stroke="#151a22" stroke-width="1.6"/>
+            <path d="M16 20h8" stroke="#f5f1e6" stroke-width="1.4" fill="none"/>
+            <rect x="4" y="82" width="32" height="6" rx="1.5" fill="#f5f1e6"/>
           </g>
         </svg>
       </div>

@@ -104,9 +104,7 @@ body {
   padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px));
   background-color: var(--paper);
   background-image:
-    radial-gradient(var(--dot) 1px, transparent 1px),
-    radial-gradient(60rem 32rem at 92% -4%, var(--wash-1), transparent 70%),
-    radial-gradient(48rem 30rem at -12% 46%, var(--wash-2), transparent 70%);
+    radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 22px 22px, auto, auto;
   background-repeat: repeat, no-repeat, no-repeat;
   color: var(--ink);
@@ -228,20 +226,12 @@ section { padding-block: 3rem; }
 /* 7. Experience track — rail on the left, cards on the right (the layout is the same
       with or without JavaScript; the car is added on top by js/app.js) */
 .track-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }
-.seg { display: inline-flex; border: var(--edge); border-radius: var(--wob); overflow: hidden; background: var(--card); }
-.seg button {
-  min-height: var(--tap); padding: 0 1rem; font: 1.1rem var(--display); color: var(--ink);
-  background: none; border: 0; cursor: pointer;
-}
-.seg button + button { border-left: var(--edge); }
-.seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .track-wrap { position: relative; }
 .car {
   position: absolute; z-index: 3; top: 0; left: 8px; width: 30px; height: 60px;
   pointer-events: none; will-change: transform; filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.25));
 }
 .car svg { position: absolute; inset: 0; }
-.track-wrap[data-car='f1'] .car-super, .track-wrap[data-car='super'] .car-f1 { display: none; }
 .track-wrap.is-list .car { display: none; }
 .stop.passed::before { background: var(--track); }
 .stop.is-live.passed::before { background: var(--field); }
@@ -518,46 +508,43 @@ section { --accent: var(--pool); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 
-/* 18. The circuit: asphalt road, red/white kerbs, centre line, pit bays, chequered start/finish */
+/* 18. The circuit: a dark road with edge lines and a dashed centre line, one numbered pit bay per role */
+.track-wrap { padding-top: 16px; padding-bottom: 14px; }
 .track { counter-reset: pit; }
 .track::before {
-  content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 34px; border: 0; opacity: 1;
+  content: ''; position: absolute; left: 4px; top: -16px; bottom: -14px; width: 40px; border: 0; opacity: 1;
+  border-radius: 3px;
   background:
-    repeating-linear-gradient(180deg, #f5f1e6 0 12px, var(--track) 12px 24px) 0 0 / 5px 100% no-repeat,
-    repeating-linear-gradient(180deg, #f5f1e6 0 12px, var(--track) 12px 24px) 100% 0 / 5px 100% no-repeat,
-    repeating-linear-gradient(180deg, rgba(245, 241, 230, 0.9) 0 14px, transparent 14px 30px) 50% 0 / 3px 100% no-repeat,
-    linear-gradient(90deg, #1e242c, #2d343e 50%, #1e242c);
+    linear-gradient(#f1eee2, #f1eee2) 3px 0 / 2px 100% no-repeat,
+    linear-gradient(#f1eee2, #f1eee2) calc(100% - 3px) 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(180deg, #f1eee2 0 10px, transparent 10px 22px) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(90deg, #191e26, #262c36 50%, #191e26);
   box-shadow: 0 0 0 2px var(--ink);
 }
-.track-wrap::before, .track-wrap::after {
-  content: ''; position: absolute; left: 6px; width: 34px; height: 17px; z-index: 1;
-  background: conic-gradient(#f5f1e6 25%, #151a22 0 50%, #f5f1e6 0 75%, #151a22 0) 0 0 / 8.5px 8.5px;
+.track-wrap::before, .track-wrap::after { /* chequered start and finish lines */
+  content: ''; position: absolute; left: 4px; width: 40px; height: 10px; z-index: 2;
+  background: conic-gradient(#f5f1e6 25%, #151a22 0 50%, #f5f1e6 0 75%, #151a22 0) 0 0 / 10px 10px;
   box-shadow: 0 0 0 2px var(--ink);
 }
-.track-wrap::before { top: -19px; }
-.track-wrap::after { bottom: -4px; }
+.track-wrap::before { top: 4px; }
+.track-wrap::after { bottom: 4px; }
 .track-wrap.is-list::before, .track-wrap.is-list::after { display: none; }
 .stop { counter-increment: pit; }
-.stop::before {
-  content: 'P' counter(pit); z-index: 2;
-  left: 1px; top: 0.95rem; width: 44px; height: 30px; border-radius: var(--wob);
-  display: grid; place-items: center; font: 1.1rem/1 var(--display); color: var(--ink);
-  background: var(--card); border: var(--edge); box-shadow: 2px 2px 0 var(--ink);
+.stop::before { /* pit bay number, sitting on the road */
+  content: counter(pit); z-index: 2; left: 10px; top: 0.9rem; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font: 1.05rem/1 var(--display); color: #151a22;
+  background: #f5f1e6; border: 2px solid #151a22; box-shadow: none;
 }
-.stop.is-live::before { background: var(--field); color: var(--on-accent); }
-.stop.passed::before { background: var(--track); color: var(--on-accent); }
-.stop.is-live.passed::before { background: var(--field); color: var(--on-accent); }
-.car { z-index: 3; }
-.car svg { transition: transform 0.25s ease; transform-origin: 50% 50%; }
+.stop::after { /* short pit-lane link from the road to the card */
+  content: ''; position: absolute; left: 44px; top: calc(0.9rem + 12px); width: 10px; height: 4px; background: var(--ink); border-radius: 2px;
+}
+.track.is-list .stop::after { display: none; }
+.stop.is-live::before { background: var(--field); color: #151a22; border-color: #151a22; box-shadow: none; }
+.stop.passed::before { background: var(--track); color: #151a22; box-shadow: none; }
+.stop.is-live.passed::before { background: var(--field); }
+.car { z-index: 3; top: 6px; left: 9px; width: 30px; height: 68px; }
+.car svg { transition: transform 0.3s ease; transform-origin: 50% 50%; }
 .car[data-dir='up'] svg { transform: rotate(180deg); }
-.car::before { /* speed streak behind the car, grows with scroll speed */
-  content: ''; position: absolute; left: 50%; top: -34px; width: 6px; height: 40px; margin-left: -3px;
-  border-radius: 6px; background: linear-gradient(transparent, var(--track));
-  opacity: calc(var(--speed, 0) * 0.9); transform: scaleY(calc(0.4 + var(--speed, 0)));
-  transform-origin: 50% 100%;
-}
-.car[data-dir='up']::before { top: auto; bottom: -34px; transform-origin: 50% 0; background: linear-gradient(var(--track), transparent); }
-.track-wrap { padding-top: 2px; }
 
 /* 19. Playbook as a floodlit coach's whiteboard (same night-turf look as the hero) */
 .field {
@@ -654,3 +641,30 @@ footer::before {
 .cricket .six { fill: #ffd34d; stroke: #12163a; stroke-width: 3px; paint-order: stroke; filter: drop-shadow(0 0 8px rgba(255, 211, 77, 0.7)); }
 .cricket svg.cheer .crowd { animation: crowd-cheer 0.4s ease-in-out 4; }
 @keyframes crowd-cheer { 50% { transform: translateY(-3px); } }
+
+/* 23. About: player card and team tags */
+.player { gap: 1.6rem; }
+.id-photo { position: relative; margin: 0; width: min(62%, 15rem); transform: rotate(-2deg); }
+.id-photo img { width: 100%; background: #fff; padding: 8px 8px 26px; border-radius: 3px; border: 2px solid var(--ink); box-shadow: var(--lift); aspect-ratio: 2 / 3; object-fit: cover; }
+.tape { position: absolute; top: -12px; left: 50%; width: 5.2rem; height: 1.5rem; margin-left: -2.6rem; background: rgba(240, 220, 150, 0.85); transform: rotate(3deg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+.jersey {
+  position: absolute; right: -14px; bottom: 14px; width: 3.4rem; height: 3.4rem; display: grid; place-items: center;
+  font: 2.1rem/1 var(--display); color: #fff; background: var(--pool); border: 2px solid var(--ink); border-radius: 50%; box-shadow: 3px 3px 0 var(--ink); transform: rotate(8deg);
+}
+.sheet .kicker { font: 0.8rem var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.2rem; }
+.sheet dl { margin: 1rem 0 0; display: grid; gap: 0; }
+.sheet dl div { display: grid; grid-template-columns: 4.6rem 1fr; align-items: baseline; gap: 0.8rem; padding: 0.55rem 0; border-top: 2px dashed var(--ink); }
+.sheet dt { font: 0.8rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--track); }
+.sheet dd { margin: 0; font-size: 1.15rem; }
+.clubs { list-style: none; padding: 0; display: grid; gap: 1.1rem 0.9rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.clubs li {
+  position: relative; margin: 0; padding: 1.7rem 1rem 0.9rem; background: var(--card); border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
+}
+.clubs li::before { /* the lanyard hole */
+  content: ''; position: absolute; top: 0.55rem; left: 50%; width: 1rem; height: 0.4rem; margin-left: -0.5rem; border-radius: 1rem; background: var(--paper); border: 2px solid var(--ink);
+}
+.clubs li:nth-child(odd) { transform: rotate(-1deg); }
+.clubs li:nth-child(even) { transform: rotate(1.1deg); }
+.clubs strong { display: block; font: 1.3rem var(--display); font-weight: 400; }
+.clubs span { color: var(--muted); font-size: 0.98rem; }
+@media (min-width: 48rem) { .id-photo { width: 100%; } }

@@ -20,7 +20,7 @@
   var START = [40, 115];
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IDLE = 'Flick the ball. It is passed through three models and an equal-weight average.';
-  var DONE = 'Goal. Three models (performance, contract, market history), averaged with equal weights: R² 0.863 (log scale) on the held-out 2024 season.';
+  var DONE = 'Goal. Three models (market perception, inherent ability, club utility), averaged with equal weights: R² 0.863 (log scale) on the held-out 2024 season.';
   var R2 = 0.863;
 
   var pos = START.slice(), busy = false, raf = 0, trail = [], tips = [];

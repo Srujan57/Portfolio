@@ -60,14 +60,14 @@
         <article class="card play" id="play-transferiq" data-play="route">
           <h3>TransferIQ</h3>
           <p class="facts">Soccer player valuation · team of 3 · Python, scikit-learn, pandas, Streamlit</p>
-          <svg class="field" viewBox="0 0 320 170" role="img" aria-label="Play diagram: three models (performance, contract, market history) feed an equal-weight average that produces a player value.">
-            <path class="r" data-to="tq-avg" d="M52 36Q104 34 152 80"/>
-            <path class="r" data-to="tq-avg" d="M52 85 L152 85"/>
-            <path class="r" data-to="tq-avg" d="M52 134Q104 136 152 90"/>
+          <svg class="field" viewBox="0 0 320 170" role="img" aria-label="Play diagram: three models (market perception, inherent ability, club utility) feed an equal-weight average that produces a player value.">
+            <path class="r" data-to="tq-avg" d="M70 36Q112 34 152 80"/>
+            <path class="r" data-to="tq-avg" d="M70 85 L152 85"/>
+            <path class="r" data-to="tq-avg" d="M70 134Q112 136 152 90"/>
             <path class="r" data-to="tq-val" d="M178 85 L267 85"/>
-            <g class="pn"><circle cx="40" cy="35" r="12"/><text x="40" y="60">Performance</text></g>
-            <g class="pn"><circle cx="40" cy="85" r="12"/><text x="40" y="110">Contract</text></g>
-            <g class="pn"><circle cx="40" cy="135" r="12"/><text x="40" y="160">Market history</text></g>
+            <g class="pn"><circle cx="56" cy="35" r="12"/><text x="56" y="60">Inherent ability</text></g>
+            <g class="pn"><circle cx="56" cy="85" r="12"/><text x="56" y="110">Club utility</text></g>
+            <g class="pn"><circle cx="56" cy="135" r="12"/><text x="56" y="160">Market perception</text></g>
             <g class="pn x" id="tq-avg"><path d="M153 73l24 24M177 73l-24 24"/><text x="165" y="116">Average</text></g>
             <g class="pn" id="tq-val"><circle cx="280" cy="85" r="12"/><text x="280" y="110">Value</text></g>
             <text class="reveal" x="280" y="62">R² 0.863</text>
@@ -79,7 +79,8 @@
             <a class="btn btn--small" href="https://github.com/Srujan57/TransferIQ" rel="noopener">GitHub</a>
           </div>
           <ul>
-            <li>Three HistGradientBoosting models on performance, contract and market-history features, combined by equal-weight averaging.</li>
+            <li>Three HistGradientBoosting models, each looking at a different side of value: <strong>market perception</strong> (prestige, league, transfer history), <strong>inherent ability</strong> (position-specific talent) and <strong>club utility</strong> (playing time, reliability, contract leverage). Averaged with equal weights.</li>
+            <li>No prior-season market values as inputs, so a prediction only uses the current season's performance and profile.</li>
             <li><strong>R² 0.863 (log scale)</strong> on the held-out 2024 season. Tied for first at BDAA's Research Gala.</li>
             <li>11,000+ player-season records for 3,900+ players across the Big 5 European leagues. Streamlit dashboard with player search and undervalued/overvalued views.</li>
           </ul>
@@ -145,8 +146,9 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-head"><h2>The bench</h2><p>More projects.</p></div>
+      <div class="sec-head"><h2>The bench</h2><p>Smaller and older projects.</p></div>
       <ul class="bench">
+        <li class="card"><h3>Piano rig (Hackathoners)</h3><p>Team project: a camera tracks the player's body, a Raspberry Pi Pico drives servos that press real piano keys, and the rig adapts to the player (reach, strength, tremor). Comes with a web UI and voice control.</p><a href="https://github.com/Srujan57/Hackathoners" rel="noopener">GitHub</a></li>
         <li class="card"><h3>Byte the Bait</h3><p>Research on technical and legislative responses to phishing. Produced public, legislative and industry reports with a multidisciplinary team.</p></li>
         <li class="card"><h3>Tile Wars</h3><p>Java strategy game where players compete for board dominance with directional tiles and special abilities.</p><a href="https://github.com/Srujan57/Tile-Wars" rel="noopener">GitHub</a></li>
         <li class="card"><h3>Subway Cars</h3><p>JavaScript arcade game on HTML5 Canvas: obstacles, coins, power-ups and real-time collision logic.</p><a href="https://github.com/Srujan57/Subway-Cars" rel="noopener">GitHub</a></li>
