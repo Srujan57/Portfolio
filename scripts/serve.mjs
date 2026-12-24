@@ -9,14 +9,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
+import { include } from './shipped.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const lan = process.argv.includes('--lan');
 const port = Number(process.env.PORT) || 5173;
 
 // Never serve .git, scripts, config, dotfiles, or anything outside the site itself.
-const shipped = new Set(['index.html', 'projects.html', 'about.html', '404.html', 'css', 'js', 'img', 'fonts', 'data',
-  'favicon.ico', 'icon.svg', 'icon.png', 'robots.txt', 'sitemap.xml', 'site.webmanifest']);
+const shipped = new Set(include.map((p) => p.split('/')[0]));
 
 let securityHeaders = {};
 try {
@@ -36,9 +36,9 @@ const types = {
   '.webmanifest': 'application/manifest+json', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml',
 };
 
-async function notFound(res) {
+async function notFound(res, method) {
   res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', ...securityHeaders });
-  res.end(await readFile(join(root, '404.html')).catch(() => 'Not found'));
+  res.end(method === 'HEAD' ? undefined : await readFile(join(root, '404.html')).catch(() => 'Not found'));
 }
 
 createServer(async (req, res) => {
@@ -48,13 +48,13 @@ createServer(async (req, res) => {
     if (path.endsWith('/')) path += 'index.html';
     const file = normalize(join(root, path));
     const top = file.slice(root.length + 1).split(sep)[0];
-    if (!file.startsWith(root + sep) || !shipped.has(top)) return notFound(res);
+    if (!file.startsWith(root + sep) || !shipped.has(top)) return notFound(res, req.method);
     const info = await stat(file);
-    if (!info.isFile()) return notFound(res);
+    if (!info.isFile()) return notFound(res, req.method);
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store', ...securityHeaders });
     res.end(req.method === 'HEAD' ? undefined : await readFile(file));
   } catch {
-    notFound(res);
+    notFound(res, req.method);
   }
 }).listen(port, lan ? '0.0.0.0' : '127.0.0.1', () => {
   console.log(`http://localhost:${port}`);

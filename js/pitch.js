@@ -91,7 +91,7 @@
 
   function run() {
     if (busy) return;
-    if (svg.classList.contains('scored')) { wipe(); } else { wipe(); }
+    wipe();
     busy = true; svg.classList.remove('idle'); svg.classList.add('going');
     if (reduce) { finish(true); return; }
 
