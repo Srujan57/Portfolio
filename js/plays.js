@@ -81,88 +81,72 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-play="route"]'), setupRoute);
 
-  // ── CASCADE: shock ripple from saved results ────────────────────────────
+  // ── CASCADE: one shock, three biggest ripples, from saved results ──────
+  // Kept deliberately simple: the hit asset sits in the middle, the model's three biggest
+  // spillovers light up with a line and a ripple, and everything else stays quiet.
   var card = document.getElementById('play-cascade');
   if (!card) return;
   var svg = document.getElementById('cascade-svg');
-  var picker = document.getElementById('cascade-events');
   var note = document.getElementById('cascade-note');
   var btn = card.querySelector('.run');
-  var ORDER = ['SPY', 'EEM', 'HYG', 'LQD', 'TLT', 'GLD', 'USO', 'DXY', 'ETH', 'BTC'];
+  var next = document.getElementById('cascade-next');
+  var NAMES = { SPY: 'Stocks', EEM: 'Emerging mkts', HYG: 'Junk bonds', LQD: 'Corp. bonds', TLT: 'Treasuries', GLD: 'Gold', USO: 'Oil', DXY: 'Dollar', ETH: 'Ether', BTC: 'Bitcoin' };
 
   fetch('data/cascade.json').then(function (r) { return r.json(); }).then(function (data) {
-    var pos = {}, assets = ORDER.filter(function (a) { return data.assets.indexOf(a) > -1; });
-    assets.forEach(function (a, i) {
-      var ang = -Math.PI / 2 + (i / assets.length) * 2 * Math.PI;
-      pos[a] = { x: 160 + 118 * Math.cos(ang), y: 120 + 80 * Math.sin(ang) };
-    });
-    var gEdges = el('g', { 'class': 'edges' }, svg);
-    var gRings = el('g', { 'class': 'rings' }, svg);
-    var gNodes = el('g', {}, svg);
-    var nodeEl = {};
-    assets.forEach(function (a) {
-      var g = el('g', { 'class': 'pn' }, gNodes);
-      el('circle', { cx: pos[a].x, cy: pos[a].y, r: 14 }, g);
-      var t = el('text', { x: pos[a].x, y: pos[a].y + 3.5, 'class': 'in' }, g);
-      t.textContent = a;
-      nodeEl[a] = g;
-    });
-
-    var current = 0, busy = false, raf = 0, edgeEl = {};
+    var assets = data.assets.slice(), current = 0, busy = false, raf = 0;
+    var gLines = el('g', {}, svg), gRings = el('g', {}, svg), gNodes = el('g', {}, svg);
+    var CX = 160, CY = 118, nodeEl = {}, pos = {}, lineEl = {};
     function pct(x) { return (x < 0 ? '−' : '+') + Math.abs(x * 100).toFixed(1) + '%'; }
-    function describe(e) { return e.name + ' (' + e.date + '): a shock of ' + pct(e.shock) + ' hits ' + e.source + '.'; }
+    function top3(e) { return Object.keys(e.spillover).filter(function (a) { return a !== e.source; }).sort(function (x, y) { return e.spillover[y] - e.spillover[x]; }).slice(0, 3); }
+    function names(list) { return list.map(function (a) { return NAMES[a] || a; }).join(', '); }
 
-    function select(i) {
-      cancelAnimationFrame(raf); busy = false;
-      current = i;
-      var e = data.events[i];
-      Array.prototype.forEach.call(picker.querySelectorAll('button'), function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
-      gEdges.textContent = ''; gRings.textContent = ''; edgeEl = {};
-      assets.forEach(function (a) { nodeEl[a].classList.remove('on', 'src'); nodeEl[a].querySelector('circle').setAttribute('r', 14); });
-      assets.forEach(function (a) {
-        if (a === e.source) return;
-        edgeEl[a] = el('line', { x1: pos[e.source].x, y1: pos[e.source].y, x2: pos[a].x, y2: pos[a].y, 'class': 'r' }, gEdges);
+    function layout(e) { // source in the middle, the other nine around it
+      var others = assets.filter(function (a) { return a !== e.source; });
+      pos[e.source] = { x: CX, y: CY };
+      others.forEach(function (a, i) {
+        var ang = -Math.PI / 2 + (i / others.length) * 2 * Math.PI;
+        pos[a] = { x: CX + 120 * Math.cos(ang), y: CY + 78 * Math.sin(ang) };
       });
-      nodeEl[e.source].classList.add('src');
-      note.textContent = describe(e) + ' Press Run play.';
+    }
+    function select(i) {
+      cancelAnimationFrame(raf); busy = false; current = i;
+      var e = data.events[i];
+      layout(e);
+      gLines.textContent = ''; gRings.textContent = ''; gNodes.textContent = ''; lineEl = {}; nodeEl = {};
+      assets.forEach(function (a) {
+        var g = el('g', { 'class': 'pn' + (a === e.source ? ' src' : '') }, gNodes);
+        el('circle', { cx: pos[a].x, cy: pos[a].y, r: a === e.source ? 14 : 8 }, g);
+        var dy = a === e.source ? 28 : (pos[a].y < CY ? -21 : 29);
+        var t = el('text', { x: pos[a].x, y: pos[a].y + dy, 'class': 'lbl' }, g);
+        t.textContent = NAMES[a] || a;
+        nodeEl[a] = g;
+      });
+      top3(e).forEach(function (a) { lineEl[a] = el('line', { x1: pos[e.source].x, y1: pos[e.source].y, x2: pos[a].x, y2: pos[a].y, 'class': 'r' }, gLines); });
+      note.textContent = e.name + ' (' + e.date + '): a shock of ' + pct(e.shock) + ' hits ' + (NAMES[e.source] || e.source) + '. Press Run play to see who feels it most.';
       btn.textContent = 'Run play';
     }
-
-    function finalSize(e, a) {
-      var max = Math.max.apply(null, Object.keys(e.spillover).map(function (k) { return e.spillover[k]; }));
-      return e.spillover[a] / max;
-    }
+    function size(e, a) { var m = Math.max.apply(null, top3(e).map(function (k) { return e.spillover[k]; })); return e.spillover[a] / m; }
     function finish(e) {
-      assets.forEach(function (a) {
-        if (a === e.source) return;
-        nodeEl[a].classList.add('on');
-        nodeEl[a].querySelector('circle').setAttribute('r', 14 + 6 * finalSize(e, a));
-        edgeEl[a].classList.add('lit');
+      var t3 = top3(e);
+      t3.forEach(function (a) {
+        nodeEl[a].classList.add('on'); nodeEl[a].querySelector('circle').setAttribute('r', 9 + 7 * size(e, a));
+        lineEl[a].classList.add('lit'); lineEl[a].style.strokeDasharray = ''; lineEl[a].style.strokeDashoffset = '';
       });
       nodeEl[e.source].classList.add('on');
-      var top = Object.keys(e.spillover).sort(function (x, y) { return e.spillover[y] - e.spillover[x]; }).slice(0, 3);
-      note.textContent = describe(e) + ' Largest modelled spillover: ' + top.join(', ') + '.';
-      btn.textContent = 'Run again';
-      busy = false;
+      note.textContent = e.name + ': the model says the biggest ripples reach ' + names(t3) + '. Bigger circle = bigger spillover.';
+      btn.textContent = 'Run again'; if (next) next.hidden = false; busy = false;
     }
-
     function run() {
       if (busy) return;
       select(current);
       var e = data.events[current];
       if (reduce) { finish(e); return; }
       busy = true;
-      var targets = Object.keys(e.spillover).sort(function (x, y) { return e.spillover[y] - e.spillover[x]; });
-      var t0 = performance.now(), RING = 900, STEP = 230, last = 400 + targets.length * STEP + RING;
-      var rings = [];
-      function ring(a, delay, maxR) {
-        rings.push({ a: a, delay: delay, maxR: maxR, node: el('circle', { cx: pos[a].x, cy: pos[a].y, r: 14, 'class': 'ring' }, gRings) });
-      }
-      ring(e.source, 0, 30);
-      targets.forEach(function (a, i) {
-        ring(a, 400 + i * STEP, 8 + 22 * finalSize(e, a));
-        var ed = edgeEl[a], len = ed.getTotalLength();
-        ed.style.strokeDasharray = len + ' ' + len; ed.style.strokeDashoffset = len;
+      var t3 = top3(e), t0 = performance.now(), RING = 900, STEP = 420, last = 500 + t3.length * STEP + RING, rings = [];
+      rings.push({ a: e.source, delay: 0, maxR: 26, node: el('circle', { cx: CX, cy: CY, r: 14, 'class': 'ring' }, gRings) });
+      t3.forEach(function (a, i) {
+        rings.push({ a: a, delay: 500 + i * STEP, maxR: 6 + 10 * size(e, a), node: el('circle', { cx: pos[a].x, cy: pos[a].y, r: 8, 'class': 'ring' }, gRings) });
+        var ed = lineEl[a], len = ed.getTotalLength(); ed.style.strokeDasharray = len + ' ' + len; ed.style.strokeDashoffset = len;
       });
       nodeEl[e.source].classList.add('on');
       (function frame(now) {
@@ -170,12 +154,11 @@
         rings.forEach(function (r) {
           var p = Math.min(Math.max((t - r.delay) / RING, 0), 1);
           if (p <= 0) { r.node.setAttribute('opacity', 0); return; }
-          r.node.setAttribute('r', 14 + r.maxR * p);
+          r.node.setAttribute('r', (r.a === e.source ? 14 : 8) + r.maxR * p);
           r.node.setAttribute('opacity', (0.8 * (1 - p)).toFixed(2));
           if (r.a !== e.source) {
-            var ed = edgeEl[r.a];
-            ed.classList.add('lit');
-            ed.style.strokeDashoffset = ed.getTotalLength() * (1 - Math.min(p * 2.5, 1));
+            lineEl[r.a].classList.add('lit');
+            lineEl[r.a].style.strokeDashoffset = lineEl[r.a].getTotalLength() * (1 - Math.min(p * 2.5, 1));
             if (p > 0.35) nodeEl[r.a].classList.add('on');
           }
         });
@@ -183,15 +166,10 @@
       })(t0);
     }
 
-    data.events.forEach(function (e, i) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = e.name; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { select(i); });
-      picker.appendChild(b);
-    });
-    picker.hidden = false;
-    btn.hidden = false;
-    btn.addEventListener('click', run);
+    btn.hidden = false; btn.addEventListener('click', run);
+    if (next) {
+      next.addEventListener('click', function () { if (busy) return; current = (current + 1) % data.events.length; run(); });
+    }
     select(0);
   }).catch(function () {
     note.textContent = 'The saved CASCADE results could not be loaded.';

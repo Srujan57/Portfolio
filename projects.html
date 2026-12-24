@@ -91,19 +91,19 @@
         <!-- CASCADE: the ripple is drawn from the saved results in data/cascade.json -->
         <article class="card play" id="play-cascade" data-play="cascade">
           <div class="play-art">
-            <svg class="field" id="cascade-svg" viewBox="0 0 320 230" role="img" aria-label="Network of 10 assets. A shock hits one asset and rings spread to the others, sized by the model's saved spillover output.">
+            <svg class="field" id="cascade-svg" viewBox="0 0 320 236" role="img" aria-label="A market shock hits one asset in the middle. The three assets the model says feel it most light up, and a bigger circle means a bigger spillover.">
           </svg>
             <div class="btn-row">
             <button class="btn btn--small run" type="button" hidden>Run play</button>
+            <button class="btn btn--small" type="button" id="cascade-next" hidden>Try another shock</button>
             <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" rel="noopener">GitHub</a>
           </div>
-            <div class="events" id="cascade-events" role="group" aria-label="Choose a market shock" hidden></div>
             <p class="note" id="cascade-note">Press Run play to send a past market shock through the network.</p>
           </div>
           <div class="play-text">
             <h3>CASCADE</h3>
             <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
-            <p class="lead">Forecasts asset returns and how shocks spread across 10 assets (2015–2024), benchmarked against 3 baselines (VAR, rolling correlation, static graph) with significance tests.</p>
+            <p class="lead">When one market gets hit, which others feel it? A graph neural network learns how 10 assets (2015–2024) pass shocks to each other, and is tested against 3 simpler baselines.</p>
             <details>
               <summary>How it did against the baselines</summary>
               <ul class="honest">

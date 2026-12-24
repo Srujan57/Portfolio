@@ -684,3 +684,12 @@ footer::before {
 .bag .card h3 { font-size: 1.15rem; margin: 0 0 0.15rem; }
 .bag .card p { margin: 0; color: var(--muted); }
 @media (min-width: 760px) { .bag .card { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; } }
+
+/* 25. CASCADE kept simple: quiet nodes, three lit ripples */
+#cascade-svg .pn circle { fill: #12301c; }
+#cascade-svg .pn.on circle { fill: #38b6f2; }
+#cascade-svg .pn.src circle { fill: #ff8a75; stroke: #f1eee2; stroke-width: 3; }
+#cascade-svg text.lbl { font: 11px var(--display); }
+#cascade-svg .pn.on text.lbl { font-size: 12.5px; }
+#cascade-svg .r { stroke-dasharray: none; opacity: 0; }
+#cascade-svg .r.lit { opacity: 0.95; stroke-width: 3; }
