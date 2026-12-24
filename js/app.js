@@ -1,77 +1,55 @@
-/**
- * Srujan Shedimane — Portfolio JS
- * Theme persistence, navbar scroll, tag cycling, project filter
- */
+/* Srujan Shedimane — portfolio. Plain script, no build step.
+   Everything here is an enhancement: the pages are complete without it. */
+(function () {
+  'use strict';
 
-const init = () => {
-  const themeBtn = document.getElementById('theme-toggle');
-  const body     = document.body;
-  const nav      = document.getElementById('main-nav');
+  var root = document.documentElement;
 
-  if (!themeBtn) { setTimeout(init, 80); return; }
-
-  // ── Theme ──────────────────────────────────────────────────
-  // Ensure correct class on load (set in inline script but normalize here)
-  const saved = localStorage.getItem('portfolio-theme') || 'dark';
-  body.classList.remove('light-mode', 'dark-mode');
-  body.classList.add(saved === 'light' ? 'light-mode' : 'dark-mode');
-
-  themeBtn.onclick = () => {
-    const isLight = body.classList.contains('light-mode');
-    body.classList.toggle('light-mode', !isLight);
-    body.classList.toggle('dark-mode', isLight);
-    localStorage.setItem('portfolio-theme', isLight ? 'dark' : 'light');
-  };
-
-  // ── Navbar scroll ──────────────────────────────────────────
-  const onScroll = () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // ── Hero tag cycling ───────────────────────────────────────
-  const cycle = document.getElementById('tagCycle');
-  if (cycle) {
-    const words = ['AI systems', 'ML models', 'RAG pipelines', 'full-stack apps'];
-    let i = 0;
-    setInterval(() => {
-      cycle.style.opacity = '0';
-      cycle.style.transform = 'translateY(6px)';
-      cycle.style.transition = 'opacity 0.3s, transform 0.3s';
-      setTimeout(() => {
-        i = (i + 1) % words.length;
-        cycle.textContent = words[i];
-        cycle.style.opacity = '1';
-        cycle.style.transform = 'translateY(0)';
-      }, 320);
-    }, 2400);
+  // ── Theme: follows the system until the visitor picks one ───────────────
+  var themeBtn = document.getElementById('theme-toggle');
+  function isDark() {
+    var set = root.dataset.theme;
+    if (set) return set === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+    });
   }
 
-  // ── Project filter (projects.html) ────────────────────────
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projCards  = document.querySelectorAll('.projects-grid .proj-card');
+  // ── Footer year ─────────────────────────────────────────────────────────
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  // ── Experience: date-aware label for a role that has not started yet ────
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var timed = document.querySelector('[data-start][data-end]');
+  if (timed) {
+    var label = timed.querySelector('[data-when]');
+    var start = new Date(timed.dataset.start + 'T00:00:00');
+    var end = new Date(timed.dataset.end + 'T23:59:59');
+    var now = new Date();
+    var text;
+    if (now < start) text = 'Starts ' + MONTHS[start.getMonth()] + ' ' + start.getFullYear();
+    else if (now <= end) text = MONTHS[start.getMonth()] + ' ' + start.getFullYear() + ' – Present';
+    else text = MONTHS[start.getMonth()] + ' – ' + MONTHS[end.getMonth()] + ' ' + end.getFullYear();
+    if (label) label.textContent = text;
+    timed.classList.toggle('is-live', now >= start && now <= end);
+  }
 
-      const f = btn.dataset.filter;
-      projCards.forEach(card => {
-        const cat = (card.dataset.cat || '').toLowerCase();
-        const show = f === 'all' || cat.includes(f);
-        card.style.opacity    = show ? '1' : '0.2';
-        card.style.transform  = show ? '' : 'scale(0.97)';
-        card.style.pointerEvents = show ? '' : 'none';
-        card.style.transition = 'opacity 0.25s, transform 0.25s';
-      });
+  // ── Experience: "show as list" ──────────────────────────────────────────
+  var track = document.getElementById('track');
+  var tools = document.getElementById('track-tools');
+  var listBtn = document.getElementById('list-toggle');
+  if (track && tools && listBtn) {
+    tools.hidden = false;
+    listBtn.addEventListener('click', function () {
+      var on = track.classList.toggle('is-list');
+      listBtn.setAttribute('aria-pressed', String(on));
+      listBtn.textContent = on ? 'Show as track' : 'Show as list';
     });
-  });
-};
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+  }
+})();
