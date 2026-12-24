@@ -347,29 +347,54 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
 }
 @media print { .tabs, .topbar .tools { display: none; } body { background: #fff; padding: 0; } }
 
-/* 14. Home hero pitch (TransferIQ) */
+/* 14. Home hero: night-match tactics board (TransferIQ) */
 .pitch-fig { margin: 2rem 0 0 max(1rem, calc((100% - 62rem) / 2)); padding: 0; width: min(100% - 2rem, 42rem); }
 .pitch {
   width: 100%; height: auto; touch-action: pan-y; /* vertical scrolling always works */
-  background: var(--tint-field);
-  border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
+  background: #1c4a2d; border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
+  user-select: none; -webkit-user-select: none;
 }
-.pitch .lines { stroke: var(--field); stroke-width: 2; }
-.pitch .goal rect { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
-.pitch .goal path { stroke: var(--ink); stroke-width: 1; opacity: 0.5; }
-.pitch .route path { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 6; stroke-linecap: round; opacity: 0.7; }
-.pitch .node circle { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; transition: fill 0.2s; }
-.pitch .node path { stroke: var(--track); stroke-width: 5; stroke-linecap: round; transition: stroke 0.2s; }
-.pitch .node text { fill: var(--ink); font: 14px var(--display); text-anchor: middle; }
-.pitch .node.hit circle { fill: var(--pool); }
-.pitch .node.hit path { stroke: var(--field); }
+.pitch .lines { stroke: #f1eee2; stroke-width: 2; opacity: 0.8; stroke-linecap: round; }
+.pitch .crowd-mates circle { fill: #7fd3ff; opacity: 0.32; }
+.pitch .rivals path { stroke: #ff8a75; stroke-width: 3; stroke-linecap: round; opacity: 0.4; }
+.pitch .goal-net path { stroke: #f1eee2; stroke-width: 1; opacity: 0.55; }
+.pitch .goal-net .posts { fill: rgba(255, 255, 255, 0.12); stroke: #f1eee2; stroke-width: 2.5; opacity: 1; }
+.pitch .chalk { stroke: #f1eee2; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 3 7; opacity: 0.55; }
+.pitch .chalk.drawn { stroke-dasharray: none; opacity: 0.95; filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55)); }
+.pitch .tip { fill: #f1eee2; }
+.pitch .node .disc { fill: #12301c; stroke: #f1eee2; stroke-width: 2.6; transition: fill 0.25s; }
+.pitch .node path { stroke: #ff8a75; stroke-width: 5; stroke-linecap: round; transition: stroke 0.25s; }
+.pitch .node text {
+  fill: #fff; font: 14px var(--display); text-anchor: middle;
+  paint-order: stroke; stroke: #12301c; stroke-width: 3.5px; stroke-linejoin: round;
+}
+.pitch .node.hit .disc { fill: #38b6f2; }
+.pitch .node.hit path { stroke: #6cf08f; }
+.pitch .pulse { fill: none; stroke: #9be3ff; stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pitch .node.hit .pulse { animation: pitch-pulse 0.85s ease-out; }
+@keyframes pitch-pulse { from { opacity: 0.95; transform: scale(1); } to { opacity: 0; transform: scale(2.7); } }
+.pitch .trail { fill: #fff; }
 .pitch .ball { cursor: grab; }
 .pitch .ball.grab { cursor: grabbing; }
 .pitch .hit-area { fill: transparent; }
-.pitch .ball-body { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; }
-.pitch .ball-seam { fill: var(--ink); }
-.pitch .ball:focus-visible .ball-body { stroke: var(--pool); stroke-width: 4; }
-.pitch.scored .goal rect { fill: var(--gold); }
+.pitch .ball-shadow { fill: #000; opacity: 0.3; }
+.pitch .ball-body { fill: #fff; stroke: #12301c; stroke-width: 2.4; }
+.pitch .ball-seam { fill: #12301c; }
+.pitch .hint { fill: none; stroke: #fff; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pitch.idle:not(.offscreen) .hint { animation: pitch-hint 1.8s ease-out infinite; }
+@keyframes pitch-hint { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
+.pitch .ball:focus { outline: none; }
+.pitch .ball:focus-visible .ball-body { stroke: #38b6f2; stroke-width: 4; }
+.pitch .r2 { fill: #fff; font: 22px var(--display); paint-order: stroke; stroke: #12301c; stroke-width: 4px; opacity: 0.35; transition: opacity 0.3s; }
+.pitch.scored .r2 { opacity: 1; }
+.pitch .goal-stamp {
+  fill: #ffd34d; stroke: #12301c; stroke-width: 4px; paint-order: stroke; font: 38px var(--display);
+  opacity: 0; transform-box: fill-box; transform-origin: center; transform: rotate(-8deg) scale(0.4);
+}
+.pitch.scored .goal-stamp { animation: pitch-stamp 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; }
+@keyframes pitch-stamp { to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+.pitch.scored .goal-net { animation: pitch-net 0.5s ease-out; transform-box: fill-box; transform-origin: left center; }
+@keyframes pitch-net { 30% { transform: scaleX(1.5); } 60% { transform: scaleX(0.92); } 100% { transform: scaleX(1); } }
 .pitch-fig figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.9rem; color: var(--muted); }
 .pitch-fig figcaption strong { color: var(--ink); font: 1.3rem var(--display); font-weight: 400; }
 .pitch-fig figcaption span { flex: 1 1 16rem; }
@@ -490,3 +515,140 @@ section { --accent: var(--pool); }
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* 18. The circuit: asphalt road, red/white kerbs, centre line, pit bays, chequered start/finish */
+.track { counter-reset: pit; }
+.track::before {
+  content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 34px; border: 0; opacity: 1;
+  background:
+    repeating-linear-gradient(180deg, #f5f1e6 0 12px, var(--track) 12px 24px) 0 0 / 5px 100% no-repeat,
+    repeating-linear-gradient(180deg, #f5f1e6 0 12px, var(--track) 12px 24px) 100% 0 / 5px 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(245, 241, 230, 0.9) 0 14px, transparent 14px 30px) 50% 0 / 3px 100% no-repeat,
+    linear-gradient(90deg, #1e242c, #2d343e 50%, #1e242c);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.track-wrap::before, .track-wrap::after {
+  content: ''; position: absolute; left: 6px; width: 34px; height: 17px; z-index: 1;
+  background: conic-gradient(#f5f1e6 25%, #151a22 0 50%, #f5f1e6 0 75%, #151a22 0) 0 0 / 8.5px 8.5px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.track-wrap::before { top: -19px; }
+.track-wrap::after { bottom: -4px; }
+.track-wrap.is-list::before, .track-wrap.is-list::after { display: none; }
+.stop { counter-increment: pit; }
+.stop::before {
+  content: 'P' counter(pit); z-index: 2;
+  left: 1px; top: 0.95rem; width: 44px; height: 30px; border-radius: var(--wob);
+  display: grid; place-items: center; font: 1.1rem/1 var(--display); color: var(--ink);
+  background: var(--card); border: var(--edge); box-shadow: 2px 2px 0 var(--ink);
+}
+.stop.is-live::before { background: var(--field); color: var(--on-accent); }
+.stop.passed::before { background: var(--track); color: var(--on-accent); }
+.stop.is-live.passed::before { background: var(--field); color: var(--on-accent); }
+.car { z-index: 3; }
+.car svg { transition: transform 0.25s ease; transform-origin: 50% 50%; }
+.car[data-dir='up'] svg { transform: rotate(180deg); }
+.car::before { /* speed streak behind the car, grows with scroll speed */
+  content: ''; position: absolute; left: 50%; top: -34px; width: 6px; height: 40px; margin-left: -3px;
+  border-radius: 6px; background: linear-gradient(transparent, var(--track));
+  opacity: calc(var(--speed, 0) * 0.9); transform: scaleY(calc(0.4 + var(--speed, 0)));
+  transform-origin: 50% 100%;
+}
+.car[data-dir='up']::before { top: auto; bottom: -34px; transform-origin: 50% 0; background: linear-gradient(var(--track), transparent); }
+.track-wrap { padding-top: 2px; }
+
+/* 19. Playbook as a floodlit coach's whiteboard (same night-turf look as the hero) */
+.field {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 10%, transparent 10% 20%),
+    linear-gradient(#2f7045, #1c4a2d);
+  border: var(--edge);
+}
+.field .sideline { fill: none; stroke: #f1eee2; stroke-width: 2; opacity: 0.55; }
+.field .hash { stroke: #f1eee2; stroke-width: 1.5; opacity: 0.28; }
+.field .r { stroke: #f1eee2; opacity: 0.5; stroke-width: 2.4; }
+.field .r.lit { opacity: 0.95; stroke-width: 2.8; filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.55)); }
+.field .tip { fill: #f1eee2; opacity: 0; transition: opacity 0.2s; }
+.field .r.lit + .tip { opacity: 0.95; }
+.field .pn circle { fill: #12301c; stroke: #f1eee2; }
+.field .pn.on circle { fill: #38b6f2; }
+.field .pn.src circle { stroke: #ff8a75; }
+.field .pn.x path { stroke: #ff8a75; }
+.field .pn.x.on path { stroke: #6cf08f; }
+.field text { fill: #fff; paint-order: stroke; stroke: #12301c; stroke-width: 3.5px; stroke-linejoin: round; }
+.field text.in { stroke: none; fill: #fff; }
+.field .pn.on text.in { fill: #07222f; }
+.field .reveal { fill: #ffd34d; stroke-width: 4px; }
+.field .ballpt { fill: #fff; stroke: #12301c; }
+.field .ring { stroke: #ff8a75; }
+
+/* 20. About: the locker is an actual locker cabinet */
+.cabinet {
+  position: relative; padding: 0 0 14px; border: var(--edge); border-radius: 16px 16px 6px 6px; box-shadow: var(--lift);
+  background: linear-gradient(90deg, #4f6174, #7d92a7 45%, #4f6174);
+}
+.cabinet::before { /* hinges */
+  content: ''; position: absolute; left: -9px; top: 18%; bottom: 18%; width: 9px;
+  background: linear-gradient(#222 0 14%, transparent 14% 43%, #222 43% 57%, transparent 57% 86%, #222 86% 100%);
+  border-radius: 3px 0 0 3px;
+}
+.cab-top { display: flex; align-items: center; gap: 0.7rem; padding: 14px 16px 12px; }
+.vents {
+  flex: 1; height: 26px; border-radius: 4px;
+  background: repeating-linear-gradient(180deg, #121821 0 3px, transparent 3px 8px);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+.plate {
+  padding: 0.25rem 0.9rem; font: 1.05rem/1.2 var(--mono); letter-spacing: 0.18em; color: #1f2937;
+  background: linear-gradient(#f4f6f8, #b7c1cc); border: 2px solid #1f2937; border-radius: 4px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+.cab-body {
+  margin: 0 14px; padding: 18px 14px 6px; border-radius: 8px;
+  background: linear-gradient(#10151d, #1a212b); box-shadow: inset 0 6px 22px rgba(0, 0, 0, 0.7), inset 0 0 0 3px #2c3643;
+}
+.locker { gap: 0 0.4rem; }
+.locker li { position: relative; padding-bottom: 20px; }
+.locker li::after { /* the shelf plank under each object */
+  content: ''; position: absolute; left: -8px; right: -8px; bottom: 0; height: 14px; border-radius: 3px;
+  background: linear-gradient(#8f9dac, #56626f); box-shadow: 0 6px 10px rgba(0, 0, 0, 0.55);
+}
+.obj { background: none; border: 0; box-shadow: none; padding: 0.4rem 0.3rem 0; border-radius: 12px; color: #1f2937; }
+.locker.js .obj:hover { transform: translateY(-3px); box-shadow: none; }
+.obj img { filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.5)); width: min(100%, 10.5rem); }
+.obj-name {
+  margin-top: -0.6rem; padding: 0.1rem 0.7rem 0.2rem; font: 1.05rem/1.2 var(--display);
+  background: #f6f0e1; border: 2px solid #1f2937; border-radius: 4px; transform: rotate(-2deg);
+  position: relative; z-index: 1;
+}
+.locker li:nth-child(even) .obj-name { transform: rotate(1.6deg); }
+.obj-line { color: #d7dde6; }
+.locker.js .obj-line { color: inherit; }
+.locker:not(.js) .obj-line { text-align: center; padding: 0 0.4rem; }
+
+/* 21. Footer: a swim-lane rope */
+footer { border-top: 0; position: relative; padding-top: 2.8rem; }
+footer::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0.6rem; height: 18px;
+  background:
+    radial-gradient(circle at 6px 9px, #c43d2b 0 5.5px, transparent 6px) 0 0 / 36px 18px,
+    radial-gradient(circle at 6px 9px, #f6f0e1 0 5.5px, transparent 6px) 12px 0 / 36px 18px,
+    radial-gradient(circle at 6px 9px, #1b78a8 0 5.5px, transparent 6px) 24px 0 / 36px 18px,
+    linear-gradient(var(--ink), var(--ink)) 0 8px / 100% 2px no-repeat;
+}
+
+/* 22. Cricket: a floodlit stadium */
+.cricket svg { background: #0d1633; cursor: pointer; }
+.cricket .pitch-line { stroke: #fff; opacity: 0.45; }
+.cricket .stumps path, .cricket .person path, .cricket .bowler path { stroke: #f4efe2; }
+.cricket .person circle, .cricket .bowler circle { fill: #1b2340; stroke: #f4efe2; }
+.cricket #bat rect { stroke: #fff; stroke-width: 1.5; }
+.cricket #bat rect:last-child { fill: #f4efe2; }
+.cricket .trail { fill: #ff9a86; }
+.cricket #ball { fill: #ff5a44; stroke: #fff; stroke-width: 1.6; }
+.cricket .board rect { fill: #0b0f1a; stroke: #f4efe2; stroke-width: 2; }
+.cricket .bd-l { fill: #8d95a8; font: 8px var(--mono); letter-spacing: 0.2em; }
+.cricket .bd-n { fill: #ffb43a; font: 20px var(--mono); font-weight: 700; }
+.cricket .six { fill: #ffd34d; stroke: #12163a; stroke-width: 3px; paint-order: stroke; filter: drop-shadow(0 0 8px rgba(255, 211, 77, 0.7)); }
+.cricket svg.cheer .crowd { animation: crowd-cheer 0.4s ease-in-out 4; }
+@keyframes crowd-cheer { 50% { transform: translateY(-3px); } }

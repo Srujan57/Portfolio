@@ -13,6 +13,21 @@
     return n;
   }
 
+  // Coach's-whiteboard details: sidelines, hash marks and an arrowhead at the end of every route.
+  function decorate(svg) {
+    var vb = svg.viewBox.baseVal, W = vb.width, H = vb.height, g = el('g', { 'class': 'turf' });
+    el('rect', { x: 3, y: 3, width: W - 6, height: H - 6, rx: 4, 'class': 'sideline' }, g);
+    for (var x = 16; x < W - 8; x += 16) el('path', { d: 'M' + x + ' ' + (H * 0.3).toFixed(0) + 'v5M' + x + ' ' + (H * 0.7).toFixed(0) + 'v5', 'class': 'hash' }, g);
+    svg.insertBefore(g, svg.firstChild);
+    Array.prototype.forEach.call(svg.querySelectorAll('path.r'), function (r) {
+      var L = r.getTotalLength(), e = r.getPointAtLength(L), b = r.getPointAtLength(Math.max(L - 3, 0));
+      var a = Math.atan2(e.y - b.y, e.x - b.x) * 180 / Math.PI;
+      var t = el('path', { d: 'M-9 -5L1 0L-9 5Z', 'class': 'tip', transform: 'translate(' + e.x.toFixed(1) + ' ' + e.y.toFixed(1) + ') rotate(' + a.toFixed(1) + ')' });
+      r.parentNode.insertBefore(t, r.nextSibling);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('svg.field'), decorate);
+
   // ── Route plays (TransferIQ) ────────────────────────────────────────────
   function setupRoute(card) {
     var svg = card.querySelector('svg');

@@ -63,7 +63,7 @@
       car.hidden = false;
       var stops = Array.prototype.slice.call(track.children);
       var visible = false, queued = false;
-      var carH = 60;
+      var carH = 60, lastY = 0, speed = 0, decay = 0;
 
       var place = function () {
         queued = false;
@@ -74,6 +74,12 @@
         var y = Math.min(Math.max(p, 0), 1) * span;
         var tops = stops.map(function (s) { return s.offsetTop + 30; });
         car.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+        var dy = y - lastY; lastY = y;
+        speed = Math.min(Math.abs(dy) / 14, 1) * 0.7 + speed * 0.3;   // smoothed, 0..1
+        if (dy > 0.4) car.dataset.dir = 'down'; else if (dy < -0.4) car.dataset.dir = 'up';
+        car.style.setProperty('--speed', speed.toFixed(2));
+        clearTimeout(decay);
+        if (speed > 0.03) decay = setTimeout(request, 90);               // let the streak fade out
         stops.forEach(function (s, i) { s.classList.toggle('passed', tops[i] <= y + carH / 2); });
       };
       var request = function () {

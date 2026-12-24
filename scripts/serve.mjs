@@ -24,6 +24,9 @@ try {
   const all = (cfg.headers || []).find((h) => h.source === '/(.*)');
   for (const { key, value } of (all && all.headers) || []) securityHeaders[key] = value;
 } catch { /* no vercel.json: serve without extra headers */ }
+// Dev-only: EMBED=1 drops the framing/CSP headers so a phone-width test page can put the site in iframes.
+// Never use it for anything public; production headers come from vercel.json.
+if (process.env.EMBED === '1') { delete securityHeaders['Content-Security-Policy']; delete securityHeaders['X-Frame-Options']; }
 
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
