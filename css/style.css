@@ -101,7 +101,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-to
 body {
   margin: 0;
   min-height: 100vh;
-  padding-top: calc(4.4rem + env(safe-area-inset-top, 0px)); /* room for the floating tab bar */
+  padding-top: calc(4.6rem + env(safe-area-inset-top, 0px)); /* room for the floating bar */
   background-color: var(--paper);
   background-image:
     radial-gradient(var(--dot) 1px, transparent 1px);
@@ -131,25 +131,31 @@ a:hover { color: var(--pool); }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-/* 4. Header and tabs — tabs sit at the bottom on phones (thumb reach), top on wide screens */
-.topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 0.75rem; padding: 0.6rem 1rem; width: min(100% - 0rem, 62rem); margin-inline: auto;
+/* 4. One floating bar: the three pages, LinkedIn, GitHub and the theme switch. Fixed to the top on every page and screen size. */
+.bar {
+  position: fixed; z-index: 50; top: calc(0.5rem + env(safe-area-inset-top, 0px)); left: 0.5rem; right: 0.5rem;
+  max-width: 44rem; margin-inline: auto;
+  display: flex; align-items: center; gap: 0.35rem; padding: 5px;
+  background: var(--paper); border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
 }
-.brand {
-  display: grid; place-items: center; width: var(--tap); height: var(--tap);
-  font: 1.5rem var(--display); text-decoration: none;
+.tabs { display: flex; flex: 1 1 auto; gap: 5px; min-width: 0; }
+.tabs a {
+  flex: 1 1 0; min-width: 0; min-height: var(--tap); display: grid; place-items: center; padding: 0 0.3rem;
+  font: 1.1rem var(--display); text-decoration: none; white-space: nowrap;
   border: var(--edge); border-radius: var(--wob); background: var(--card);
 }
-.tools { display: flex; align-items: center; gap: 0.25rem; }
+.tabs a[aria-current='page'] { background: var(--ink); color: var(--paper); box-shadow: none; }
+.tabs a:not([aria-current='page']):hover { background: var(--paper-2); color: inherit; }
+.tools { display: flex; flex: 0 0 auto; align-items: center; gap: 2px; }
 .tools a, .tools button {
   min-height: var(--tap); min-width: var(--tap);
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0 0.7rem; font: 0.95rem var(--body); color: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0; font: 0.95rem var(--body); color: inherit;
   background: none; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none;
 }
+.tools a svg, .theme-btn svg { width: 22px; height: 22px; flex: none; }
+.tools a span { display: none; }
 .tools a:hover, .tools button:hover { background: var(--paper-2); color: inherit; }
-.theme-btn svg { width: 22px; height: 22px; }
 .theme-btn .moon { display: none; }
 :root[data-theme='dark'] .theme-btn .sun { display: none; }
 :root[data-theme='dark'] .theme-btn .moon { display: block; }
@@ -157,25 +163,10 @@ a:hover { color: var(--pool); }
   :root:not([data-theme='light']) .theme-btn .sun { display: none; }
   :root:not([data-theme='light']) .theme-btn .moon { display: block; }
 }
-
-.tabs {
-  /* One floating bar, pinned to the top on every screen size so the three pages are always reachable. */
-  position: fixed; z-index: 50; top: calc(0.6rem + env(safe-area-inset-top, 0px)); left: 50%;
-  width: min(100% - 1.5rem, 27rem); transform: translateX(-50%);
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px;
-  background: var(--paper); border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
-}
-.tabs a {
-  min-height: var(--tap); display: grid; place-items: center;
-  font: 1.2rem var(--display); text-decoration: none;
-  border: var(--edge); border-radius: var(--wob); background: var(--card);
-}
-.tabs a[aria-current='page'] { background: var(--ink); color: var(--paper); box-shadow: none; }
-.tabs a:not([aria-current='page']):hover { background: var(--paper-2); color: inherit; }
-
+@media (max-width: 400px) { .tabs a { font-size: 0.98rem; padding: 0 0.1rem; } .bar { gap: 0.2rem; } }
 @media (min-width: 760px) {
-  body { padding-top: 4.5rem; }
-  .topbar { position: absolute; top: 0; left: 0; right: 0; }
+  .tools a { padding: 0 0.6rem; }
+  .tools a span { display: inline; }
 }
 
 /* 5. Buttons and small parts */
@@ -333,7 +324,7 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
-@media print { .tabs, .topbar .tools { display: none; } body { background: #fff; padding: 0; } }
+@media print { .bar { display: none; } body { background: #fff; padding: 0; } }
 
 /* 14. Home hero: night-match tactics board (TransferIQ) */
 .pitch-fig { margin: 2rem 0 0 max(1rem, calc((100% - 62rem) / 2)); padding: 0; width: min(100% - 2rem, 42rem); }
@@ -664,3 +655,32 @@ footer::before {
 .clubs strong { display: block; font: 1.3rem var(--display); font-weight: 400; }
 .clubs span { color: var(--muted); font-size: 0.98rem; }
 @media (min-width: 48rem) { .id-photo { width: 100%; } }
+
+/* 24. Projects, calmer: one play per row, details folded away, bench and bag as plain lists */
+.plays { grid-template-columns: 1fr !important; gap: 1.6rem; }
+.play { display: grid; gap: 1.1rem; }
+.play-art .field { width: 100%; height: auto; display: block; }
+.play-text > h3 { margin-top: 0; }
+.play .lead { font-size: 1.12rem; margin: 0 0 0.8rem; }
+.play details { border-top: 2px dashed var(--ink); padding: 0.2rem 0; }
+.play summary {
+  cursor: pointer; min-height: var(--tap); display: flex; align-items: center; gap: 0.5rem;
+  font: 1.15rem var(--display); color: var(--pool); list-style: none;
+}
+.play summary::-webkit-details-marker { display: none; }
+.play summary::before { content: '+'; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border: 2px solid currentColor; border-radius: 50%; font: 1rem/1 var(--body); }
+.play details[open] summary::before { content: '–'; }
+.play details > :not(summary) { margin-top: 0; }
+.play .btn-row { margin-top: 0.8rem; }
+@media (min-width: 760px) {
+  .play { grid-template-columns: minmax(0, 23rem) 1fr; gap: 1.8rem; align-items: start; }
+}
+.bench { gap: 0; grid-template-columns: 1fr !important; }
+.bench li.card { background: none; border: 0; border-top: 2px dashed var(--ink); border-radius: 0; box-shadow: none; padding: 0.8rem 0; rotate: none !important; display: grid; gap: 0.1rem 1rem; }
+.bench li.card h3 { font-size: 1.3rem; }
+@media (min-width: 760px) { .bench li.card { grid-template-columns: 14rem 1fr auto; align-items: baseline; } .bench li.card p { margin: 0; } }
+.bag { gap: 0 !important; grid-template-columns: 1fr !important; }
+.bag .card { background: none; border: 0; border-top: 2px dashed var(--ink); border-radius: 0; box-shadow: none; padding: 0.7rem 0; rotate: none !important; }
+.bag .card h3 { font-size: 1.15rem; margin: 0 0 0.15rem; }
+.bag .card p { margin: 0; color: var(--muted); }
+@media (min-width: 760px) { .bag .card { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem; } }

@@ -28,39 +28,33 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <a class="brand" href="index.html" aria-label="Srujan Shedimane, home">SS</a>
+<header class="bar">
+  <nav class="tabs" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="about.html">About</a>
+  </nav>
   <div class="tools">
-    <a href="https://www.linkedin.com/in/srujanshedimane" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/Srujan57" rel="noopener">GitHub</a>
-    <button class="theme-btn" type="button" id="theme-toggle" aria-label="Switch color theme">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
-    </button>
+    <a href="https://www.linkedin.com/in/srujanshedimane" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 10.5v6M7.5 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.5 2.4-2.5s2.1.9 2.1 2.5v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>LinkedIn</span></a>
+    <a href="https://github.com/Srujan57" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>GitHub</span></a>
+    <button class="theme-btn" type="button" id="theme-toggle" aria-label="Switch color theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
   </div>
 </header>
-
-<nav class="tabs" aria-label="Main">
-  <a href="index.html">Home</a>
-  <a href="projects.html" aria-current="page">Projects</a>
-  <a href="about.html">About me</a>
-</nav>
 
 <main id="main">
   <section>
     <div class="wrap">
       <div class="sec-head">
         <h1 class="page-title">The playbook</h1>
-        <p>Each project is a play: the O's and X's are parts of the system, the routes are the data flow. Press Run play.</p>
+        <p>Each project is a play. The O's and X's are parts of the system, the routes are the data flow.</p>
       </div>
 
       <div class="plays">
 
         <!-- TransferIQ -->
         <article class="card play" id="play-transferiq" data-play="route">
-          <h3>TransferIQ</h3>
-          <p class="facts">Soccer player valuation · team of 3 · Python, scikit-learn, pandas, Streamlit</p>
-          <svg class="field" viewBox="0 0 320 170" role="img" aria-label="Play diagram: three models (market perception, inherent ability, club utility) feed an equal-weight average that produces a player value.">
+          <div class="play-art">
+            <svg class="field" viewBox="0 0 320 170" role="img" aria-label="Play diagram: three models (market perception, inherent ability, club utility) feed an equal-weight average that produces a player value.">
             <path class="r" data-to="tq-avg" d="M70 36Q112 34 152 80"/>
             <path class="r" data-to="tq-avg" d="M70 85 L152 85"/>
             <path class="r" data-to="tq-avg" d="M70 134Q112 136 152 90"/>
@@ -73,51 +67,64 @@
             <text class="reveal" x="280" y="62">R² 0.863</text>
             <circle class="ballpt" r="5" cx="-20" cy="-20"/>
           </svg>
-          <div class="btn-row">
+            <div class="btn-row">
             <button class="btn btn--small run" type="button" hidden>Run play</button>
             <a class="btn btn--small" href="https://transferiq.streamlit.app/" rel="noopener">Live demo</a>
             <a class="btn btn--small" href="https://github.com/Srujan57/TransferIQ" rel="noopener">GitHub</a>
           </div>
-          <ul>
-            <li>Three HistGradientBoosting models, each looking at a different side of value: <strong>market perception</strong> (prestige, league, transfer history), <strong>inherent ability</strong> (position-specific talent) and <strong>club utility</strong> (playing time, reliability, contract leverage). Averaged with equal weights.</li>
-            <li>No prior-season market values as inputs, so a prediction only uses the current season's performance and profile.</li>
-            <li><strong>R² 0.863 (log scale)</strong> on the held-out 2024 season. Tied for first at BDAA's Research Gala.</li>
-            <li>11,000+ player-season records for 3,900+ players across the Big 5 European leagues. Streamlit dashboard with player search and undervalued/overvalued views.</li>
-          </ul>
+          </div>
+          <div class="play-text">
+            <h3>TransferIQ</h3>
+            <p class="facts">Soccer player valuation · team of 3 · Python, scikit-learn, pandas, Streamlit</p>
+            <p class="lead">Predicts player market values with three models averaged together. <strong>R² 0.863 (log scale)</strong> on the held-out 2024 season. Tied for first at BDAA's Research Gala.</p>
+            <details>
+              <summary>How it works</summary>
+              <ul>
+                <li>Three HistGradientBoosting models, each looking at a different side of value: <strong>market perception</strong> (prestige, league, transfer history), <strong>inherent ability</strong> (position-specific talent) and <strong>club utility</strong> (playing time, reliability, contract leverage). Averaged with equal weights.</li>
+                <li>No prior-season market values as inputs, so a prediction only uses the current season's performance and profile.</li>
+                <li>11,000+ player-season records for 3,900+ players across the Big 5 European leagues. Streamlit dashboard with player search and undervalued/overvalued views.</li>
+              </ul>
+            </details>
+          </div>
         </article>
 
         <!-- CASCADE: the ripple is drawn from the saved results in data/cascade.json -->
         <article class="card play" id="play-cascade" data-play="cascade">
-          <h3>CASCADE</h3>
-          <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
-          <svg class="field" id="cascade-svg" viewBox="0 0 320 230" role="img" aria-label="Network of 10 assets. A shock hits one asset and rings spread to the others, sized by the model's saved spillover output.">
+          <div class="play-art">
+            <svg class="field" id="cascade-svg" viewBox="0 0 320 230" role="img" aria-label="Network of 10 assets. A shock hits one asset and rings spread to the others, sized by the model's saved spillover output.">
           </svg>
-          <div class="btn-row">
+            <div class="btn-row">
             <button class="btn btn--small run" type="button" hidden>Run play</button>
             <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" rel="noopener">GitHub</a>
           </div>
-          <div class="events" id="cascade-events" role="group" aria-label="Choose a market shock" hidden></div>
-          <p class="note" id="cascade-note">Press Run play to send a past market shock through the network.</p>
-          <ul>
-            <li>Forecasts asset returns and how shocks spread across 10 assets (2015–2024).</li>
-            <li>Benchmarked against 3 baselines (VAR, rolling correlation, static graph) and tested whether the gains were statistically significant.</li>
-            <li>Audited the pipeline for data-integrity issues: fixed an untrained baseline and replaced formula-generated robustness numbers with real retrains.</li>
-          </ul>
-          <h4>How it did against the baselines</h4>
-          <ul class="honest">
-            <li>1 step ahead: lowest error, but not significantly better than any baseline.</li>
-            <li>5 steps ahead: significantly better than rolling correlation and the static graph, not better than VAR.</li>
-            <li>10 steps ahead: VAR and the static graph had slightly lower error (not significant). Still better than rolling correlation.</li>
-            <li>Direction of next move: 48–49% correct, no better than a coin flip.</li>
-          </ul>
-          <p class="note">Ripple size is the model's saved spillover output, relative within each event, and comes from all snapshots, not only held-out data.</p>
+            <div class="events" id="cascade-events" role="group" aria-label="Choose a market shock" hidden></div>
+            <p class="note" id="cascade-note">Press Run play to send a past market shock through the network.</p>
+          </div>
+          <div class="play-text">
+            <h3>CASCADE</h3>
+            <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
+            <p class="lead">Forecasts asset returns and how shocks spread across 10 assets (2015–2024), benchmarked against 3 baselines (VAR, rolling correlation, static graph) with significance tests.</p>
+            <details>
+              <summary>How it did against the baselines</summary>
+              <ul class="honest">
+                <li>1 step ahead: lowest error, but not significantly better than any baseline.</li>
+                <li>5 steps ahead: significantly better than rolling correlation and the static graph, not better than VAR.</li>
+                <li>10 steps ahead: VAR and the static graph had slightly lower error (not significant). Still better than rolling correlation.</li>
+                <li>Direction of next move: 48–49% correct, no better than a coin flip.</li>
+              </ul>
+              <p class="note">Ripple size is the model's saved spillover output, relative within each event, and comes from all snapshots, not only held-out data.</p>
+            </details>
+            <details>
+              <summary>What I fixed along the way</summary>
+              <ul><li>Audited the pipeline for data-integrity issues: fixed an untrained baseline and replaced formula-generated robustness numbers with real retrains. The dashboard warns when results go out of date.</li></ul>
+            </details>
+          </div>
         </article>
 
         <!-- IRIS -->
         <article class="card play" id="play-iris" data-play="route">
-          <h3>IRIS</h3>
-          <p class="facts">Intelligent Retinal Imaging Screener · team of 3 · PyTorch, U-Net</p>
-          <svg class="field" viewBox="0 0 320 170" role="img" aria-label="Play diagram: an OCT scan goes through a U-Net that segments retinal layers, the layer thicknesses go to a classifier, which gives a prediction.">
+          <div class="play-art">
+            <svg class="field" viewBox="0 0 320 170" role="img" aria-label="Play diagram: an OCT scan goes through a U-Net that segments retinal layers, the layer thicknesses go to a classifier, which gives a prediction.">
             <path class="r" data-to="i-unet" d="M51 56 L94 92"/>
             <path class="r" data-to="i-thick" d="M118 92 L160 56"/>
             <path class="r" data-to="i-clf" d="M180 56 L224 92"/>
@@ -129,15 +136,24 @@
             <g class="pn" id="i-out"><circle cx="286" cy="50" r="12"/><text x="286" y="26">Prediction</text></g>
             <circle class="ballpt" r="5" cx="-20" cy="-20"/>
           </svg>
-          <div class="btn-row">
+            <div class="btn-row">
             <button class="btn btn--small run" type="button" hidden>Run play</button>
             <a class="btn btn--small" href="https://github.com/Srujan57/IRIS-Intelligent-Retinal-Imaging-Screener" rel="noopener">GitHub</a>
           </div>
-          <ul>
-            <li>Two-stage deep learning pipeline for early eating disorder detection research from retinal OCT scans.</li>
-            <li>A U-Net segments the retinal layers (RNFL, GCL, macular, choroidal) and extracts thickness measurements. A classifier uses them and reports per-class AUC and macro F1.</li>
-          </ul>
-          <p class="note">Research only: no uploads and no diagnosis.</p>
+          </div>
+          <div class="play-text">
+            <h3>IRIS</h3>
+            <p class="facts">Intelligent Retinal Imaging Screener · team of 3 · PyTorch, U-Net</p>
+            <p class="lead">Two-stage deep learning pipeline for early eating disorder detection research from retinal OCT scans.</p>
+            <details>
+              <summary>How it works</summary>
+              <ul>
+                <li>A U-Net segments the retinal layers (RNFL, GCL, macular, choroidal) and extracts thickness measurements.</li>
+                <li>A classifier uses them and reports per-class AUC and macro F1.</li>
+              </ul>
+            </details>
+            <p class="note">Research only: no uploads and no diagnosis.</p>
+          </div>
         </article>
 
       </div>
