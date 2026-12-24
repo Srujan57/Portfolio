@@ -14,7 +14,10 @@
 
   function open(btn) {
     art.textContent = '';
-    art.appendChild(btn.querySelector('svg').cloneNode(true));
+    var src = btn.querySelector('img');
+    var big = document.createElement('img');
+    big.src = src.getAttribute('src'); big.alt = src.alt; big.width = 400; big.height = 400;
+    art.appendChild(big);
     title.textContent = btn.querySelector('.obj-name').textContent;
     line.textContent = btn.parentNode.querySelector('.obj-line').textContent;
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');

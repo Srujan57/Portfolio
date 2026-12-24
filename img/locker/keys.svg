@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset=".5" stop-color="#b9c3cd"/><stop offset="1" stop-color="#7d8a99"/></linearGradient>
+<linearGradient id="fob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b6675"/><stop offset=".5" stop-color="#2d3643"/><stop offset="1" stop-color="#151b24"/></linearGradient></defs>
+<circle cx="204" cy="208" r="186" fill="#1f2937" opacity=".22"/>
+<circle cx="200" cy="200" r="186" fill="#f6f0e1" stroke="#1f2937" stroke-width="6"/>
+<circle cx="200" cy="200" r="168" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="3 9" opacity=".25"/>
+<ellipse cx="206" cy="364" rx="98" ry="12" fill="#1f2937" opacity=".18"/>
+<g transform="rotate(-30 240 100)"><rect x="228" y="126" width="24" height="156" rx="5" fill="url(#metal)" stroke="#1f2937" stroke-width="5"/><path d="M252 176h14v16h-14zM252 204h14v16h-14zM252 232h14v16h-14z" fill="url(#metal)" stroke="#1f2937" stroke-width="4"/><circle cx="240" cy="100" r="34" fill="url(#metal)" stroke="#1f2937" stroke-width="6"/><circle cx="240" cy="100" r="11" fill="#f6f0e1" stroke="#1f2937" stroke-width="4"/></g>
+<circle cx="200" cy="124" r="38" fill="none" stroke="#1f2937" stroke-width="15"/><circle cx="200" cy="124" r="38" fill="none" stroke="url(#metal)" stroke-width="8"/>
+<rect x="128" y="150" width="144" height="212" rx="64" fill="url(#fob)" stroke="#1f2937" stroke-width="7"/>
+<circle cx="200" cy="170" r="9" fill="#f6f0e1" stroke="#1f2937" stroke-width="4"/>
+<circle cx="200" cy="228" r="26" fill="#c43d2b" stroke="#1f2937" stroke-width="5"/>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M190 232h20v14h-20zM194 232v-6a6 6 0 0 1 12 0v6"/></g>
+<circle cx="200" cy="304" r="22" fill="#e8edf2" stroke="#1f2937" stroke-width="5"/>
+<g fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M190 308h20v12h-20zM194 308v-6a6 6 0 0 1 11-3"/></g>
+<path d="M146 200C146 176 160 160 182 154" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="8" stroke-linecap="round"/></svg>

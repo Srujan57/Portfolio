@@ -9,7 +9,7 @@ const dist = join(root, 'dist');
 const include = [
   'index.html', 'projects.html', 'about.html', '404.html',
   'css', 'js', 'img', 'fonts', 'data',
-  'favicon.ico', 'icon.svg', 'icon.png', 'robots.txt', 'site.webmanifest',
+  'favicon.ico', 'icon.svg', 'icon.png', 'robots.txt', 'sitemap.xml', 'site.webmanifest',
 ];
 
 rmSync(dist, { recursive: true, force: true });

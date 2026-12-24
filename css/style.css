@@ -27,6 +27,13 @@
   --gold: #946a00;
   --on-accent: #ffffff;
   --dot: rgba(31, 41, 55, 0.09);
+  --tint-field: #d6ddc8;
+  --tint-field-soft: #dce1cd;
+  --tint-field-deep: #bacdb2;
+  --tint-pool: #dce2da;
+  --yard: rgba(47, 125, 70, 0.35);
+  --wash-1: rgba(27, 120, 168, 0.14);
+  --wash-2: rgba(196, 61, 43, 0.09);
 
   --display: 'Patrick Hand', 'Bradley Hand', 'Segoe Print', ui-rounded, system-ui, sans-serif;
   --body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -55,6 +62,13 @@
   --gold: #e8b74a;
   --on-accent: #141a22;
   --dot: rgba(239, 232, 214, 0.08);
+  --tint-field: #223531;
+  --tint-field-soft: #1f302f;
+  --tint-field-deep: #2e4c3f;
+  --tint-pool: #1d2d3a;
+  --yard: rgba(108, 194, 131, 0.3);
+  --wash-1: rgba(92, 184, 230, 0.11);
+  --wash-2: rgba(255, 126, 104, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,6 +85,13 @@
     --gold: #e8b74a;
     --on-accent: #141a22;
     --dot: rgba(239, 232, 214, 0.08);
+    --tint-field: #223531;
+    --tint-field-soft: #1f302f;
+    --tint-field-deep: #2e4c3f;
+    --tint-pool: #1d2d3a;
+    --yard: rgba(108, 194, 131, 0.3);
+    --wash-1: rgba(92, 184, 230, 0.11);
+    --wash-2: rgba(255, 126, 104, 0.08);
   }
 }
 
@@ -82,8 +103,12 @@ body {
   min-height: 100vh;
   padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px));
   background-color: var(--paper);
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image:
+    radial-gradient(var(--dot) 1px, transparent 1px),
+    radial-gradient(60rem 32rem at 92% -4%, var(--wash-1), transparent 70%),
+    radial-gradient(48rem 30rem at -12% 46%, var(--wash-2), transparent 70%);
+  background-size: 22px 22px, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
   color: var(--ink);
   font: 1.0625rem/1.6 var(--body);
   overflow-wrap: break-word;
@@ -199,12 +224,6 @@ section { padding-block: 3rem; }
 .hero h1 { font-size: clamp(2.8rem, 11vw, 5.5rem); }
 .hero .role { font: clamp(1.5rem, 5vw, 2.1rem) var(--display); color: var(--pool); margin: 0.5rem 0 0.8rem; }
 .hero .sub { max-width: 36rem; color: var(--muted); margin-bottom: 1.4rem; }
-.water {
-  margin-top: 2rem; height: 140px; position: relative; overflow: hidden;
-  border-top: var(--edge); background: color-mix(in srgb, var(--pool) 16%, var(--paper));
-}
-.water svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.water path { fill: none; stroke: var(--pool); stroke-width: 2.5; stroke-linecap: round; }
 
 /* 7. Experience track — rail on the left, cards on the right (the layout is the same
       with or without JavaScript; the car is added on top by js/app.js) */
@@ -285,7 +304,7 @@ section { padding-block: 3rem; }
 }
 .locker.js .obj { cursor: pointer; }
 .locker.js .obj:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
-.obj svg { width: min(100%, 7.5rem); height: auto; }
+.obj img { width: min(100%, 9rem); height: auto; }
 .obj-name { font: 1.2rem/1.1 var(--display); }
 .obj-line { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--muted); text-align: center; }
 .locker.js .obj-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
@@ -297,7 +316,7 @@ dialog {
 dialog::backdrop { background: rgba(10, 14, 20, 0.6); }
 dialog h3 { font-size: 1.8rem; margin-top: 0.4rem; }
 dialog p { margin: 0.4rem 0 1rem; }
-.dlg-art svg { width: 12rem; height: auto; margin-inline: auto; }
+.dlg-art img { width: min(70vw, 16rem); height: auto; margin-inline: auto; }
 .clubs { padding-left: 1.2rem; }
 .clubs li { margin-bottom: 0.4rem; }
 
@@ -313,7 +332,6 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
   .locker { grid-template-columns: repeat(3, 1fr); }
   .bag { grid-template-columns: repeat(2, 1fr); }
   .hero { padding-top: 3rem; }
-  .water { height: 180px; }
 }
 @media (min-width: 980px) {
   .plays { grid-template-columns: repeat(2, 1fr); }
@@ -333,7 +351,7 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
 .pitch-fig { margin: 2rem 0 0 max(1rem, calc((100% - 62rem) / 2)); padding: 0; width: min(100% - 2rem, 42rem); }
 .pitch {
   width: 100%; height: auto; touch-action: pan-y; /* vertical scrolling always works */
-  background: color-mix(in srgb, var(--field) 16%, var(--paper));
+  background: var(--tint-field);
   border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
 }
 .pitch .lines { stroke: var(--field); stroke-width: 2; }
@@ -362,8 +380,8 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
 .field {
   width: 100%; height: auto; margin: 0.4rem 0 0.9rem;
   background:
-    repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), color-mix(in srgb, var(--field) 35%, transparent) calc(10% - 2px) 10%),
-    color-mix(in srgb, var(--field) 13%, var(--paper));
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), var(--yard) calc(10% - 2px) 10%),
+    var(--tint-field-soft);
   border: var(--edge); border-radius: var(--wob-2);
 }
 .field .r { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 5; stroke-linecap: round; }
@@ -396,10 +414,10 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
 .cricket { margin-top: 1.2rem; }
 .cricket svg {
   width: 100%; height: auto; touch-action: pan-y; cursor: pointer;
-  background: color-mix(in srgb, var(--pool) 12%, var(--paper));
+  background: var(--tint-pool);
   border: var(--edge); border-radius: var(--wob-2);
 }
-.cricket .ground { fill: color-mix(in srgb, var(--field) 30%, var(--paper)); stroke: var(--ink); stroke-width: 2; }
+.cricket .ground { fill: var(--tint-field-deep); stroke: var(--ink); stroke-width: 2; }
 .cricket .pitch-line { stroke: var(--ink); stroke-width: 2; fill: none; opacity: 0.5; }
 .cricket .stumps path, .cricket .person path, .cricket .bowler path { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }
 .cricket .person circle, .cricket .bowler circle { fill: var(--card); stroke: var(--ink); stroke-width: 3; }
@@ -419,3 +437,56 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
 .hoop .net { stroke-width: 1; opacity: 0.7; }
 .hoop #hoop-ball { fill: #e07b39; stroke: var(--ink); stroke-width: 1.2; }
 .hoop-msg { font-size: 0.85rem; min-width: 7rem; }
+
+/* 17. Polish: accents, highlighter title, stat stickers, page transitions */
+.page-title { font-size: clamp(2.4rem, 8vw, 3.6rem); }
+.lost { min-height: 80vh; display: grid; place-items: center; padding: 2rem; }
+.lost-card { max-width: 26rem; text-align: center; }
+.lost-card h1 { font-size: 2.6rem; }
+.lost-card p { margin-top: 0.6rem; }
+
+section { --accent: var(--pool); }
+#experience { --accent: var(--track); }
+#contact { --accent: var(--gold); }
+.sec-head h2::after, .page-title::after {
+  content: ''; display: block; width: 5.2rem; height: 9px; margin-top: 0.3rem;
+  background: var(--accent, var(--pool));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='9' viewBox='0 0 26 9'%3E%3Cpath d='M0 4.5q6.5-7 13 0t13 0' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 26px 9px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='9' viewBox='0 0 26 9'%3E%3Cpath d='M0 4.5q6.5-7 13 0t13 0' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 26px 9px;
+}
+
+.hero h1 span {
+  background: linear-gradient(transparent 64%, var(--hl) 64% 92%, transparent 92%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.12em; margin: 0 -0.12em;
+}
+:root { --hl: rgba(27, 120, 168, 0.28); }
+:root[data-theme='dark'] { --hl: rgba(92, 184, 230, 0.3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --hl: rgba(92, 184, 230, 0.3); } }
+
+.stats { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.9rem 1rem; }
+.stats li {
+  padding: 0.55rem 1rem 0.6rem; min-width: 8.5rem;
+  background: var(--card); border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
+}
+.stats li:nth-child(1) { transform: rotate(-1.6deg); }
+.stats li:nth-child(2) { transform: rotate(1.2deg); }
+.stats li:nth-child(3) { transform: rotate(-0.7deg); }
+.stats b { display: block; font: 2rem/1 var(--display); font-weight: 400; }
+.stats li:nth-child(1) b { color: var(--field); }
+.stats li:nth-child(2) b { color: var(--pool); }
+.stats li:nth-child(3) b { color: var(--track); }
+.stats span { font-size: 0.85rem; color: var(--muted); }
+
+@media (min-width: 760px) {
+  .bench li:nth-child(odd), .bag .card:nth-child(odd) { rotate: -0.4deg; }
+  .bench li:nth-child(even), .bag .card:nth-child(even) { rotate: 0.4deg; }
+}
+@media (hover: hover) {
+  .play.card, .bench li { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+  .play.card:hover, .bench li:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+}
+
+/* Smooth page-to-page transitions where supported (Chrome, Edge, Safari); ignored elsewhere */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
