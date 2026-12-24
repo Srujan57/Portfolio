@@ -4,15 +4,6 @@
    Mobile first. Plain CSS, no build step, no framework.
    ============================================================ */
 
-/* 1. Font: one self-hosted file, with system fallbacks so text shows at once */
-@font-face {
-  font-family: 'Patrick Hand';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('../fonts/patrick-hand-latin.woff2') format('woff2');
-}
-
 /* 2. Tokens */
 :root {
   color-scheme: light;
@@ -35,7 +26,7 @@
   --wash-1: rgba(27, 120, 168, 0.14);
   --wash-2: rgba(196, 61, 43, 0.09);
 
-  --display: 'Patrick Hand', 'Bradley Hand', 'Segoe Print', ui-rounded, system-ui, sans-serif;
+  --display: system-ui, sans-serif;
   --body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
@@ -693,3 +684,107 @@ footer::before {
 #cascade-svg .pn.on text.lbl { font-size: 12.5px; }
 #cascade-svg .r { stroke-dasharray: none; opacity: 0; }
 #cascade-svg .r.lit { opacity: 0.95; stroke-width: 3; }
+
+/* ============================================================
+   26. Professional skin. Same pages and interactions, calmer look:
+   neutral charcoal or off-white, one accent, serif headings, hairline cards.
+   Illustrations (pitch, road, whiteboard, locker, stadium) keep their colour.
+   ============================================================ */
+:root {
+  --paper: #f5f4f0; --paper-2: #ebeae4; --card: #ffffff; --ink: #181a1d; --muted: #565d66;
+  --line: rgba(24, 26, 29, 0.14); --bar-bg: rgba(255, 255, 255, 0.86);
+  --pool: #1d6fa3; --track: #c4402c; --field: #2f7d46; --gold: #946a00; --on-accent: #ffffff;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --display: var(--body);
+  --wob: 14px; --wob-2: 14px;
+  --edge: 1px solid var(--line);
+  --lift: 0 10px 28px -14px rgba(24, 26, 29, 0.28);
+  --hl: transparent;
+}
+:root[data-theme='dark'] {
+  --paper: #111315; --paper-2: #1a1d20; --card: #17191c; --ink: #ece9e2; --muted: #9aa0a8;
+  --line: rgba(255, 255, 255, 0.11); --bar-bg: rgba(20, 22, 25, 0.82);
+  --pool: #7cb9de; --track: #ff7e68; --field: #6cc283; --gold: #e8b74a; --on-accent: #0c1318;
+  --lift: 0 14px 34px -16px rgba(0, 0, 0, 0.7);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #111315; --paper-2: #1a1d20; --card: #17191c; --ink: #ece9e2; --muted: #9aa0a8;
+    --line: rgba(255, 255, 255, 0.11); --bar-bg: rgba(20, 22, 25, 0.82);
+    --pool: #7cb9de; --track: #ff7e68; --field: #6cc283; --gold: #e8b74a; --on-accent: #0c1318;
+    --lift: 0 14px 34px -16px rgba(0, 0, 0, 0.7);
+  }
+}
+body { background-image: none; letter-spacing: 0.005em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.012em; line-height: 1.12; }
+a { text-decoration-thickness: 1px; }
+
+/* bar */
+.bar { background: var(--bar-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 16px; box-shadow: var(--lift); padding: 5px; }
+.tabs a { background: transparent; border: 0; border-radius: 11px; font: 500 0.95rem var(--body); color: var(--muted); }
+.tabs a:not([aria-current='page']):hover { background: var(--paper-2); color: var(--ink); }
+.tabs a[aria-current='page'] { background: var(--ink); color: var(--paper); }
+.tools a, .tools button { font: 500 0.9rem var(--body); color: var(--muted); }
+.tools a:hover, .tools button:hover { color: var(--ink); }
+
+/* buttons, cards, headings */
+.btn { font: 600 0.95rem var(--body); border-radius: 11px; box-shadow: none; background: var(--card); transition: background 0.15s, border-color 0.15s; }
+.btn:hover { background: var(--paper-2); color: var(--ink); }
+.btn--solid { background: var(--pool); color: var(--on-accent); border-color: transparent; }
+.btn--solid:hover { background: var(--pool); color: var(--on-accent); filter: brightness(1.08); }
+.btn--small { font-size: 0.9rem; }
+.card { border-radius: 16px; box-shadow: var(--lift); }
+.eyebrow { font: 500 0.78rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--pool); }
+.sec-head h2, .page-title { font-family: var(--serif); font-weight: 600; }
+.sec-head h2::after, .page-title::after { -webkit-mask: none; mask: none; width: 2.6rem; height: 3px; border-radius: 2px; margin-top: 0.7rem; }
+.hero h1 { font-weight: 700; letter-spacing: -0.025em; }
+.hero h1 span { background: none; padding: 0; margin: 0; }
+.hero .role { font: 500 clamp(1.15rem, 4vw, 1.5rem) var(--body); color: var(--pool); }
+.stats li { border-radius: 14px; box-shadow: none; transform: none !important; min-width: 9rem; }
+.stats b { font: 700 1.7rem/1.1 var(--serif); }
+.tag { border-width: 1px; }
+
+/* kill the notebook wobble and the hover lift */
+.bench li.card, .bag .card { rotate: none !important; }
+.play.card:hover, .bench li:hover { transform: none; box-shadow: var(--lift); }
+.play details { border-top: 1px solid var(--line); }
+.play summary { font: 600 0.95rem var(--body); color: var(--pool); }
+.bench li.card, .bag .card { border-top: 1px solid var(--line); }
+.bench li.card h3, .bag .card h3 { font-size: 1.1rem; }
+.bag .card h3 { color: var(--ink); }
+.track::before { box-shadow: 0 0 0 1px var(--line); }
+.stop::after { background: var(--line); }
+.stop::before { font-family: var(--body); font-weight: 700; }
+.stop .when { font: 500 0.82rem var(--mono); letter-spacing: 0.04em; }
+.stop h3 { font-size: 1.3rem; }
+
+/* about */
+.id-photo { transform: none; width: min(62%, 15rem); }
+.id-photo img { padding: 0; border-radius: 16px; border: var(--edge); background: var(--card); }
+.tape { display: none; }
+.jersey { transform: none; box-shadow: none; font: 700 1.5rem/1 var(--serif); border: 2px solid var(--paper); background: var(--pool); color: var(--on-accent); width: 3rem; height: 3rem; right: -10px; bottom: 12px; }
+.sheet .kicker { color: var(--pool); }
+.sheet dl div { border-top: 1px solid var(--line); }
+.sheet dt { color: var(--muted); }
+.clubs li { border-radius: 14px; box-shadow: none; transform: none !important; padding: 1rem; }
+.clubs li::before { display: none; }
+.clubs strong { font: 600 1.05rem var(--serif); }
+.obj-name { transform: none !important; font: 600 0.85rem var(--body); border-radius: 6px; border: 1px solid #1f2937; }
+.cabinet { border: var(--edge); }
+
+/* footer rope stays, quieter */
+footer::before { opacity: 0.85; }
+.cricket svg, .pitch, .field { border-radius: 14px; }
+
+/* diagram text in the clean sans */
+.pitch .node text { font: 600 12px var(--body); stroke-width: 3px; }
+.pitch .r2 { font: 700 20px var(--body); }
+.pitch .goal-stamp { font: 800 32px var(--body); }
+.field text { font: 600 11px var(--body); }
+.field text.in { font: 600 9px var(--mono); }
+.field .reveal { font: 700 14px var(--body); }
+#cascade-svg text.lbl { font: 600 10px var(--body); }
+#cascade-svg .pn.on text.lbl { font-size: 11px; }
+.cricket .six { font-weight: 800; }
+.pitch-fig figcaption strong { font: 700 1rem var(--serif); }
+@media (min-width: 48rem) { .id-photo { width: 100%; } }

@@ -22,6 +22,6 @@ npm run build      # copies the site into dist/ (what Vercel serves)
   site itself), plus `X-Frame-Options`, `nosniff`, `Referrer-Policy` and `Permissions-Policy`.
   `npm start` sends the same headers, so a policy break shows up locally.
   Because of that policy there are **no inline scripts or inline `style` attributes**: keep it that way.
-- No third-party requests (fonts are self-hosted), no cookies, no analytics.
+- No third-party requests (system fonts only), no cookies, no analytics.
 - Plain CSS colors (no `color-mix`), touch targets of at least 44 px, `prefers-reduced-motion` and
   light/dark themes respected, animations run only on demand or from scroll and pause off-screen.
