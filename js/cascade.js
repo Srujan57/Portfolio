@@ -1,6 +1,6 @@
 /* CASCADE shock network, drawn from the saved model outputs in data/cascade.json.
    One asset is hit, and the three assets the model says feel it most light up.
-   It runs on a tap (and once, quietly, when it first scrolls into view), then stops.
+   Choosing a shock plays it (and one plays by itself when it first scrolls into view), then it stops.
    Nothing here is a live prediction. */
 (function () {
   'use strict';
@@ -21,7 +21,7 @@
   }
 
   window.mountCascade = function (o) {
-    var svg = o.svg, note = o.note, runBtn = o.run, nextBtn = o.next, chipsBox = o.chips;
+    var svg = o.svg, note = o.note, chipsBox = o.chips, rank = o.rank;
     if (!svg) return;
     var vb = svg.viewBox.baseVal, W = vb.width, H = vb.height;
     var CX = W / 2, CY = H / 2, RX = W * 0.37, RY = H * 0.31;
@@ -40,6 +40,18 @@
       function names(list) { return list.map(function (a) { return NAMES[a] || a; }).join(', '); }
       function size(e, a) { var m = Math.max.apply(null, top3(e).map(function (k) { return e.spillover[k]; })); return e.spillover[a] / m; }
 
+      function fillRank(e, show) {
+        if (!rank) return;
+        rank.textContent = '';
+        top3(e).forEach(function (a, i) {
+          var li = document.createElement('li');
+          var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = NAMES[a] || a;
+          var bar = document.createElement('span'); bar.className = 'meter';
+          var fill = document.createElement('i'); fill.style.width = show ? Math.round(size(e, a) * 100) + '%' : '0%';
+          bar.appendChild(fill); li.appendChild(nm); li.appendChild(bar); rank.appendChild(li);
+        });
+        rank.dataset.shown = show ? '1' : '';
+      }
       function select(i) {
         cancelAnimationFrame(raf); busy = false; current = i;
         var e = data.events[i];
@@ -63,8 +75,8 @@
           lineEl[a] = el('line', { x1: pos[e.source].x, y1: pos[e.source].y, x2: pos[a].x, y2: pos[a].y, 'class': 'cl' }, gLines);
         });
         chips.forEach(function (c, k) { c.setAttribute('aria-pressed', String(k === i)); });
-        note.textContent = e.name + ' (' + e.date + '): a shock of ' + pct(e.shock) + ' hits ' + (NAMES[e.source] || e.source) + '.';
-        if (runBtn) runBtn.textContent = 'Run it';
+        note.textContent = e.name + ' (' + e.date + '): a shock of ' + pct(e.shock) + ' hits ' + (NAMES[e.source] || e.source) + '. Watch where it spreads.';
+        fillRank(e, false);
       }
       function finish(e) {
         var t3 = top3(e);
@@ -73,9 +85,8 @@
           lineEl[a].classList.add('lit'); lineEl[a].style.strokeDasharray = ''; lineEl[a].style.strokeDashoffset = '';
         });
         nodeEl[e.source].classList.add('on');
-        note.textContent = e.name + ': the model says the biggest ripples reach ' + names(t3) + '. A bigger circle means a bigger spillover.';
-        if (runBtn) runBtn.textContent = 'Run again';
-        if (nextBtn) nextBtn.hidden = false;
+        note.textContent = e.name + ': the biggest ripples reach ' + names(t3) + '. Longer bars mean a bigger spillover. Pick another shock above to compare.';
+        fillRank(e, true);
         busy = false;
       }
       function run() {
@@ -84,7 +95,7 @@
         var e = data.events[current];
         if (reduce) { finish(e); return; }
         busy = true;
-        var t3 = top3(e), t0 = performance.now(), RING = 900, STEP = 420, last = 500 + t3.length * STEP + RING, rings = [];
+        var t3 = top3(e), t0 = performance.now(), RING = 1200, STEP = 700, last = 500 + t3.length * STEP + RING, rings = [];
         rings.push({ a: e.source, delay: 0, maxR: base * 2.2, r0: big, node: el('circle', { cx: CX, cy: CY, r: big, 'class': 'ring' }, gRings) });
         t3.forEach(function (a, i) {
           rings.push({ a: a, delay: 500 + i * STEP, maxR: base * (1 + 1.6 * size(e, a)), r0: base, node: el('circle', { cx: pos[a].x, cy: pos[a].y, r: base, 'class': 'ring' }, gRings) });
@@ -113,13 +124,11 @@
         data.events.forEach(function (e, i) {
           var b = document.createElement('button');
           b.type = 'button'; b.textContent = e.name; b.setAttribute('aria-pressed', 'false');
-          b.addEventListener('click', function () { if (busy) return; current = i; started = true; run(); });
+          b.addEventListener('click', function () { if (busy) return; current = i; started = true; run(); }); // choosing a shock plays it
           chipsBox.appendChild(b); chips.push(b);
         });
         chipsBox.hidden = false;
       }
-      if (runBtn) { runBtn.hidden = false; runBtn.addEventListener('click', function () { started = true; run(); }); }
-      if (nextBtn) nextBtn.addEventListener('click', function () { if (busy) return; current = (current + 1) % data.events.length; started = true; run(); });
       select(0);
 
       // Once, when it first scrolls into view, so the visual is alive without being asked.

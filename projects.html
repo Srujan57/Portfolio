@@ -55,10 +55,10 @@
         <article class="work" id="work-transferiq" data-flow>
           <div class="work-art">
             <svg class="diagram" viewBox="0 0 320 170" role="img" aria-label="Diagram: three models (market perception, inherent ability, club utility) feed an equal-weight average that produces a player value.">
-            <path class="r" data-to="tq-avg" d="M70 36Q112 34 152 80"/>
-            <path class="r" data-to="tq-avg" d="M70 85 L152 85"/>
-            <path class="r" data-to="tq-avg" d="M70 134Q112 136 152 90"/>
-            <path class="r" data-to="tq-val" d="M178 85 L267 85"/>
+            <path class="r" data-say="Model 1 rates the player's on-pitch ability for their position." data-to="tq-avg" d="M70 36Q112 34 152 80"/>
+            <path class="r" data-say="Model 2 rates how useful the player is to their club: minutes, reliability, contract." data-to="tq-avg" d="M70 85 L152 85"/>
+            <path class="r" data-say="Model 3 rates how the market sees the player: prestige, league, transfer history." data-to="tq-avg" d="M70 134Q112 136 152 90"/>
+            <path class="r" data-say="The three estimates are averaged into one market value. R² 0.863 on the 2024 season it never saw." data-to="tq-val" d="M178 85 L267 85"/>
             <g class="pn"><circle cx="56" cy="35" r="12"/><text x="56" y="60">Inherent ability</text></g>
             <g class="pn"><circle cx="56" cy="85" r="12"/><text x="56" y="110">Club utility</text></g>
             <g class="pn"><circle cx="56" cy="135" r="12"/><text x="56" y="160">Market perception</text></g>
@@ -68,10 +68,11 @@
             <circle class="dot" r="5" cx="-20" cy="-20"/>
           </svg>
             <div class="btn-row">
-            <button class="btn btn--small run" type="button" hidden>Trace the data flow</button>
+            <button class="btn btn--small run" type="button" hidden>Play walkthrough</button>
             <a class="btn btn--small" href="https://transferiq.streamlit.app/" rel="noopener">Live demo</a>
             <a class="btn btn--small" href="https://github.com/Srujan57/TransferIQ" rel="noopener">GitHub</a>
           </div>
+            <p class="note" data-default aria-live="polite">Press play to follow the data from input to result.</p>
           </div>
           <div class="work-text">
             <h3>TransferIQ</h3>
@@ -91,14 +92,21 @@
         <!-- CASCADE: the ripple is drawn from the saved results in data/cascade.json -->
         <article class="work" id="work-cascade-card">
           <div class="work-art">
+            <p class="howto"><span>1</span> Pick a past market shock. The white circle is where it hits. The gold circles are where CASCADE says it spreads.</p>
+            <div class="chips" id="cascade-chips" role="group" aria-label="Choose a past market shock" hidden></div>
             <svg class="diagram" id="work-cascade" viewBox="0 0 320 236" role="img" aria-label="A market shock hits one asset in the middle. The three assets the model says feel it most light up, and a bigger circle means a bigger spillover.">
-          </svg>
+            </svg>
+            <ul class="legend" aria-hidden="true">
+              <li><i class="lg lg-src"></i>Where the shock hits</li>
+              <li><i class="lg lg-hit"></i>Biggest ripple effects</li>
+              <li><i class="lg lg-dim"></i>Barely affected</li>
+            </ul>
+            <p class="howto"><span>2</span> What the model says</p>
+            <ol class="rank" id="cascade-rank" aria-live="polite"></ol>
+            <p class="note" id="cascade-note" aria-live="polite">Loading the saved results…</p>
             <div class="btn-row">
-            <button class="btn btn--small run" type="button" hidden>Trace the data flow</button>
-            <button class="btn btn--small" type="button" id="cascade-next" hidden>Try another shock</button>
-            <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" rel="noopener">GitHub</a>
-          </div>
-            <p class="note" id="cascade-note" aria-live="polite">Press the button to send a past market shock through the network.</p>
+              <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" rel="noopener">GitHub</a>
+            </div>
           </div>
           <div class="work-text">
             <h3>CASCADE</h3>
@@ -125,10 +133,10 @@
         <article class="work" id="work-iris" data-flow>
           <div class="work-art">
             <svg class="diagram" viewBox="0 0 320 170" role="img" aria-label="Diagram: an OCT scan goes through a U-Net that segments retinal layers, the layer thicknesses go to a classifier, which gives a prediction.">
-            <path class="r" data-to="i-unet" d="M51 56 L94 92"/>
-            <path class="r" data-to="i-thick" d="M118 92 L160 56"/>
-            <path class="r" data-to="i-clf" d="M180 56 L224 92"/>
-            <path class="r" data-to="i-out" d="M246 92 L276 56"/>
+            <path class="r" data-say="An OCT scan of the retina goes into a U-Net, which outlines each retinal layer." data-to="i-unet" d="M51 56 L94 92"/>
+            <path class="r" data-say="From those outlines it measures how thick each layer is." data-to="i-thick" d="M118 92 L160 56"/>
+            <path class="r" data-say="A classifier reads the thickness measurements." data-to="i-clf" d="M180 56 L224 92"/>
+            <path class="r" data-say="It outputs a prediction. This is research only, not a diagnosis." data-to="i-out" d="M246 92 L276 56"/>
             <g class="pn"><circle cx="40" cy="50" r="12"/><text x="40" y="26">OCT scan</text></g>
             <g class="pn x" id="i-unet"><path d="M93 88l24 24M117 88l-24 24"/><text x="105" y="134">U-Net</text></g>
             <g class="pn" id="i-thick"><circle cx="170" cy="50" r="12"/><text x="170" y="26">Layer thickness</text></g>
@@ -137,9 +145,10 @@
             <circle class="dot" r="5" cx="-20" cy="-20"/>
           </svg>
             <div class="btn-row">
-            <button class="btn btn--small run" type="button" hidden>Trace the data flow</button>
+            <button class="btn btn--small run" type="button" hidden>Play walkthrough</button>
             <a class="btn btn--small" href="https://github.com/Srujan57/IRIS-Intelligent-Retinal-Imaging-Screener" rel="noopener">GitHub</a>
           </div>
+            <p class="note" data-default aria-live="polite">Press play to follow the data from input to result.</p>
           </div>
           <div class="work-text">
             <h3>IRIS</h3>

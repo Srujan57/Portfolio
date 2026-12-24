@@ -21,7 +21,7 @@
     var routes = Array.prototype.slice.call(svg.querySelectorAll('.r'));
     var nodes = Array.prototype.slice.call(svg.querySelectorAll('.pn'));
     var dot = svg.querySelector('.dot');
-    var busy = false;
+    var busy = false, note = card.querySelector('.note'), started = false;
     routes.forEach(arrowhead);
     btn.hidden = false;
 
@@ -36,18 +36,20 @@
       routes.forEach(function (r) { r.classList.add('lit'); });
       svg.classList.add('done');
       busy = false;
-      btn.textContent = 'Trace again';
+      btn.textContent = 'Replay';
     }
-    btn.addEventListener('click', function () {
+    function play() {
       if (busy) return;
+      started = true;
       reset();
-      if (reduce) { finishAll(); return; }
+      if (reduce) { if (note) note.textContent = routes[routes.length - 1].dataset.say || ''; finishAll(); return; }
       busy = true;
       nodes.forEach(function (n) { if (!n.id) n.classList.add('on'); }); // the inputs
       var i = 0;
       (function next() {
         if (i >= routes.length) { finishAll(); return; }
-        var r = routes[i++], len = r.getTotalLength(), t0 = performance.now(), DUR = 560;
+        var r = routes[i++]; if (note && r.dataset.say) note.textContent = r.dataset.say;
+        var len = r.getTotalLength(), t0 = performance.now(), DUR = 900;
         r.style.strokeDasharray = len + ' ' + len;
         r.style.strokeDashoffset = len;
         r.classList.add('lit');
@@ -60,11 +62,18 @@
           else {
             var target = document.getElementById(r.dataset.to);
             if (target) target.classList.add('on');
-            next();
+            setTimeout(next, 1100); // a beat to read the caption
           }
         })(t0);
       })();
-    });
+    }
+    btn.addEventListener('click', play);
+    if ('IntersectionObserver' in window) { // plays itself once when it comes into view
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting && !started) { io.disconnect(); setTimeout(play, 400); }
+      }, { threshold: 0.6 });
+      io.observe(svg);
+    }
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-flow]'), setup);
 
@@ -72,8 +81,8 @@
   var cs = document.getElementById('work-cascade');
   if (cs && window.mountCascade) {
     window.mountCascade({
-      svg: cs, note: document.getElementById('cascade-note'),
-      run: document.querySelector('#work-cascade-card .run'), next: document.getElementById('cascade-next')
+      svg: cs, note: document.getElementById('cascade-note'), chips: document.getElementById('cascade-chips'),
+      rank: document.getElementById('cascade-rank'), auto: true
     });
   }
 })();

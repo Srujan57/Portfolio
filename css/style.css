@@ -198,6 +198,26 @@ section { padding-block: 3.2rem; }
 .diagram .pn.on circle { fill: var(--accent); stroke: var(--accent); }
 .diagram .pn.x path { stroke: var(--muted); stroke-width: 3.5; stroke-linecap: round; transition: stroke 0.2s; }
 .diagram .pn.x.on path { stroke: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips button {
+  min-height: var(--tap); padding: 0 0.9rem; font: 500 0.85rem var(--sans); color: var(--muted); background: transparent;
+  border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.chips button:hover { color: var(--text); border-color: var(--accent); }
+.chips button[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: transparent; }
+.howto { display: flex; gap: 0.7rem; align-items: baseline; margin: 0 0 0.8rem; font-size: 0.95rem; color: var(--muted); }
+.howto span { flex: none; display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 0.78rem var(--mono); }
+.work-art .chips { margin-bottom: 0.9rem; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.8rem 0 1.1rem; padding: 0; font-size: 0.82rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.lg { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-2); background: var(--surface-2); }
+.lg-src { background: var(--text); border-color: var(--text); }
+.lg-hit { background: var(--accent); border-color: var(--accent); }
+.rank { list-style: none; counter-reset: r; margin: 0 0 0.4rem; padding: 0; min-height: 6.6rem; }
+.rank li { counter-increment: r; display: grid; grid-template-columns: 1.4rem 8rem 1fr; align-items: center; gap: 0.5rem; padding: 0.35rem 0; font-size: 0.95rem; }
+.rank li::before { content: counter(r); font: 600 0.8rem var(--mono); color: var(--accent); }
+.rank .meter { height: 8px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.rank .meter i { display: block; height: 100%; border-radius: 8px; background: var(--accent); transition: width 0.7s ease; }
 .diagram text { fill: var(--muted); font: 500 11px var(--sans); text-anchor: middle; }
 .diagram .pn.on text { fill: var(--text); }
 .diagram .reveal { fill: var(--accent); font: 700 14px var(--serif); opacity: 0; transition: opacity 0.4s; }
