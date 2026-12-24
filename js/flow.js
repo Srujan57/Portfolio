@@ -21,32 +21,32 @@
     var routes = Array.prototype.slice.call(svg.querySelectorAll('.r'));
     var nodes = Array.prototype.slice.call(svg.querySelectorAll('.pn'));
     var dot = svg.querySelector('.dot');
-    var busy = false, note = card.querySelector('.note'), started = false;
+    var token = 0, note = card.querySelector('.note'), started = false;
     routes.forEach(arrowhead);
     btn.hidden = false;
 
     function reset() {
       svg.classList.remove('done');
       nodes.forEach(function (n) { n.classList.remove('on'); });
-      routes.forEach(function (r) { r.style.strokeDasharray = ''; r.style.strokeDashoffset = ''; r.classList.remove('lit'); });
+      routes.forEach(function (r) { r.style.strokeDasharray = ''; r.style.strokeDashoffset = ''; r.classList.remove('lit'); if (r.nextSibling && r.nextSibling.classList) r.nextSibling.classList.remove('show'); });
       dot.setAttribute('cx', -20); dot.setAttribute('cy', -20);
     }
     function finishAll() {
       nodes.forEach(function (n) { n.classList.add('on'); });
-      routes.forEach(function (r) { r.classList.add('lit'); });
+      routes.forEach(function (r) { r.classList.add('lit'); if (r.nextSibling && r.nextSibling.classList) r.nextSibling.classList.add('show'); });
       svg.classList.add('done');
-      busy = false;
       btn.textContent = 'Replay';
     }
-    function play() {
-      if (busy) return;
+    function play() { // pressing it again mid-walkthrough simply restarts it
+      var my = ++token;
       started = true;
       reset();
+      btn.textContent = 'Replay';
       if (reduce) { if (note) note.textContent = routes[routes.length - 1].dataset.say || ''; finishAll(); return; }
-      busy = true;
       nodes.forEach(function (n) { if (!n.id) n.classList.add('on'); }); // the inputs
       var i = 0;
       (function next() {
+        if (my !== token) return;
         if (i >= routes.length) { finishAll(); return; }
         var r = routes[i++]; if (note && r.dataset.say) note.textContent = r.dataset.say;
         var len = r.getTotalLength(), t0 = performance.now(), DUR = 900;
@@ -54,6 +54,7 @@
         r.style.strokeDashoffset = len;
         r.classList.add('lit');
         (function frame(now) {
+          if (my !== token) return;
           var t = Math.min((now - t0) / DUR, 1);
           r.style.strokeDashoffset = len * (1 - t);
           var p = r.getPointAtLength(len * t);
@@ -62,7 +63,8 @@
           else {
             var target = document.getElementById(r.dataset.to);
             if (target) target.classList.add('on');
-            setTimeout(next, 1100); // a beat to read the caption
+            if (r.nextSibling && r.nextSibling.classList) r.nextSibling.classList.add('show'); // arrowhead lands with the dot
+            setTimeout(next, 800); // a beat to read the caption
           }
         })(t0);
       })();
