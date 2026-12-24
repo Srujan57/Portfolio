@@ -208,7 +208,24 @@ section { padding-block: 3rem; }
 
 /* 7. Experience track — rail on the left, cards on the right (the layout is the same
       with or without JavaScript; the car is added on top by js/app.js) */
-.track-tools { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.2rem; }
+.track-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }
+.seg { display: inline-flex; border: var(--edge); border-radius: var(--wob); overflow: hidden; background: var(--card); }
+.seg button {
+  min-height: var(--tap); padding: 0 1rem; font: 1.1rem var(--display); color: var(--ink);
+  background: none; border: 0; cursor: pointer;
+}
+.seg button + button { border-left: var(--edge); }
+.seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.track-wrap { position: relative; }
+.car {
+  position: absolute; z-index: 3; top: 0; left: 8px; width: 30px; height: 60px;
+  pointer-events: none; will-change: transform; filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.25));
+}
+.car svg { position: absolute; inset: 0; }
+.track-wrap[data-car='f1'] .car-super, .track-wrap[data-car='super'] .car-f1 { display: none; }
+.track-wrap.is-list .car { display: none; }
+.stop.passed::before { background: var(--track); }
+.stop.is-live.passed::before { background: var(--field); }
 .track { list-style: none; margin: 0; padding: 0; position: relative; }
 .track::before { /* the road */
   content: ''; position: absolute; left: 21px; top: 0; bottom: 0; width: 0;

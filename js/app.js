@@ -40,16 +40,71 @@
     timed.classList.toggle('is-live', now >= start && now <= end);
   }
 
-  // ── Experience: "show as list" ──────────────────────────────────────────
+  // ── Experience: car on the track, car picker, "show as list" ────────────
+  var wrap = document.getElementById('track-wrap');
   var track = document.getElementById('track');
   var tools = document.getElementById('track-tools');
   var listBtn = document.getElementById('list-toggle');
-  if (track && tools && listBtn) {
+  var car = document.getElementById('car');
+  if (wrap && track && tools && listBtn) {
     tools.hidden = false;
+
     listBtn.addEventListener('click', function () {
-      var on = track.classList.toggle('is-list');
+      var on = !wrap.classList.contains('is-list');
+      wrap.classList.toggle('is-list', on);
+      track.classList.toggle('is-list', on);
       listBtn.setAttribute('aria-pressed', String(on));
       listBtn.textContent = on ? 'Show as track' : 'Show as list';
     });
+
+    var pick = document.getElementById('car-pick');
+    var saved = null;
+    try { saved = localStorage.getItem('car'); } catch (e) { /* ignore */ }
+    function setCar(kind) {
+      wrap.dataset.car = kind;
+      Array.prototype.forEach.call(pick.querySelectorAll('button'), function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.car === kind));
+      });
+      try { localStorage.setItem('car', kind); } catch (e) { /* ignore */ }
+    }
+    if (saved === 'f1' || saved === 'super') setCar(saved);
+    pick.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-car]');
+      if (b) setCar(b.dataset.car);
+    });
+
+    // The car is placed by scroll position only (no autonomous animation), uses
+    // transform only, and does no work while the track is off-screen.
+    if (car) {
+      car.hidden = false;
+      var stops = Array.prototype.slice.call(track.children);
+      var visible = false, queued = false;
+      var carH = 60;
+
+      var place = function () {
+        queued = false;
+        if (!visible || wrap.classList.contains('is-list')) return;
+        var r = wrap.getBoundingClientRect();
+        var span = Math.max(1, r.height - carH);
+        var p = (window.innerHeight * 0.45 - r.top) / r.height;
+        var y = Math.min(Math.max(p, 0), 1) * span;
+        var tops = stops.map(function (s) { return s.offsetTop + 30; });
+        car.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+        stops.forEach(function (s, i) { s.classList.toggle('passed', tops[i] <= y + carH / 2); });
+      };
+      var request = function () {
+        if (!queued) { queued = true; requestAnimationFrame(place); }
+      };
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request);
+      listBtn.addEventListener('click', request);
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          if (visible) request();
+        }).observe(wrap);
+      } else { visible = true; request(); }
+    }
   }
 })();
