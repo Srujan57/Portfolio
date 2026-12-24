@@ -43,6 +43,7 @@
       function fillRank(e, show) {
         if (!rank) return;
         rank.textContent = '';
+        if (!show) return; // nothing to rank until it has run
         top3(e).forEach(function (a, i) {
           var li = document.createElement('li');
           var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = NAMES[a] || a;
@@ -124,7 +125,7 @@
         data.events.forEach(function (e, i) {
           var b = document.createElement('button');
           b.type = 'button'; b.textContent = e.name; b.setAttribute('aria-pressed', 'false');
-          b.addEventListener('click', function () { if (busy) return; current = i; started = true; run(); }); // choosing a shock plays it
+          b.addEventListener('click', function () { current = i; started = true; busy = false; run(); }); // choosing a shock always plays it, even mid-animation // choosing a shock plays it
           chipsBox.appendChild(b); chips.push(b);
         });
         chipsBox.hidden = false;

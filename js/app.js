@@ -50,7 +50,7 @@
 
   // ── Gentle fade-up as things arrive (text is never hidden without JavaScript) ──
   if ('IntersectionObserver' in window) {
-    var items = document.querySelectorAll('.sec-head, .stop, .work, .bench li, .toolkit > div, .clubs li, .facts-sheet, .stats > div, .contact-lead');
+    var items = document.querySelectorAll('.sec-head, .stop, .work, .bench li, .toolkit > div, .clubs li, .facts-sheet, .stats > div, .contact-card');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.01 });

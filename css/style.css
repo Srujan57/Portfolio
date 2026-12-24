@@ -165,10 +165,29 @@ section { padding-block: 3.2rem; }
   .stop h3 { margin-top: -0.1rem; }
 }
 
-/* 7. Contact */
-.contact-lead { font: 500 clamp(1.5rem, 4.6vw, 2.2rem)/1.25 var(--serif); max-width: 36rem; margin: 0 0 1.6rem; }
-.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-bottom: 1.2rem; }
-.mail { font: 500 clamp(1.1rem, 3.6vw, 1.5rem) var(--sans); color: var(--accent); min-height: var(--tap); display: inline-flex; align-items: center; word-break: break-all; }
+/* 7. Contact: one card, message on the left, three ways to reach me on the right */
+.contact-card {
+  position: relative; display: grid; gap: 1.8rem; padding: 1.6rem; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
+}
+.contact-card::before { /* a thin brass edge along the top */
+  content: ''; position: absolute; left: 1.6rem; right: 1.6rem; top: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 70%);
+}
+.contact-lead { font: 600 clamp(1.6rem, 4.6vw, 2.2rem)/1.2 var(--serif); letter-spacing: -0.01em; margin: 0 0 0.8rem; }
+.contact-sub { color: var(--muted); max-width: 26rem; margin: 0 0 1.3rem; }
+.contact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); align-self: center; }
+.contact-list li { border-bottom: 1px solid var(--line); }
+.contact-list a {
+  display: grid; grid-template-columns: 5.2rem 1fr auto; align-items: center; gap: 0.8rem; min-height: 4rem; padding: 0.4rem 0.2rem;
+  text-decoration: none; color: var(--text); transition: color 0.15s, padding 0.2s;
+}
+.contact-list .k { font: 500 0.76rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.contact-list .v { font: 500 1.02rem var(--sans); min-width: 0; overflow-wrap: anywhere; }
+.contact-list .go { color: var(--muted); font-size: 1.15rem; transition: transform 0.2s, color 0.15s; }
+.contact-list a:hover { color: var(--accent); padding-left: 0.5rem; }
+.contact-list a:hover .go { color: var(--accent); transform: translateX(3px); }
+@media (min-width: 820px) { .contact-card { grid-template-columns: 1fr 1.1fr; gap: 3rem; padding: 2.4rem; } .contact-card::before { left: 2.4rem; right: 2.4rem; } }
 
 /* 8. Projects */
 .plays { display: grid; gap: 1.6rem; }
@@ -213,6 +232,7 @@ section { padding-block: 3.2rem; }
 .lg { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-2); background: var(--surface-2); }
 .lg-src { background: var(--text); border-color: var(--text); }
 .lg-hit { background: var(--accent); border-color: var(--accent); }
+.rank:empty::before { content: 'Pick a shock above to see where it spreads.'; color: var(--muted); font-size: 0.92rem; }
 .rank { list-style: none; counter-reset: r; margin: 0 0 0.4rem; padding: 0; min-height: 6.6rem; }
 .rank li { counter-increment: r; display: grid; grid-template-columns: 1.4rem 8rem 1fr; align-items: center; gap: 0.5rem; padding: 0.35rem 0; font-size: 0.95rem; }
 .rank li::before { content: counter(r); font: 600 0.8rem var(--mono); color: var(--accent); }
