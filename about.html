@@ -6,12 +6,12 @@
   <title>About me | Srujan Shedimane</title>
   <meta name="description" content="About Srujan Shedimane: Computer Science (cybersecurity) at Ohio State, class of 2028. Water polo, swimming, cricket, F1 and Kannada.">
   <link rel="canonical" href="https://srujan-shedimane-portfolio.com/about.html">
-  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Srujan Shedimane">
   <meta property="og:title" content="About me | Srujan Shedimane">
-  <meta property="og:description" content="The locker room: sports, cars, language and the clubs I'm part of.">
+  <meta property="og:description" content="Who I am outside the code, and the clubs I am part of.">
   <meta property="og:url" content="https://srujan-shedimane-portfolio.com/about.html">
   <meta property="og:image" content="https://srujan-shedimane-portfolio.com/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -42,35 +42,30 @@
 
 <main id="main">
   <section>
-    <div class="wrap">
-      <!-- Player card: always visible -->
-      <div class="player">
-        <figure class="id-photo">
-          <img src="img/photo-720.jpg" width="720" height="1080" alt="Srujan Shedimane in a navy suit and striped tie">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="jersey" aria-hidden="true">7</span>
-        </figure>
-        <div class="card sheet">
-          <p class="kicker">Player card</p>
-          <h1>Srujan Shedimane</h1>
-          <dl>
-            <div><dt>Home</dt><dd>Home is Schaumburg, IL.</dd></div>
-            <div><dt>School</dt><dd>CS (cybersecurity) at Ohio State, class of 2028.</dd></div>
-            <div><dt>Trade</dt><dd>I build AI systems.</dd></div>
-            <div><dt>Record</dt><dd>3.95 GPA, Dean's List every semester.</dd></div>
-          </dl>
-        </div>
+    <div class="wrap about-top">
+      <figure class="portrait">
+        <img src="img/photo-720.jpg" width="720" height="1080" alt="Srujan Shedimane in a navy suit and striped tie">
+      </figure>
+      <div class="facts-sheet">
+        <p class="eyebrow">About</p>
+        <h1 class="page-title">Srujan Shedimane</h1>
+        <dl>
+          <div><dt>Home</dt><dd>Home is Schaumburg, IL.</dd></div>
+          <div><dt>School</dt><dd>CS (cybersecurity) at Ohio State, class of 2028.</dd></div>
+          <div><dt>Work</dt><dd>I build AI systems.</dd></div>
+          <div><dt>Record</dt><dd>3.95 GPA, Dean's List every semester.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="sec-head"><h2>The locker</h2></div>
-      <p class="hint" id="locker-hint" hidden>Tap an object to open it.</p>
-      <div class="cabinet">
-        <div class="cab-top"><span class="vents" aria-hidden="true"></span><span class="plate">SHEDIMANE</span><span class="vents" aria-hidden="true"></span></div>
-        <div class="cab-body">
+      <div class="sec-head">
+        <p class="num">01</p>
+        <h2>Beyond the code</h2>
+        <p class="hint" id="locker-hint" hidden>Tap one to open it.</p>
+      </div>
       <ul class="locker" id="locker">
         <li>
           <button type="button" class="obj" data-i="0" aria-haspopup="dialog">
@@ -115,8 +110,6 @@
           <p class="obj-line">Lived in Bangalore. I speak, read and write Kannada.</p>
         </li>
       </ul>
-        </div>
-      </div>
       <dialog id="locker-dialog" aria-labelledby="dlg-title">
         <div class="dlg-art" id="dlg-art"></div>
         <h3 id="dlg-title"></h3>
@@ -128,7 +121,11 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-head"><h2>Under the locker</h2><p>Where else you will find me on campus.</p></div>
+      <div class="sec-head">
+        <p class="num">02</p>
+        <h2>Involvement</h2>
+        <p>Where else you will find me on campus.</p>
+      </div>
       <ul class="clubs">
         <li><strong>Kannada Sangha</strong><span>Executive board: Outreach, and Design &amp; Events.</span></li>
         <li><strong>Cybersecurity Club</strong><span>Member.</span></li>
@@ -142,10 +139,6 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> Srujan Shedimane · Schaumburg, IL</span>
-    <button class="hoop" type="button" id="hoop" aria-label="Tiny basketball hoop. Press to take a shot.">
-      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="4" width="3" height="36" rx="1.5"/><path d="M6 10h8"/><path d="M14 10h22" /><path d="M16 11l4 12M22 11v12M28 11l-4 12M34 11l-4 12" class="net"/><circle id="hoop-ball" cx="25" cy="34" r="4.5"/></svg>
-    </button>
-    <span class="hoop-msg" id="hoop-msg" aria-live="polite"></span>
     <a href="index.html#contact">Contact</a>
   </div>
 </footer>

@@ -2,7 +2,6 @@
    Everything here is an enhancement: the pages are complete without it. */
 (function () {
   'use strict';
-
   var root = document.documentElement;
 
   // ── Theme: follows the system until the visitor picks one ───────────────
@@ -24,107 +23,50 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  // ── Experience: car on the track, car picker, "show as list" ────────────
-  var wrap = document.getElementById('track-wrap');
-  var track = document.getElementById('track');
-  var tools = document.getElementById('track-tools');
-  var listBtn = document.getElementById('list-toggle');
-  var car = document.getElementById('car');
-  if (wrap && track && tools && listBtn) {
-    tools.hidden = false;
-
-    listBtn.addEventListener('click', function () {
-      var on = !wrap.classList.contains('is-list');
-      wrap.classList.toggle('is-list', on);
-      track.classList.toggle('is-list', on);
-      listBtn.setAttribute('aria-pressed', String(on));
-      listBtn.textContent = on ? 'Show as track' : 'Show as list';
-    });
-
-    // The car is placed by scroll position only (no autonomous animation), uses
-    // transform only, and does no work while the track is off-screen.
-    if (car) {
-      car.hidden = false;
-      var stops = Array.prototype.slice.call(track.children);
-      var visible = false, queued = false;
-      var carH = 68, lastY = 0;
-
-      var place = function () {
-        queued = false;
-        if (!visible || wrap.classList.contains('is-list')) return;
-        var r = wrap.getBoundingClientRect();
-        var span = Math.max(1, r.height - carH);
-        var p = (window.innerHeight * 0.45 - r.top) / r.height;
-        var y = Math.min(Math.max(p, 0), 1) * span;
-        var tops = stops.map(function (s) { return s.offsetTop + 30; });
-        car.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
-        var dy = y - lastY; lastY = y;
-        if (dy > 0.4) car.dataset.dir = 'down'; else if (dy < -0.4) car.dataset.dir = 'up';
-        stops.forEach(function (s, i) { s.classList.toggle('passed', tops[i] <= y + carH / 2); });
-      };
-      var request = function () {
-        if (!queued) { queued = true; requestAnimationFrame(place); }
-      };
-      window.addEventListener('scroll', request, { passive: true });
-      window.addEventListener('resize', request);
-      listBtn.addEventListener('click', request);
-
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          visible = entries[0].isIntersecting;
-          if (visible) request();
-        }).observe(wrap);
-      } else { visible = true; request(); }
+  // ── Scroll work (one rAF-throttled passive listener) ────────────────────
+  var bar = document.querySelector('.bar');
+  var tl = document.getElementById('timeline');
+  var stops = tl ? Array.prototype.slice.call(tl.children) : [];
+  var queued = false;
+  function frame() {
+    queued = false;
+    if (bar) {
+      var max = root.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1).toFixed(4) : 0);
+    }
+    if (tl) { // the timeline line draws down to the middle of the screen
+      var r = tl.getBoundingClientRect(), mid = window.innerHeight * 0.55;
+      var p = Math.min(Math.max((mid - r.top) / r.height, 0), 1);
+      tl.style.setProperty('--prog', p.toFixed(4));
+      stops.forEach(function (s) { s.classList.toggle('passed', s.getBoundingClientRect().top < mid - 8); });
     }
   }
-
-  // ── Scroll progress along the bottom edge of the bar ───────────────────
-  var bar = document.querySelector('.bar');
-  if (bar) {
-    var ticking = false;
-    var progress = function () {
-      ticking = false;
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1).toFixed(4) : 0);
-    };
-    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
-    progress();
+  function request() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+  if (bar || tl) {
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    frame();
   }
 
-  // ── Gentle fade-up as things arrive (only if the browser can observe; text is never hidden without JS) ──
+  // ── Gentle fade-up as things arrive (text is never hidden without JavaScript) ──
   if ('IntersectionObserver' in window) {
-    var items = document.querySelectorAll('.sec-head, .stop .card, .play, .bench li, .bag .card, .clubs li, .sheet, .stats li');
+    var items = document.querySelectorAll('.sec-head, .stop, .work, .bench li, .toolkit > div, .clubs li, .facts-sheet, .stats > div, .contact-lead');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.01 });
-    document.documentElement.classList.add('reveal-ready');
+    root.classList.add('reveal-ready');
     Array.prototype.forEach.call(items, function (n) { n.classList.add('rv'); io.observe(n); });
   }
 
-  // ── Footer: tiny basketball hoop (a small extra) ────────────────────────
-  var hoop = document.getElementById('hoop');
-  if (hoop) {
-    var hb = document.getElementById('hoop-ball');
-    var hmsg = document.getElementById('hoop-msg');
-    var shots = 0, going = false;
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    hoop.addEventListener('click', function () {
-      if (going) return;
-      shots++;
-      var swish = shots % 3 !== 2; // not rigged: it rims out now and then
-      function done() {
-        going = false; hb.setAttribute('cx', 25); hb.setAttribute('cy', 34);
-        hmsg.textContent = swish ? 'Swish.' : 'Rim out. Try again.';
-      }
-      if (reduceMotion) { done(); return; }
-      going = true;
-      var t0 = performance.now(), DUR = 650;
-      (function frame(now) {
-        var t = Math.min((now - t0) / DUR, 1);
-        var x = 25 + (swish ? 4 : 12) * t, y = 34 - 52 * t + (swish ? 45 : 30) * t * t;
-        hb.setAttribute('cx', x.toFixed(1)); hb.setAttribute('cy', y.toFixed(1));
-        if (t < 1) requestAnimationFrame(frame); else done();
-      })(t0);
+  // ── Contact: copy the email address ─────────────────────────────────────
+  var copy = document.getElementById('copy-email');
+  if (copy && navigator.clipboard && navigator.clipboard.writeText) {
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(copy.dataset.email).then(function () {
+        copy.textContent = 'Copied';
+        setTimeout(function () { copy.textContent = 'Copy email'; }, 1800);
+      }, function () { copy.hidden = true; });
     });
   }
 })();

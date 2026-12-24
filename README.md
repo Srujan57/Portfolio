@@ -9,13 +9,13 @@ npm run build      # copies the site into dist/ (what Vercel serves)
 ```
 
 ## Layout
-- `index.html` Home: hero (TransferIQ pitch), experience track (car), contact (cricket), footer hoop
-- `projects.html` the playbook (TransferIQ, CASCADE, IRIS), the bench, skills
-- `about.html` player card and locker
+- `index.html` Home: hero (live CASCADE network), experience timeline, contact
+- `projects.html` selected work (TransferIQ, CASCADE, IRIS), more projects, toolkit
+- `about.html` portrait and facts, interests, involvement
 - `js/` one small script per feature; every page works without JavaScript
 - `data/cascade.json` generated from CASCADE's saved results:
   `node scripts/make-cascade-data.mjs <path-to-CASCADE-repo>`
-- `img/locker/*.svg` the locker images (self-contained, shaded illustrations)
+- `img/locker/*.svg` the interest illustrations on the About page (self-contained SVGs)
 
 ## Security and compatibility
 - `vercel.json` sends a strict Content Security Policy (scripts, styles, images, fonts only from the

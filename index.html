@@ -6,8 +6,8 @@
   <title>Srujan Shedimane | CS student, AI systems builder</title>
   <meta name="description" content="Srujan Shedimane is a Computer Science student at Ohio State (cybersecurity, class of 2028) who builds AI systems: ML research, full-stack software and security.">
   <link rel="canonical" href="https://srujan-shedimane-portfolio.com/">
-  <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Srujan Shedimane">
   <meta property="og:title" content="Srujan Shedimane | CS student, AI systems builder">
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://srujan-shedimane-portfolio.com/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Srujan Shedimane, drawn in ink on paper with a pool wave">
+  <meta property="og:image:alt" content="Srujan Shedimane, CS student and AI systems builder">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -43,122 +43,56 @@
 </header>
 
 <main id="main">
-
-  <!-- HERO: TransferIQ (soccer). The ball is the data; it passes through three models and an average. -->
   <section class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow">Ohio State University · Class of 2028 · GPA 3.95</p>
-      <h1><span>Srujan Shedimane</span></h1>
-      <p class="role">I build AI systems.</p>
-      <p class="sub">Computer Science student (Information and Computation Assurance, cybersecurity). AI/ML research, full-stack software and security.</p>
-      <div class="btn-row">
-        <a class="btn btn--solid" href="projects.html">See my projects</a>
-        <a class="btn" href="#experience">Experience</a>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Ohio State University · Class of 2028 · GPA 3.95</p>
+        <h1>Srujan Shedimane</h1>
+        <p class="role">I build AI systems.</p>
+        <p class="sub">Computer Science student (Information and Computation Assurance, cybersecurity). AI/ML research, full-stack software and security.</p>
+        <div class="btn-row">
+          <a class="btn btn--solid" href="projects.html">See my projects</a>
+          <a class="btn" href="#experience">Experience</a>
+        </div>
       </div>
-      <ul class="stats" aria-label="Highlights">
-        <li><b>R² 0.863</b><span>TransferIQ, held-out 2024 season</span></li>
-        <li><b>319,000</b><span>Supreme Court docket entries sorted</span></li>
-        <li><b>30+ reps</b><span>use the scheduler I built</span></li>
-      </ul>
+      <figure class="viz">
+        <svg id="hero-cascade" viewBox="0 0 520 340" role="img" aria-label="A network of 10 assets. A market shock hits one of them and the three assets the CASCADE model says feel it most light up.">
+        </svg>
+        <figcaption>
+          <p class="viz-title">CASCADE <span>· saved model outputs</span></p>
+          <div class="chips" id="hero-chips" role="group" aria-label="Choose a past market shock" hidden></div>
+          <p class="viz-note" id="hero-note" aria-live="polite">Loading the saved results…</p>
+        </figcaption>
+      </figure>
     </div>
-
-    <figure class="wrap pitch-fig">
-      <svg class="pitch" id="pitch" viewBox="0 0 400 230" role="img" aria-labelledby="pitch-title">
-        <title id="pitch-title">A night-match tactics board. A ball is passed through three models and an equal-weight average, then shot into the goal: TransferIQ.</title>
-        <defs>
-          <linearGradient id="turf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7045"/><stop offset="1" stop-color="#1c4a2d"/></linearGradient>
-          <radialGradient id="flood" cx=".22" cy="0" r="1.05"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-          <radialGradient id="flood2" cx=".95" cy="0" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-          <radialGradient id="vig" cx=".5" cy=".5" r=".78"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
-        </defs>
-        <rect class="turf" x="0" y="0" width="400" height="230" fill="url(#turf)"/>
-        <g class="mow"><rect x="6.0" y="6" width="48.5" height="218" fill="#fff" opacity="0"/><rect x="54.5" y="6" width="48.5" height="218" fill="#fff" opacity="0.045"/><rect x="103.0" y="6" width="48.5" height="218" fill="#fff" opacity="0"/><rect x="151.5" y="6" width="48.5" height="218" fill="#fff" opacity="0.045"/><rect x="200.0" y="6" width="48.5" height="218" fill="#fff" opacity="0"/><rect x="248.5" y="6" width="48.5" height="218" fill="#fff" opacity="0.045"/><rect x="297.0" y="6" width="48.5" height="218" fill="#fff" opacity="0"/><rect x="345.5" y="6" width="48.5" height="218" fill="#fff" opacity="0.045"/></g>
-        <rect width="400" height="230" fill="url(#flood)"/><rect width="400" height="230" fill="url(#flood2)"/>
-        <g class="lines" fill="none">
-          <rect x="6" y="6" width="388" height="218" rx="6"/>
-          <rect x="296" y="46" width="98" height="138"/>
-          <rect x="352" y="84" width="42" height="62"/>
-          <path d="M296 94a30 30 0 0 1 0 42"/>
-          <path d="M6 96a20 20 0 0 1 0 38"/>
-          <circle cx="373" cy="115" r="1.6" fill="#f1eee2"/>
-        </g>
-        <g class="crowd-mates"><circle cx="78" cy="34" r="6"/><circle cx="76" cy="196" r="6"/><circle cx="205" cy="30" r="6"/><circle cx="212" cy="198" r="6"/><circle cx="330" cy="30" r="6"/></g>
-        <g class="rivals"><path d="M186 62l9 9M195 62l-9 9"/><path d="M326 62l9 9M335 62l-9 9"/><path d="M330 166l9 9M339 166l-9 9"/></g>
-        <g class="goal-net" fill="none"><path d="M394 98h8"/><path d="M394 104h8"/><path d="M394 110h8"/><path d="M394 116h8"/><path d="M394 122h8"/><path d="M394 128h8"/><path d="M397 96v40"/><path d="M400 96v40"/><rect x="394" y="96" width="6" height="38" class="posts"/></g>
-        <g class="chalk-group" fill="none">
-          <path class="chalk" d="M40 115Q82 52 140 50"/>
-          <path class="chalk" d="M140 50Q172 82 140 115"/>
-          <path class="chalk" d="M140 115Q172 148 140 180"/>
-          <path class="chalk" d="M140 180Q226 206 255 115"/>
-          <path class="chalk" d="M255 115Q336 56 394 115"/>
-        </g>
-        <g class="node" data-node="1"><circle class="pulse" cx="140" cy="50" r="13"/><circle class="disc" cx="140" cy="50" r="13"/><text x="140" y="80">Inherent ability</text></g>
-        <g class="node" data-node="2"><circle class="pulse" cx="140" cy="115" r="13"/><circle class="disc" cx="140" cy="115" r="13"/><text x="140" y="145">Club utility</text></g>
-        <g class="node" data-node="3"><circle class="pulse" cx="140" cy="180" r="13"/><circle class="disc" cx="140" cy="180" r="13"/><text x="140" y="210">Market perception</text></g>
-        <g class="node avg" data-node="4"><circle class="pulse" cx="255" cy="115" r="14"/><path d="M244 104l22 22M266 104l-22 22"/><text x="255" y="146">Average</text></g>
-        <g id="pitch-trail"></g>
-        <g class="ball" id="pitch-ball" tabindex="0" role="button" aria-label="Take the shot: flick or press the ball">
-          <circle class="hit-area" cx="40" cy="115" r="26"/>
-          <circle class="hint" cx="40" cy="115" r="13"/>
-          <ellipse class="ball-shadow" cx="42" cy="127" rx="10" ry="3"/>
-          <circle class="ball-body" cx="40" cy="115" r="11"/>
-          <path class="ball-seam" d="M40 108l6 4-2 7h-8l-2-7z"/>
-        </g>
-        <text class="r2" id="pitch-r2" x="200" y="22" text-anchor="middle">R² 0.000</text>
-        <text class="goal-stamp" x="318" y="214" text-anchor="middle">GOAL!</text>
-        <rect width="400" height="230" fill="url(#vig)" pointer-events="none"/>
-      </svg>
-      <figcaption>
-        <strong>TransferIQ.</strong> <span id="pitch-caption" aria-live="polite">Flick the ball. It passes through three models and an equal-weight average.</span>
-        <button class="btn btn--small" type="button" id="pitch-btn" hidden>Take the shot</button>
-      </figcaption>
-    </figure>
+    <div class="wrap">
+      <div class="stats" aria-label="Highlights">
+        <div><b>R² 0.863</b><span>TransferIQ, held-out 2024 season</span></div>
+        <div><b>319,000</b><span>Supreme Court docket entries sorted</span></div>
+        <div><b>30+ reps</b><span>use the scheduler I built</span></div>
+      </div>
+    </div>
   </section>
 
-  <!-- EXPERIENCE (cars) — newest first, each role is a pit stop -->
   <section id="experience">
     <div class="wrap">
       <div class="sec-head">
+        <p class="num">01</p>
         <h2>Experience</h2>
-        <p>Newest first. Each role is a pit stop.</p>
+        <p>Research, internships and a startup, newest first.</p>
       </div>
-      <div class="track-tools" id="track-tools" hidden>
-        <button class="btn btn--small" type="button" id="list-toggle" aria-pressed="false">Show as list</button>
-      </div>
-      <div class="track-wrap" id="track-wrap">
-      <div class="car" id="car" aria-hidden="true" hidden>
-        <!-- Original F1-style car, top view, nose pointing down the track. No team or brand marks. -->
-        <svg class="car-f1" viewBox="0 0 40 90" width="30" height="68" focusable="false">
-          <g stroke="#f1eee2" stroke-width=".9" stroke-linejoin="round">
-            <rect x="5" y="2" width="30" height="7" rx="1.5" fill="#f5f1e6"/>
-            <rect x="2" y="15" width="8" height="16" rx="2.5" fill="#151a22"/>
-            <rect x="30" y="15" width="8" height="16" rx="2.5" fill="#151a22"/>
-            <rect x="2.5" y="58" width="7" height="14" rx="2.5" fill="#151a22"/>
-            <rect x="30.5" y="58" width="7" height="14" rx="2.5" fill="#151a22"/>
-            <path d="M10 22h20M10 65h20" fill="none" stroke="#151a22" stroke-width="2.2"/>
-            <path d="M16 9h8l1 14 5 6-1 22-4 6h-10l-4-6-1-22 5-6z" fill="#e0452f"/>
-            <path d="M12 38h16l-1 16H13z" fill="#c43723"/>
-            <path d="M18 50h4l1.5 24-3.5 8-3.5-8z" fill="#e0452f"/>
-            <ellipse cx="20" cy="37" rx="3.4" ry="4.6" fill="#151a22"/>
-            <path d="M14.6 32.5Q20 28.5 25.4 32.5" fill="none" stroke="#151a22" stroke-width="1.6"/>
-            <path d="M16 20h8" stroke="#f5f1e6" stroke-width="1.4" fill="none"/>
-            <rect x="4" y="82" width="32" height="6" rx="1.5" fill="#f5f1e6"/>
-          </g>
-        </svg>
-      </div>
-      <ol class="track" id="track">
-
-        <li class="stop is-live" id="stop-jakib">
-          <article class="card">
-            <p class="when">Jan 2027 – Present</p>
+      <ol class="timeline" id="timeline">
+        <li class="stop is-live">
+          <p class="when">Jan 2027 – Present</p>
+          <div class="body">
             <h3>Software Engineering Intern</h3>
             <p class="org">Jakib.AI · Columbus, OH</p>
-          </article>
+            
+          </div>
         </li>
-
         <li class="stop">
-          <article class="card">
-            <p class="when">May – Aug 2026</p>
+          <p class="when">May – Aug 2026</p>
+          <div class="body">
             <h3>AI &amp; Automation Systems Intern</h3>
             <p class="org">Hemut (YC X25) · Remote</p>
             <ul>
@@ -166,47 +100,43 @@
               <li>Launched SEO tracking and a dashboard used by the 15+ person GTM and marketing team.</li>
               <li>Migrated 2 production codebases from Clerk to PropelAuth to cut auth costs.</li>
             </ul>
-          </article>
+          </div>
         </li>
-
         <li class="stop">
-          <article class="card">
-            <p class="when">May – Sep 2026</p>
+          <p class="when">May – Sep 2026</p>
+          <div class="body">
             <h3>AI Fellow</h3>
             <p class="org">Handshake</p>
             <ul>
               <li>Evaluated multi-turn LLM responses for failure modes and edge cases across algorithmic reasoning and technical domains.</li>
             </ul>
-          </article>
+          </div>
         </li>
-
         <li class="stop is-live">
-          <article class="card">
-            <p class="when">Mar 2026 – Present</p>
+          <p class="when">Mar 2026 – Present</p>
+          <div class="body">
             <h3>Undergraduate Research Assistant</h3>
             <p class="org">American Institutions and Methodology Lab, Ohio State</p>
             <ul>
               <li>Regex and LLM pipelines that sorted 319,000 Supreme Court docket entries into 8 categories, recovering 27,000 unclassified records.</li>
               <li>A classifier that flagged 7,521 of 99,000+ petition records as truncated, plus seeded LDA topic models on 22,000+ petitions.</li>
             </ul>
-          </article>
+          </div>
         </li>
-
         <li class="stop is-live">
-          <article class="card">
-            <p class="when">Mar 2026 – Present</p>
+          <p class="when">Mar 2026 – Present</p>
+          <div class="body">
             <h3>Undergraduate Research Assistant</h3>
             <p class="org">Ohio State, with the Comprehensive Cancer Center</p>
             <ul>
               <li>Led a RAG chatbot over 15+ research papers in a cancer-survivor cardiovascular health app.</li>
               <li>Ran MedSafetyBench and WildJailbreak safety evaluations.</li>
             </ul>
-          </article>
+          </div>
         </li>
-
         <li class="stop">
-          <article class="card">
-            <p class="when">Jan – Oct 2026</p>
+          <p class="when">Jan – Oct 2026</p>
+          <div class="body">
             <h3>Founding Software Developer</h3>
             <p class="org">ding! · Columbus, OH</p>
             <ul>
@@ -214,81 +144,46 @@
               <li>Built an anti-hallucination layer backed by 22 unit tests.</li>
               <li>Added field-level encryption and PII redaction across 13 sensitive data categories, with 200+ Vitest tests.</li>
             </ul>
-          </article>
+          </div>
         </li>
-
         <li class="stop">
-          <article class="card">
-            <p class="when">Jul – Aug 2025</p>
+          <p class="when">Jul – Aug 2025</p>
+          <div class="body">
             <h3>Tutor</h3>
             <p class="org">Schoolhouse.world</p>
             <ul>
               <li>Designed and ran an online SAT Math bootcamp for high school students: algebra, problem-solving and test-taking strategies.</li>
             </ul>
-          </article>
+          </div>
         </li>
-
         <li class="stop">
-          <article class="card">
-            <p class="when">Jun 2024</p>
+          <p class="when">Jun 2024</p>
+          <div class="body">
             <h3>iOS Development Intern</h3>
             <p class="org">Discovery Partners Institute</p>
             <ul>
               <li>Designed and built iOS apps in Swift.</li>
             </ul>
-          </article>
+          </div>
         </li>
       </ol>
-      </div>
     </div>
   </section>
 
-  <!-- CONTACT (cricket) -->
   <section id="contact">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Final ball</h2>
-        <p>Open to internships and research collaborations. Say hello, or hit a six first.</p>
+        <p class="num">02</p>
+        <h2>Contact</h2>
       </div>
-      <div class="card contact-card" id="contact-card">
-        <ul class="contact-links">
-          <li><a href="mailto:srujanshedimane@gmail.com">srujanshedimane@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/srujanshedimane" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://github.com/Srujan57" rel="noopener">GitHub</a></li>
-        </ul>
-        <div class="cricket" id="cricket" hidden>
-          <svg id="cricket-svg" viewBox="0 0 400 180" role="img" aria-label="A floodlit cricket stadium: a bowler on the right, a batter on the left, and a scoreboard. Bowl, then swipe or press Swing to hit a six.">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1633"/><stop offset=".55" stop-color="#2c2a63"/><stop offset="1" stop-color="#d9733f"/></linearGradient>
-              <radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
-              <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a45"/><stop offset="1" stop-color="#1b4a2b"/></linearGradient>
-            </defs>
-            <rect width="400" height="180" fill="url(#sky)"/>
-            <g class="stars" fill="#fff"><circle cx="90" cy="14" r="1"/><circle cx="130" cy="30" r="1.2"/><circle cx="300" cy="18" r="1"/><circle cx="332" cy="38" r="1"/><circle cx="62" cy="40" r="1"/><circle cx="270" cy="46" r="1.2"/></g>
-            <circle cx="26" cy="46" r="40" fill="url(#glow)"/><path d="M26 56V138" stroke="#2a3350" stroke-width="5"/><rect x="9" y="34" width="34" height="22" rx="3" fill="#1a2138" stroke="#0b1020" stroke-width="2"/><circle cx="15" cy="40" r="3.6" fill="#fff6c8"/><circle cx="26" cy="40" r="3.6" fill="#fff6c8"/><circle cx="37" cy="40" r="3.6" fill="#fff6c8"/><circle cx="15" cy="50" r="3.6" fill="#fff6c8"/><circle cx="26" cy="50" r="3.6" fill="#fff6c8"/><circle cx="37" cy="50" r="3.6" fill="#fff6c8"/><circle cx="374" cy="46" r="40" fill="url(#glow)"/><path d="M374 56V138" stroke="#2a3350" stroke-width="5"/><rect x="357" y="34" width="34" height="22" rx="3" fill="#1a2138" stroke="#0b1020" stroke-width="2"/><circle cx="363" cy="40" r="3.6" fill="#fff6c8"/><circle cx="374" cy="40" r="3.6" fill="#fff6c8"/><circle cx="385" cy="40" r="3.6" fill="#fff6c8"/><circle cx="363" cy="50" r="3.6" fill="#fff6c8"/><circle cx="374" cy="50" r="3.6" fill="#fff6c8"/><circle cx="385" cy="50" r="3.6" fill="#fff6c8"/>
-            <rect x="0" y="94" width="400" height="46" fill="#121830"/>
-            <g class="crowd"><circle cx="4.0" cy="111.9" r="2.4" fill="#34406b"/><circle cx="10.9" cy="112.7" r="2.4" fill="#555f8c"/><circle cx="17.8" cy="111.9" r="2.4" fill="#34406b"/><circle cx="24.7" cy="111.4" r="2.4" fill="#34406b"/><circle cx="31.6" cy="112.0" r="2.4" fill="#34406b"/><circle cx="38.5" cy="112.6" r="2.4" fill="#3a4572"/><circle cx="45.4" cy="111.9" r="2.4" fill="#2f3a63"/><circle cx="52.3" cy="111.2" r="2.4" fill="#3a4572"/><circle cx="59.2" cy="112.2" r="2.4" fill="#555f8c"/><circle cx="66.1" cy="112.9" r="2.4" fill="#34406b"/><circle cx="73.0" cy="112.3" r="2.4" fill="#34406b"/><circle cx="79.9" cy="111.0" r="2.4" fill="#34406b"/><circle cx="86.8" cy="111.1" r="2.4" fill="#3a4572"/><circle cx="93.7" cy="111.4" r="2.4" fill="#2f3a63"/><circle cx="100.6" cy="112.2" r="2.4" fill="#555f8c"/><circle cx="107.5" cy="111.7" r="2.4" fill="#34406b"/><circle cx="114.4" cy="112.7" r="2.4" fill="#34406b"/><circle cx="121.3" cy="111.5" r="2.4" fill="#46527f"/><circle cx="128.2" cy="112.0" r="2.4" fill="#3a4572"/><circle cx="135.1" cy="111.9" r="2.4" fill="#46527f"/><circle cx="142.0" cy="111.8" r="2.4" fill="#34406b"/><circle cx="148.9" cy="113.0" r="2.4" fill="#3a4572"/><circle cx="155.8" cy="112.4" r="2.4" fill="#46527f"/><circle cx="162.7" cy="112.5" r="2.4" fill="#34406b"/><circle cx="169.6" cy="111.6" r="2.4" fill="#3a4572"/><circle cx="176.5" cy="112.1" r="2.4" fill="#3a4572"/><circle cx="183.4" cy="111.8" r="2.4" fill="#46527f"/><circle cx="190.3" cy="111.8" r="2.4" fill="#3a4572"/><circle cx="197.2" cy="112.7" r="2.4" fill="#3a4572"/><circle cx="204.1" cy="111.4" r="2.4" fill="#3a4572"/><circle cx="211.0" cy="111.9" r="2.4" fill="#555f8c"/><circle cx="217.9" cy="111.8" r="2.4" fill="#34406b"/><circle cx="224.8" cy="112.3" r="2.4" fill="#46527f"/><circle cx="231.7" cy="111.7" r="2.4" fill="#46527f"/><circle cx="238.6" cy="111.7" r="2.4" fill="#555f8c"/><circle cx="245.5" cy="112.5" r="2.4" fill="#3a4572"/><circle cx="252.4" cy="111.3" r="2.4" fill="#3a4572"/><circle cx="259.3" cy="111.0" r="2.4" fill="#555f8c"/><circle cx="266.2" cy="112.6" r="2.4" fill="#2f3a63"/><circle cx="273.1" cy="112.4" r="2.4" fill="#2f3a63"/><circle cx="280.0" cy="111.9" r="2.4" fill="#2f3a63"/><circle cx="286.9" cy="113.0" r="2.4" fill="#2f3a63"/><circle cx="293.8" cy="111.8" r="2.4" fill="#555f8c"/><circle cx="300.7" cy="111.2" r="2.4" fill="#555f8c"/><circle cx="307.6" cy="113.0" r="2.4" fill="#3a4572"/><circle cx="314.5" cy="111.5" r="2.4" fill="#34406b"/><circle cx="321.4" cy="111.6" r="2.4" fill="#3a4572"/><circle cx="328.3" cy="111.4" r="2.4" fill="#555f8c"/><circle cx="335.2" cy="113.0" r="2.4" fill="#34406b"/><circle cx="342.1" cy="112.3" r="2.4" fill="#3a4572"/><circle cx="349.0" cy="111.1" r="2.4" fill="#2f3a63"/><circle cx="355.9" cy="111.4" r="2.4" fill="#46527f"/><circle cx="362.8" cy="111.0" r="2.4" fill="#34406b"/><circle cx="369.7" cy="111.7" r="2.4" fill="#46527f"/><circle cx="376.6" cy="111.8" r="2.4" fill="#3a4572"/><circle cx="383.5" cy="111.2" r="2.4" fill="#34406b"/><circle cx="390.4" cy="112.3" r="2.4" fill="#3a4572"/><circle cx="397.3" cy="112.2" r="2.4" fill="#46527f"/></g>
-            <rect x="0" y="136" width="400" height="44" fill="url(#grass)"/>
-            <path d="M0 136H400" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5" opacity=".85"/>
-            <rect x="14" y="146" width="372" height="12" rx="2" fill="#cdb67f" opacity=".85"/>
-            <path class="pitch-line" d="M60 146V158M340 146V158" />
-            <g class="stumps"><path d="M34 112V150M42 112V150M50 112V150"/><path d="M33 111h18"/></g>
-            <g class="person"><circle cx="84" cy="82" r="9"/><path d="M84 91V128M84 128L74 150M84 128L96 150M84 100L100 118"/></g>
-            <g class="bowler"><circle cx="372" cy="70" r="9"/><path d="M372 79V120M372 120L364 150M372 120L380 150M372 88L360 70"/></g>
-            <g id="bat" transform="rotate(-20 100 118)"><rect class="bat-blade" x="96" y="62" width="9" height="46" rx="3"/><rect x="99" y="108" width="3" height="14" rx="1"/></g>
-            <g class="board"><rect x="156" y="8" width="88" height="34" rx="5"/><text x="200" y="21" text-anchor="middle" class="bd-l">SIXES</text><text id="sb-n" x="200" y="38" text-anchor="middle" class="bd-n">0</text></g>
-            <g id="cricket-trail"></g>
-            <g id="confetti"></g>
-            <circle id="ball" cx="352" cy="62" r="6"/>
-            <text id="six" class="six" x="200" y="96" text-anchor="middle">SIX!</text>
-          </svg>
-          <div class="cricket-bar">
-            <button class="btn btn--small" type="button" id="bowl">Bowl</button>
-            <button class="btn btn--small" type="button" id="swing">Swing</button>
-            <span class="score">Sixes: <strong id="sixes">0</strong></span>
-          </div>
-          <p class="note" id="cricket-msg" aria-live="polite">Bowl, then swipe across the scene (or press Swing) as the ball reaches the bat.</p>
-        </div>
+      <p class="contact-lead">Open to internships and research collaborations. If you are building something with AI, I would like to hear about it.</p>
+      <div class="contact-row">
+        <a class="mail" href="mailto:srujanshedimane@gmail.com">srujanshedimane@gmail.com</a>
+        <button class="btn btn--small" type="button" id="copy-email" data-email="srujanshedimane@gmail.com" hidden>Copy email</button>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="https://www.linkedin.com/in/srujanshedimane" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Srujan57" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
@@ -297,16 +192,12 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> Srujan Shedimane · Schaumburg, IL</span>
-    <button class="hoop" type="button" id="hoop" aria-label="Tiny basketball hoop. Press to take a shot.">
-      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="4" width="3" height="36" rx="1.5"/><path d="M6 10h8"/><path d="M14 10h22" /><path d="M16 11l4 12M22 11v12M28 11l-4 12M34 11l-4 12" class="net"/><circle id="hoop-ball" cx="25" cy="34" r="4.5"/></svg>
-    </button>
-    <span class="hoop-msg" id="hoop-msg" aria-live="polite"></span>
     <a href="#top">Back to top</a>
   </div>
 </footer>
 
 <script src="js/app.js" defer></script>
-<script src="js/pitch.js" defer></script>
-<script src="js/cricket.js" defer></script>
+<script src="js/cascade.js" defer></script>
+<script src="js/hero.js" defer></script>
 </body>
 </html>
