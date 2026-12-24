@@ -41,8 +41,8 @@
   }
   function burst() { // a quick shower of confetti over the crowd
     if (reduce) return;
-    var cols = ['#ffd34d', '#ff7e68', '#5cb8e6', '#6cf08f', '#fff'], bits = [];
-    for (var n = 0; n < 30; n++) {
+    var cols = ['#ffd34d', '#ffffff', '#7cb9de'], bits = [];
+    for (var n = 0; n < 16; n++) {
       var e = document.createElementNS(NS, 'rect');
       e.setAttribute('width', 4); e.setAttribute('height', 6); e.setAttribute('fill', cols[n % cols.length]);
       confetti.appendChild(e);

@@ -78,6 +78,29 @@
     }
   }
 
+  // ── Scroll progress along the bottom edge of the bar ───────────────────
+  var bar = document.querySelector('.bar');
+  if (bar) {
+    var ticking = false;
+    var progress = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1).toFixed(4) : 0);
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
+    progress();
+  }
+
+  // ── Gentle fade-up as things arrive (only if the browser can observe; text is never hidden without JS) ──
+  if ('IntersectionObserver' in window) {
+    var items = document.querySelectorAll('.sec-head, .stop .card, .play, .bench li, .bag .card, .clubs li, .sheet, .stats li');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    document.documentElement.classList.add('reveal-ready');
+    Array.prototype.forEach.call(items, function (n) { n.classList.add('rv'); io.observe(n); });
+  }
+
   // ── Footer: tiny basketball hoop (a small extra) ────────────────────────
   var hoop = document.getElementById('hoop');
   if (hoop) {

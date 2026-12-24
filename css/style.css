@@ -788,3 +788,41 @@ footer::before { opacity: 0.85; }
 .cricket .six { font-weight: 800; }
 .pitch-fig figcaption strong { font: 700 1rem var(--serif); }
 @media (min-width: 48rem) { .id-photo { width: 100%; } }
+
+
+/* ============================================================
+   27. Quieter set pieces, plus two small signature touches
+   ============================================================ */
+/* nav: scroll progress along the bottom edge */
+.bar { overflow: visible; }
+.bar::after {
+  content: ''; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 2px; border-radius: 2px;
+  background: var(--pool); transform: scaleX(var(--p, 0)); transform-origin: left center;
+}
+/* sections ease in */
+.reveal-ready .rv { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal-ready .rv.in { opacity: 1; transform: none; }
+
+/* footer: a single fine lane line with float ticks instead of the buoy rope */
+footer::before {
+  height: 10px; top: 0.9rem; opacity: 1;
+  background:
+    repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 36px) 0 0 / 100% 10px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 5px / 100% 1px no-repeat;
+}
+
+/* locker: a clean dark panel with hairline shelves */
+.cabinet { background: var(--card); border: var(--edge); border-radius: 18px; box-shadow: var(--lift); }
+.cabinet::before { display: none; }
+.vents { height: 20px; background: repeating-linear-gradient(180deg, var(--line) 0 2px, transparent 2px 7px); box-shadow: none; border-radius: 3px; }
+.plate { background: transparent; color: var(--muted); border: 1px solid var(--line); box-shadow: none; font-size: 0.8rem; letter-spacing: 0.22em; }
+.cab-body { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.locker li::after { height: 2px; left: -6px; right: -6px; bottom: 6px; border-radius: 0; background: var(--line); box-shadow: none; }
+.locker li { padding-bottom: 26px; }
+.obj img { filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28)); }
+.obj-name { background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.8rem; margin-top: -0.4rem; }
+.obj-line { color: var(--muted); }
+
+/* cricket: a calmer night scene */
+.cricket svg { box-shadow: var(--lift); }
+.cricket .crowd { opacity: 0.9; }
