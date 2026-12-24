@@ -97,11 +97,11 @@
 
 /* 3. Base */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
 body {
   margin: 0;
   min-height: 100vh;
-  padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px));
+  padding-top: calc(4.4rem + env(safe-area-inset-top, 0px)); /* room for the floating tab bar */
   background-color: var(--paper);
   background-image:
     radial-gradient(var(--dot) 1px, transparent 1px);
@@ -159,27 +159,23 @@ a:hover { color: var(--pool); }
 }
 
 .tabs {
-  position: fixed; z-index: 50; left: 0; right: 0; bottom: 0;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-  background: var(--paper); border-top: var(--edge);
+  /* One floating bar, pinned to the top on every screen size so the three pages are always reachable. */
+  position: fixed; z-index: 50; top: calc(0.6rem + env(safe-area-inset-top, 0px)); left: 50%;
+  width: min(100% - 1.5rem, 27rem); transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px;
+  background: var(--paper); border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
 }
 .tabs a {
-  min-height: 52px; display: grid; place-items: center;
-  font: 1.25rem var(--display); text-decoration: none;
+  min-height: var(--tap); display: grid; place-items: center;
+  font: 1.2rem var(--display); text-decoration: none;
   border: var(--edge); border-radius: var(--wob); background: var(--card);
 }
 .tabs a[aria-current='page'] { background: var(--ink); color: var(--paper); box-shadow: none; }
 .tabs a:not([aria-current='page']):hover { background: var(--paper-2); color: inherit; }
 
 @media (min-width: 760px) {
-  body { padding-bottom: 0; padding-top: 4.5rem; }
+  body { padding-top: 4.5rem; }
   .topbar { position: absolute; top: 0; left: 0; right: 0; }
-  .tabs {
-    top: 0.65rem; bottom: auto; left: 50%; right: auto; width: 27rem; transform: translateX(-50%);
-    padding: 6px; background: var(--paper); border: var(--edge); border-radius: var(--wob);
-  }
-  .tabs a { min-height: var(--tap); }
 }
 
 /* 5. Buttons and small parts */
