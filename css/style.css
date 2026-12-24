@@ -153,8 +153,8 @@ a:hover { color: var(--pool); }
   body { padding-bottom: 0; padding-top: 4.5rem; }
   .topbar { position: absolute; top: 0; left: 0; right: 0; }
   .tabs {
-    top: 0.65rem; bottom: auto; left: 50%; right: auto; width: 26rem; transform: translateX(-50%);
-    padding: 0; background: none; border: 0;
+    top: 0.65rem; bottom: auto; left: 50%; right: auto; width: 27rem; transform: translateX(-50%);
+    padding: 6px; background: var(--paper); border: var(--edge); border-radius: var(--wob);
   }
   .tabs a { min-height: var(--tap); }
 }
@@ -247,7 +247,7 @@ section { padding-block: 3rem; }
 .track.is-list .stop { padding-left: 0; padding-bottom: 0.8rem; }
 .track.is-list .stop::before { display: none; }
 .track.is-list .card { box-shadow: none; padding: 0.7rem 1rem; }
-.track.is-list .card p:not(.when):not(.org) { display: none; }
+.track.is-list .card p:not(.when):not(.org), .track.is-list .card ul { display: none; }
 .track.is-list .stop h3 { font-size: 1.25rem; }
 .track.is-list .stop .when { float: right; margin-left: 1rem; }
 
@@ -257,7 +257,7 @@ section { padding-block: 3rem; }
 .contact-links a { font-size: 1.1rem; display: inline-flex; min-height: var(--tap); align-items: center; }
 
 /* 9. Projects: plays */
-.plays { display: grid; gap: 1.8rem; }
+.plays { display: grid; gap: 1.8rem; align-items: start; }
 .play h3 { font-size: 2rem; }
 .play .facts { color: var(--muted); font: 0.95rem var(--mono); margin: 0.3rem 0 0.8rem; }
 .play dl { margin: 0 0 0.8rem; }
@@ -274,11 +274,31 @@ section { padding-block: 3rem; }
 .player { display: grid; gap: 1.2rem; align-items: center; }
 .player img { width: min(60%, 14rem); height: auto; aspect-ratio: 2 / 3; object-fit: cover; border: var(--edge); border-radius: var(--wob-2); box-shadow: var(--lift); }
 .player h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); }
-.player ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.4rem; font-size: 1.15rem; }
-.locker { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-.locker h3 { font-size: 1.4rem; }
-.locker p { margin: 0.2rem 0 0; }
+.player .card ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.4rem; font-size: 1.15rem; }
+.locker { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+.obj {
+  width: 100%; min-height: var(--tap); padding: 0.8rem 0.6rem 0.7rem; color: var(--ink); cursor: default;
+  display: grid; gap: 0.3rem; justify-items: center; text-align: center;
+  background: var(--card); border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
+  font: inherit;
+}
+.locker.js .obj { cursor: pointer; }
+.locker.js .obj:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.obj svg { width: min(100%, 7.5rem); height: auto; }
+.obj-name { font: 1.2rem/1.1 var(--display); }
+.obj-line { margin: 0.5rem 0 0; font-size: 0.95rem; color: var(--muted); text-align: center; }
+.locker.js .obj-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.hint { color: var(--muted); margin: -0.6rem 0 1rem; }
+dialog {
+  width: min(92vw, 24rem); padding: 1.4rem; color: var(--ink); text-align: center;
+  background: var(--card); border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
+}
+dialog::backdrop { background: rgba(10, 14, 20, 0.6); }
+dialog h3 { font-size: 1.8rem; margin-top: 0.4rem; }
+dialog p { margin: 0.4rem 0 1rem; }
+.dlg-art svg { width: 12rem; height: auto; margin-inline: auto; }
 .clubs { padding-left: 1.2rem; }
+.clubs li { margin-bottom: 0.4rem; }
 
 /* 11. Footer */
 footer { border-top: var(--edge); padding: 2rem 0 2.5rem; margin-top: 2rem; }
@@ -289,7 +309,7 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
 @media (min-width: 760px) {
   .player { grid-template-columns: 14rem 1fr; gap: 2.2rem; }
   .player img { width: 100%; }
-  .locker { grid-template-columns: repeat(2, 1fr); }
+  .locker { grid-template-columns: repeat(3, 1fr); }
   .bag { grid-template-columns: repeat(2, 1fr); }
   .hero { padding-top: 3rem; }
   .water { height: 180px; }
@@ -307,3 +327,66 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
   html { scroll-behavior: smooth; }
 }
 @media print { .tabs, .topbar .tools { display: none; } body { background: #fff; padding: 0; } }
+
+/* 14. Home hero pitch (TransferIQ) */
+.pitch-fig { margin: 2rem 0 0 max(1rem, calc((100% - 62rem) / 2)); padding: 0; width: min(100% - 2rem, 42rem); }
+.pitch {
+  width: 100%; height: auto; touch-action: pan-y; /* vertical scrolling always works */
+  background: color-mix(in srgb, var(--field) 16%, var(--paper));
+  border: var(--edge); border-radius: var(--wob); box-shadow: var(--lift);
+}
+.pitch .lines { stroke: var(--field); stroke-width: 2; }
+.pitch .goal rect { fill: var(--card); stroke: var(--ink); stroke-width: 2; }
+.pitch .goal path { stroke: var(--ink); stroke-width: 1; opacity: 0.5; }
+.pitch .route path { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 6; stroke-linecap: round; opacity: 0.7; }
+.pitch .node circle { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; transition: fill 0.2s; }
+.pitch .node path { stroke: var(--track); stroke-width: 5; stroke-linecap: round; transition: stroke 0.2s; }
+.pitch .node text { fill: var(--ink); font: 14px var(--display); text-anchor: middle; }
+.pitch .node.hit circle { fill: var(--pool); }
+.pitch .node.hit path { stroke: var(--field); }
+.pitch .ball { cursor: grab; }
+.pitch .ball.grab { cursor: grabbing; }
+.pitch .hit-area { fill: transparent; }
+.pitch .ball-body { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; }
+.pitch .ball-seam { fill: var(--ink); }
+.pitch .ball:focus-visible .ball-body { stroke: var(--pool); stroke-width: 4; }
+.pitch.scored .goal rect { fill: var(--gold); }
+.pitch-fig figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.9rem; color: var(--muted); }
+.pitch-fig figcaption strong { color: var(--ink); font: 1.3rem var(--display); font-weight: 400; }
+.pitch-fig figcaption span { flex: 1 1 16rem; }
+.card ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+.card li { margin-bottom: 0.3rem; }
+
+/* 15. Playbook */
+.field {
+  width: 100%; height: auto; margin: 0.4rem 0 0.9rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), color-mix(in srgb, var(--field) 35%, transparent) calc(10% - 2px) 10%),
+    color-mix(in srgb, var(--field) 13%, var(--paper));
+  border: var(--edge); border-radius: var(--wob-2);
+}
+.field .r { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 5; stroke-linecap: round; }
+.field .r.lit { stroke: var(--ink); stroke-width: 2.5; }
+.field .pn circle { fill: var(--card); stroke: var(--ink); stroke-width: 2.5; transition: fill 0.2s; }
+.field .pn.on circle { fill: var(--pool); }
+.field .pn.src circle { stroke: var(--track); stroke-width: 4; }
+.field .pn.x path { stroke: var(--track); stroke-width: 5; stroke-linecap: round; }
+.field .pn.x.on path { stroke: var(--field); }
+.field text { fill: var(--ink); font: 14px var(--display); text-anchor: middle; }
+.field text.in { font: 11px var(--mono); fill: var(--ink); }
+.field .pn.on text.in { fill: var(--on-accent); }
+.field .reveal { opacity: 0; font-size: 16px; transition: opacity 0.4s; }
+.field.done .reveal { opacity: 1; }
+.field .ballpt { fill: var(--gold); stroke: var(--ink); stroke-width: 2; }
+.field .ring { fill: none; stroke: var(--track); stroke-width: 3; }
+.play h4 { font: 1.2rem var(--display); color: var(--pool); margin: 0.8rem 0 0.2rem; }
+.play .note { color: var(--muted); font-size: 0.92rem; margin: 0.4rem 0 0.7rem; }
+.play ul { margin-bottom: 0.9rem; }
+.honest li { margin-bottom: 0.2rem; }
+.events { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+.events button {
+  min-height: var(--tap); padding: 0 0.9rem; font: 1.05rem var(--display); color: var(--ink);
+  background: var(--card); border: var(--edge); border-radius: var(--wob); cursor: pointer;
+}
+.events button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.pitch .ball:focus { outline: none; }

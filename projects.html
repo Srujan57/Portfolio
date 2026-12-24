@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Projects | Srujan Shedimane</title>
-  <meta name="description" content="Projects by Srujan Shedimane: TransferIQ (soccer player valuation), CASCADE (temporal graph neural network), IRIS (retinal OCT segmentation) and ding! (AI reservations).">
+  <meta name="description" content="Projects by Srujan Shedimane: TransferIQ (soccer player valuation, R² 0.863) and CASCADE (temporal graph neural network).">
   <link rel="canonical" href="https://srujan-shedimane-portfolio.com/projects.html">
   <meta name="theme-color" content="#f6f0e1" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141a22" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Srujan Shedimane">
   <meta property="og:title" content="Projects | Srujan Shedimane">
-  <meta property="og:description" content="The playbook: ML, graph neural networks, medical imaging and AI products.">
+  <meta property="og:description" content="The playbook: ML valuation, graph neural networks and AI products.">
   <meta property="og:url" content="https://srujan-shedimane-portfolio.com/projects.html">
   <meta property="og:image" content="https://srujan-shedimane-portfolio.com/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -51,70 +51,68 @@
     <div class="wrap">
       <div class="sec-head">
         <h1 style="font-size:clamp(2.4rem,8vw,3.6rem)">The playbook</h1>
-        <p>Each project is a play: the parts of the system are the players, the data flow is the route.</p>
+        <p>Each project is a play: the O's and X's are parts of the system, the routes are the data flow. Press Run play.</p>
       </div>
 
       <div class="plays">
 
-        <!-- TODO(srujan): problem, key decision, and demo notes for each case study -->
-        <article class="card play" id="play-transferiq">
+        <!-- TransferIQ -->
+        <article class="card play" id="play-transferiq" data-play="route">
           <h3>TransferIQ</h3>
-          <p class="facts">Soccer player valuation · team of 3</p>
-          <dl>
-            <dt>Result</dt>
-            <dd>R² 0.863 (log scale) on the held-out 2024 season. Tied for 1st at the BDAA Research Gala.</dd>
-          </dl>
+          <p class="facts">Soccer player valuation · team of 3 · Python, scikit-learn, pandas, Streamlit</p>
+          <svg class="field" viewBox="0 0 320 170" role="img" aria-label="Play diagram: three models (performance, contract, market history) feed an equal-weight average that produces a player value.">
+            <path class="r" data-to="tq-avg" d="M52 35 L152 80"/>
+            <path class="r" data-to="tq-avg" d="M52 85 L152 85"/>
+            <path class="r" data-to="tq-avg" d="M52 135 L152 90"/>
+            <path class="r" data-to="tq-val" d="M178 85 L267 85"/>
+            <g class="pn"><circle cx="40" cy="35" r="12"/><text x="40" y="60">Performance</text></g>
+            <g class="pn"><circle cx="40" cy="85" r="12"/><text x="40" y="110">Contract</text></g>
+            <g class="pn"><circle cx="40" cy="135" r="12"/><text x="40" y="160">Market history</text></g>
+            <g class="pn x" id="tq-avg"><path d="M153 73l24 24M177 73l-24 24"/><text x="165" y="116">Average</text></g>
+            <g class="pn" id="tq-val"><circle cx="280" cy="85" r="12"/><text x="280" y="110">Value</text></g>
+            <text class="reveal" x="280" y="62">R² 0.863</text>
+            <circle class="ballpt" r="5" cx="-20" cy="-20"/>
+          </svg>
           <div class="btn-row">
+            <button class="btn btn--small run" type="button" hidden>Run play</button>
             <a class="btn btn--small" href="https://transferiq.streamlit.app/" rel="noopener">Live demo</a>
             <a class="btn btn--small" href="https://github.com/Srujan57/TransferIQ" rel="noopener">GitHub</a>
           </div>
+          <ul>
+            <li>Three HistGradientBoosting models on performance, contract and market-history features, combined by equal-weight averaging.</li>
+            <li><strong>R² 0.863 (log scale)</strong> on the held-out 2024 season. Tied for first at BDAA's Research Gala.</li>
+            <li>11,000+ player-season records for 3,900+ players across the Big 5 European leagues. Streamlit dashboard with player search and undervalued/overvalued views.</li>
+          </ul>
         </article>
 
-        <article class="card play" id="play-cascade">
+        <!-- CASCADE: the ripple is drawn from the saved results in data/cascade.json -->
+        <article class="card play" id="play-cascade" data-play="cascade">
           <h3>CASCADE</h3>
-          <p class="facts">Temporal graph neural network · I led a team of 2</p>
-          <dl>
-            <dt>Problem</dt>
-            <dd>How a shock spreads across 10 assets over time.</dd>
-          </dl>
-        </article>
-
-        <article class="card play" id="play-iris">
-          <h3>IRIS</h3>
-          <p class="facts">Retinal OCT segmentation · team of 3</p>
-          <dl>
-            <dt>What it is</dt>
-            <dd>A U-Net segments retinal OCT scans, and a classifier uses the result for early eating disorder detection research. Research only: no uploads and no diagnosis.</dd>
-          </dl>
+          <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
+          <svg class="field" id="cascade-svg" viewBox="0 0 320 230" role="img" aria-label="Network of 10 assets. A shock hits one asset and rings spread to the others, sized by the model's saved spillover output.">
+          </svg>
           <div class="btn-row">
-            <a class="btn btn--small" href="https://github.com/Srujan57/IRIS-Intelligent-Retinal-Imaging-Screener" rel="noopener">GitHub</a>
+            <button class="btn btn--small run" type="button" hidden>Run play</button>
+            <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" rel="noopener">GitHub</a>
           </div>
-        </article>
-
-        <article class="card play" id="play-ding">
-          <h3>ding!</h3>
-          <p class="facts">AI reservations · founding software developer</p>
-          <dl>
-            <dt>What I built</dt>
-            <dd>5 AI reservation features, an anti-hallucination layer, field-level encryption and PII redaction.</dd>
-          </dl>
+          <div class="events" id="cascade-events" role="group" aria-label="Choose a market shock" hidden></div>
+          <p class="note" id="cascade-note">Press Run play to send a past market shock through the network.</p>
+          <ul>
+            <li>Forecasts asset returns and how shocks spread across 10 assets (2015–2024).</li>
+            <li>Benchmarked against 3 baselines (VAR, rolling correlation, static graph) and tested whether the gains were statistically significant.</li>
+            <li>Audited the pipeline for data-integrity issues: fixed an untrained baseline and replaced formula-generated robustness numbers with real retrains.</li>
+          </ul>
+          <h4>How it did against the baselines</h4>
+          <ul class="honest">
+            <li>1 step ahead: lowest error, but not significantly better than any baseline.</li>
+            <li>5 steps ahead: significantly better than rolling correlation and the static graph, not better than VAR.</li>
+            <li>10 steps ahead: VAR and the static graph had slightly lower error (not significant). Still better than rolling correlation.</li>
+            <li>Direction of next move: 48–49% correct, no better than a coin flip.</li>
+          </ul>
+          <p class="note">Ripple size is the model's saved spillover output, relative within each event, and comes from all snapshots, not only held-out data.</p>
         </article>
 
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head"><h2>The bench</h2><p>Smaller projects.</p></div>
-      <ul class="bench">
-        <li class="card"><h3>Byte the Bait</h3><p>Research on technical and legislative responses to phishing, with public, legislative and industry reports.</p></li>
-        <li class="card"><h3>Tile Wars</h3><p>Java strategy game.</p><a href="https://github.com/Srujan57/Tile-Wars" rel="noopener">GitHub</a></li>
-        <li class="card"><h3>Subway Cars</h3><p>JavaScript canvas arcade game.</p><a href="https://github.com/Srujan57/Subway-Cars" rel="noopener">GitHub</a></li>
-        <li class="card"><h3>X Marks the Spot</h3><p>Java word-search puzzle.</p><a href="https://github.com/Srujan57/X-marks-the-spot" rel="noopener">GitHub</a></li>
-        <li class="card"><h3>Get Out</h3><p>Python escape-room game.</p><a href="https://github.com/Srujan57/Get-Out" rel="noopener">GitHub</a></li>
-        <li class="card"><h3>Sports Simulation</h3><p>Python simulation where player stats evolve through training.</p><a href="https://github.com/Srujan57/Sports-Simulation" rel="noopener">GitHub</a></li>
-      </ul>
     </div>
   </section>
 
@@ -122,10 +120,11 @@
     <div class="wrap">
       <div class="sec-head"><h2>Equipment bag</h2></div>
       <div class="bag">
-        <div class="card"><h3>Languages</h3><p>Python, TypeScript, JavaScript, Java, C/C++, Swift, SQL, HTML/CSS</p></div>
-        <div class="card"><h3>Frameworks and libraries</h3><p>Next.js, React, FastAPI, LangChain, PyTorch, scikit-learn, pandas, NumPy, JavaFX</p></div>
-        <div class="card"><h3>Tools and platforms</h3><p>Supabase, Docker, ChromaDB, Git, Vercel, Xcode, Linux</p></div>
-        <div class="card"><h3>Areas</h3><p>AI/ML, RAG systems, full-stack development, cybersecurity, data pipelines, iOS</p></div>
+        <div class="card"><h3>Languages and web</h3><p>Python, TypeScript, JavaScript, C/C++, x86-64 Assembly, Java, SQL, HTML, CSS, React, Next.js, Node.js</p></div>
+        <div class="card"><h3>Backend</h3><p>FastAPI, Flask, REST APIs, Supabase (Postgres), ChromaDB, PropelAuth</p></div>
+        <div class="card"><h3>AI and ML</h3><p>RAG, LangChain, LLM evaluation, scikit-learn, PyTorch, pandas, Streamlit</p></div>
+        <div class="card"><h3>Tools and testing</h3><p>Docker, Git, GitHub, Linux, Vitest, pytest, Claude Code</p></div>
+        <div class="card"><h3>Security</h3><p>Field-level encryption, PII redaction, blind-index search, token hashing, RBAC roles, API rate limiting, prompt-injection mitigation</p></div>
       </div>
     </div>
   </section>
@@ -139,5 +138,6 @@
 </footer>
 
 <script src="js/app.js" defer></script>
+<script src="js/plays.js" defer></script>
 </body>
 </html>

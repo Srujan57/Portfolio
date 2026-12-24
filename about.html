@@ -58,6 +58,7 @@
             <li>Home is Schaumburg, IL.</li>
             <li>CS (cybersecurity) at Ohio State, class of 2028.</li>
             <li>I build AI systems.</li>
+            <li>3.95 GPA, Dean's List every semester.</li>
           </ul>
         </div>
       </div>
@@ -67,15 +68,57 @@
   <section>
     <div class="wrap">
       <div class="sec-head"><h2>The locker</h2></div>
-      <!-- TODO(srujan): one photo per object. No photos of athletes, no team or brand logos. -->
-      <ul class="locker">
-        <li class="card"><h3>Cap number 7</h3><p>Water polo all through high school.</p></li>
-        <li class="card"><h3>Stopwatch</h3><p>Swimming: 50 free, 100 free, 50 back, 50 fly.</p></li>
-        <li class="card"><h3>Cricket bat</h3><p>Cricket, and a big Virat Kohli fan.</p></li>
-        <li class="card"><h3>Basketball and football</h3><p>Basketball and American football.</p></li>
-        <li class="card"><h3>Car keys</h3><p>F1 and supercars.</p></li>
-        <li class="card"><h3>Kannada note</h3><p>Lived in Bangalore. I speak, read and write Kannada.</p></li>
+      <p class="hint" id="locker-hint" hidden>Tap an object to open it.</p>
+      <ul class="locker" id="locker">
+        <li>
+          <button type="button" class="obj" data-i="0" aria-haspopup="dialog">
+            <svg viewBox="0 0 120 120" role="img" aria-label="A blue water polo cap with the number 7"><g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M26 80C20 18 100 18 94 80Z" fill="var(--pool)"/><ellipse cx="25" cy="84" rx="9" ry="13" fill="var(--track)"/><ellipse cx="95" cy="84" rx="9" ry="13" fill="var(--track)"/><path d="M30 96Q60 116 90 96" fill="none"/></g><text x="60" y="68" text-anchor="middle" font-size="40" fill="#fff" font-family="var(--display)">7</text></svg>
+            <span class="obj-name">Cap number 7</span>
+          </button>
+          <p class="obj-line">Water polo all through high school.</p>
+        </li>
+        <li>
+          <button type="button" class="obj" data-i="1" aria-haspopup="dialog">
+            <svg viewBox="0 0 120 120" role="img" aria-label="A stopwatch"><g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="53" y="12" width="14" height="12" rx="3" fill="var(--card)"/><path d="M92 28l8-8" fill="none"/><circle cx="60" cy="68" r="38" fill="var(--card)"/><path d="M60 36v6M60 94v6M28 68h6M86 68h6" fill="none"/><path d="M60 68V46M60 68l16 10" fill="none"/><circle cx="60" cy="68" r="4" fill="var(--track)"/></g></svg>
+            <span class="obj-name">Stopwatch</span>
+          </button>
+          <p class="obj-line">Swimming: 50 free, 100 free, 50 back, 50 fly.</p>
+        </li>
+        <li>
+          <button type="button" class="obj" data-i="2" aria-haspopup="dialog">
+            <svg viewBox="0 0 120 120" role="img" aria-label="A cricket bat and ball"><g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(30 60 60)"><rect x="49" y="10" width="24" height="66" rx="5" fill="#d9a95b"/><rect x="57" y="76" width="8" height="30" rx="2" fill="var(--ink)"/><path d="M57 84h8M57 91h8M57 98h8" fill="none" stroke="var(--card)" stroke-width="2"/><path d="M55 22v44" fill="none" opacity=".5"/></g><circle cx="26" cy="92" r="12" fill="var(--track)"/><path d="M17 88q9 4 18 0M17 96q9-4 18 0" fill="none" stroke="#fff" stroke-width="2"/></g></svg>
+            <span class="obj-name">Cricket bat</span>
+          </button>
+          <p class="obj-line">Cricket, and a big Virat Kohli fan.</p>
+        </li>
+        <li>
+          <button type="button" class="obj" data-i="3" aria-haspopup="dialog">
+            <svg viewBox="0 0 120 120" role="img" aria-label="A basketball and an American football"><g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="44" cy="58" r="30" fill="#e07b39"/><path d="M14 58h60M44 28v60M24 36q20 22 0 44M64 36q-20 22 0 44" fill="none"/><ellipse cx="84" cy="88" rx="26" ry="15" fill="#8a5230" transform="rotate(-30 84 88)"/><g transform="rotate(-30 84 88)"><path d="M70 88h28M76 83v10M84 83v10M92 83v10" fill="none" stroke="#fff" stroke-width="2"/></g></g></svg>
+            <span class="obj-name">Basketball and football</span>
+          </button>
+          <p class="obj-line">Basketball and American football.</p>
+        </li>
+        <li>
+          <button type="button" class="obj" data-i="4" aria-haspopup="dialog">
+            <svg viewBox="0 0 120 120" role="img" aria-label="A car key fob on a ring with a key"><g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="46" cy="26" r="14" fill="none"/><rect x="30" y="38" width="34" height="58" rx="16" fill="var(--card)"/><circle cx="47" cy="58" r="7" fill="var(--track)"/><path d="M38 78h18M38 85h18" fill="none"/><circle cx="90" cy="34" r="11" fill="var(--card)"/><rect x="85" y="44" width="10" height="44" rx="3" fill="var(--card)"/><path d="M95 66h7M95 76h7" fill="none"/></g></svg>
+            <span class="obj-name">Car keys</span>
+          </button>
+          <p class="obj-line">F1 and supercars.</p>
+        </li>
+        <li>
+          <button type="button" class="obj" data-i="5" aria-haspopup="dialog">
+            <svg viewBox="0 0 120 120" role="img" aria-label="A yellow sticky note with the word Kannada written in Kannada script"><g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-5 60 60)"><rect x="16" y="22" width="88" height="78" fill="#f5e27a"/><rect x="44" y="14" width="32" height="14" fill="#fff" opacity=".7" stroke-width="2"/></g></g><text x="60" y="72" text-anchor="middle" font-size="30" fill="#1f2937" transform="rotate(-5 60 60)">ಕನ್ನಡ</text></svg>
+            <span class="obj-name">Kannada note</span>
+          </button>
+          <p class="obj-line">Lived in Bangalore. I speak, read and write Kannada.</p>
+        </li>
       </ul>
+      <dialog id="locker-dialog" aria-labelledby="dlg-title">
+        <div class="dlg-art" id="dlg-art"></div>
+        <h3 id="dlg-title"></h3>
+        <p id="dlg-line"></p>
+        <button class="btn btn--small" type="button" id="dlg-close">Close</button>
+      </dialog>
     </div>
   </section>
 
@@ -83,10 +126,10 @@
     <div class="wrap">
       <div class="sec-head"><h2>Under the locker</h2></div>
       <ul class="clubs">
-        <li>Kannada Sangha, executive board</li>
-        <li>Cybersecurity Club</li>
-        <li>BuckeyeThon</li>
-        <li>BDAA</li>
+        <li><strong>Kannada Sangha at Ohio State:</strong> executive board (Outreach, and Design &amp; Events).</li>
+        <li><strong>Cybersecurity Club</strong></li>
+        <li><strong>BuckeyeThon:</strong> raised $280.</li>
+        <li><strong>BDAA</strong> (Big Data Analytics Association): machine learning project series.</li>
       </ul>
     </div>
   </section>
@@ -100,5 +143,6 @@
 </footer>
 
 <script src="js/app.js" defer></script>
+<script src="js/locker.js" defer></script>
 </body>
 </html>

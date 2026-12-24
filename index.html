@@ -49,10 +49,10 @@
 
 <main id="main">
 
-  <!-- HERO (water polo) -->
+  <!-- HERO: TransferIQ (soccer). The ball is the data; it passes through three models and an average. -->
   <section class="hero" id="top">
     <div class="wrap">
-      <p class="eyebrow">Ohio State University · Class of 2028</p>
+      <p class="eyebrow">Ohio State University · Class of 2028 · GPA 3.95</p>
       <h1>Srujan Shedimane</h1>
       <p class="role">I build AI systems.</p>
       <p class="sub">Computer Science student (Information and Computation Assurance, cybersecurity). AI/ML research, full-stack software and security.</p>
@@ -61,13 +61,34 @@
         <a class="btn" href="#experience">Experience</a>
       </div>
     </div>
-    <div class="water" id="water" aria-hidden="true">
-      <svg viewBox="0 0 400 140" preserveAspectRatio="none">
-        <path d="M0 40 Q 25 24 50 40 T 100 40 T 150 40 T 200 40 T 250 40 T 300 40 T 350 40 T 400 40"/>
-        <path d="M0 70 Q 25 54 50 70 T 100 70 T 150 70 T 200 70 T 250 70 T 300 70 T 350 70 T 400 70" opacity=".6"/>
-        <path d="M0 100 Q 25 84 50 100 T 100 100 T 150 100 T 200 100 T 250 100 T 300 100 T 350 100 T 400 100" opacity=".35"/>
+
+    <figure class="wrap pitch-fig">
+      <svg class="pitch" id="pitch" viewBox="0 0 400 230" role="img" aria-labelledby="pitch-title">
+        <title id="pitch-title">A soccer pitch. A ball passes through three models, an equal-weight average, and into the goal: TransferIQ.</title>
+        <g class="lines" fill="none">
+          <rect x="6" y="6" width="388" height="218" rx="6"/>
+          <rect x="296" y="46" width="98" height="138"/>
+          <rect x="352" y="84" width="42" height="62"/>
+          <path d="M296 94a30 30 0 0 1 0 42"/>
+          <path d="M6 96a20 20 0 0 1 0 38"/>
+        </g>
+        <g class="goal"><rect x="394" y="96" width="6" height="38"/><path d="M394 104h6M394 112h6M394 120h6M394 128h6"/></g>
+        <g class="route" fill="none"><path id="pitch-route" d="M40 115 L140 50 L140 115 L140 180 L255 115 L394 115"/></g>
+        <g class="node" data-node="1"><circle cx="140" cy="50" r="13"/><text x="140" y="80">Performance</text></g>
+        <g class="node" data-node="2"><circle cx="140" cy="115" r="13"/><text x="140" y="145">Contract</text></g>
+        <g class="node" data-node="3"><circle cx="140" cy="180" r="13"/><text x="140" y="210">Market history</text></g>
+        <g class="node avg" data-node="4"><path d="M244 104l22 22M266 104l-22 22"/><text x="255" y="146">Average</text></g>
+        <g class="ball" id="pitch-ball" tabindex="0" role="button" aria-label="Take the shot: flick or press the ball">
+          <circle class="hit-area" cx="40" cy="115" r="26"/>
+          <circle class="ball-body" cx="40" cy="115" r="12"/>
+          <path class="ball-seam" d="M40 108l6 4-2 7h-8l-2-7z" />
+        </g>
       </svg>
-    </div>
+      <figcaption>
+        <strong>TransferIQ.</strong> <span id="pitch-caption" aria-live="polite">Flick the ball. It passes through three models and an equal-weight average.</span>
+        <button class="btn btn--small" type="button" id="pitch-btn" hidden>Take the shot</button>
+      </figcaption>
+    </figure>
   </section>
 
   <!-- EXPERIENCE (cars) — newest first, each role is a pit stop -->
@@ -124,7 +145,7 @@
           <article class="card">
             <p class="when" data-when>Starts Jan 2027</p>
             <h3>Software Engineering Intern</h3>
-            <p class="org">Jakib.AI · Columbus</p>
+            <p class="org">Jakib.AI · Columbus, OH</p>
           </article>
         </li>
 
@@ -132,17 +153,12 @@
           <article class="card">
             <p class="when">May – Aug 2026</p>
             <h3>AI &amp; Automation Systems Intern</h3>
-            <p class="org">Hemut (YC X25)</p>
-            <p>Follow-up scheduling engine used by 30+ reps, saving 2–3 hours a day. Also an SEO dashboard and an auth migration from Clerk to PropelAuth.</p>
-          </article>
-        </li>
-
-        <li class="stop">
-          <article class="card">
-            <p class="when">May – Sep 2026</p>
-            <h3>AI Fellow</h3>
-            <p class="org">Handshake</p>
-            <p>Evaluated multi-turn LLM responses for failure modes.</p>
+            <p class="org">Hemut (YC X25) · Remote</p>
+            <ul>
+              <li>Built a follow-up scheduling engine (FastAPI, Next.js/TypeScript) used by 30+ reps across 5+ teams, saving them 2–3 hours a day.</li>
+              <li>Launched SEO tracking and a dashboard used by the 15+ person GTM and marketing team.</li>
+              <li>Migrated 2 production codebases from Clerk to PropelAuth to cut auth costs.</li>
+            </ul>
           </article>
         </li>
 
@@ -150,8 +166,11 @@
           <article class="card">
             <p class="when">Mar 2026 – Present</p>
             <h3>Undergraduate Research Assistant</h3>
-            <p class="org">AIM Lab, Ohio State</p>
-            <p>Regex and LLM pipelines over 319,000 Supreme Court docket entries. Recovered 27,000 unclassified records.</p>
+            <p class="org">American Institutions and Methodology Lab, Ohio State</p>
+            <ul>
+              <li>Regex and LLM pipelines that sorted 319,000 Supreme Court docket entries into 8 categories, recovering 27,000 unclassified records.</li>
+              <li>A classifier that flagged 7,521 of 99,000+ petition records as truncated, plus seeded LDA topic models on 22,000+ petitions.</li>
+            </ul>
           </article>
         </li>
 
@@ -160,7 +179,10 @@
             <p class="when">Mar 2026 – Present</p>
             <h3>Undergraduate Research Assistant</h3>
             <p class="org">Ohio State, with the Comprehensive Cancer Center</p>
-            <p>Led a RAG chatbot over 15+ research papers. Ran safety evaluations.</p>
+            <ul>
+              <li>Led a RAG chatbot over 15+ research papers in a cancer-survivor cardiovascular health app.</li>
+              <li>Ran MedSafetyBench and WildJailbreak safety evaluations.</li>
+            </ul>
           </article>
         </li>
 
@@ -168,26 +190,12 @@
           <article class="card">
             <p class="when">Jan – Oct 2026</p>
             <h3>Founding Software Developer</h3>
-            <p class="org">ding!</p>
-            <p>Built 5 AI reservation features, an anti-hallucination layer, field-level encryption and PII redaction.</p>
-          </article>
-        </li>
-
-        <li class="stop">
-          <article class="card">
-            <p class="when">Jul – Aug 2025</p>
-            <h3>Tutor</h3>
-            <p class="org">Schoolhouse.world</p>
-            <p>Ran an online SAT Math bootcamp.</p>
-          </article>
-        </li>
-
-        <li class="stop">
-          <article class="card">
-            <p class="when">Jun 2024</p>
-            <h3>iOS Development Intern</h3>
-            <p class="org">Discovery Partners Institute</p>
-            <p>Built iOS apps in Swift.</p>
+            <p class="org">ding! · Columbus, OH</p>
+            <ul>
+              <li>Shipped 5 AI reservation features for an AI restaurant co-pilot, piloted at a live restaurant.</li>
+              <li>Built an anti-hallucination layer backed by 22 unit tests.</li>
+              <li>Added field-level encryption and PII redaction across 13 sensitive data categories, with 200+ Vitest tests.</li>
+            </ul>
           </article>
         </li>
       </ol>
@@ -221,5 +229,6 @@
 </footer>
 
 <script src="js/app.js" defer></script>
+<script src="js/pitch.js" defer></script>
 </body>
 </html>
