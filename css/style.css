@@ -390,3 +390,31 @@ footer a { min-height: var(--tap); display: inline-flex; align-items: center; }
 }
 .events button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .pitch .ball:focus { outline: none; }
+
+/* 16. Cricket (contact) and the footer hoop */
+.cricket { margin-top: 1.2rem; }
+.cricket svg {
+  width: 100%; height: auto; touch-action: pan-y; cursor: pointer;
+  background: color-mix(in srgb, var(--pool) 12%, var(--paper));
+  border: var(--edge); border-radius: var(--wob-2);
+}
+.cricket .ground { fill: color-mix(in srgb, var(--field) 30%, var(--paper)); stroke: var(--ink); stroke-width: 2; }
+.cricket .pitch-line { stroke: var(--ink); stroke-width: 2; fill: none; opacity: 0.5; }
+.cricket .stumps path, .cricket .person path, .cricket .bowler path { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }
+.cricket .person circle, .cricket .bowler circle { fill: var(--card); stroke: var(--ink); stroke-width: 3; }
+.cricket .bat-blade { fill: #d9a95b; }
+.cricket #bat rect { stroke: var(--ink); stroke-width: 2.5; }
+.cricket #bat rect:last-child { fill: var(--ink); }
+.cricket #ball { fill: var(--track); stroke: var(--ink); stroke-width: 2; }
+.cricket .six { font: 64px var(--display); fill: var(--gold); stroke: var(--ink); stroke-width: 2; opacity: 0; transform-origin: 200px 60px; transform: scale(0.6); transition: opacity 0.2s, transform 0.3s; }
+.cricket .six.show { opacity: 1; transform: scale(1); }
+.cricket-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 0.8rem; }
+.score { color: var(--muted); font-size: 0.95rem; }
+.cricket .note { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.hoop { width: var(--tap); height: var(--tap); padding: 2px; color: var(--muted); background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.hoop:hover { color: var(--ink); }
+.hoop svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.hoop .net { stroke-width: 1; opacity: 0.7; }
+.hoop #hoop-ball { fill: #e07b39; stroke: var(--ink); stroke-width: 1.2; }
+.hoop-msg { font-size: 0.85rem; min-width: 7rem; }

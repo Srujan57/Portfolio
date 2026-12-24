@@ -24,22 +24,6 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  // ── Experience: date-aware label for a role that has not started yet ────
-  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var timed = document.querySelector('[data-start][data-end]');
-  if (timed) {
-    var label = timed.querySelector('[data-when]');
-    var start = new Date(timed.dataset.start + 'T00:00:00');
-    var end = new Date(timed.dataset.end + 'T23:59:59');
-    var now = new Date();
-    var text;
-    if (now < start) text = 'Starts ' + MONTHS[start.getMonth()] + ' ' + start.getFullYear();
-    else if (now <= end) text = MONTHS[start.getMonth()] + ' ' + start.getFullYear() + ' – Present';
-    else text = MONTHS[start.getMonth()] + ' – ' + MONTHS[end.getMonth()] + ' ' + end.getFullYear();
-    if (label) label.textContent = text;
-    timed.classList.toggle('is-live', now >= start && now <= end);
-  }
-
   // ── Experience: car on the track, car picker, "show as list" ────────────
   var wrap = document.getElementById('track-wrap');
   var track = document.getElementById('track');
@@ -106,5 +90,32 @@
         }).observe(wrap);
       } else { visible = true; request(); }
     }
+  }
+
+  // ── Footer: tiny basketball hoop (a small extra) ────────────────────────
+  var hoop = document.getElementById('hoop');
+  if (hoop) {
+    var hb = document.getElementById('hoop-ball');
+    var hmsg = document.getElementById('hoop-msg');
+    var shots = 0, going = false;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hoop.addEventListener('click', function () {
+      if (going) return;
+      shots++;
+      var swish = shots % 3 !== 2; // not rigged: it rims out now and then
+      function done() {
+        going = false; hb.setAttribute('cx', 25); hb.setAttribute('cy', 34);
+        hmsg.textContent = swish ? 'Swish.' : 'Rim out. Try again.';
+      }
+      if (reduceMotion) { done(); return; }
+      going = true;
+      var t0 = performance.now(), DUR = 650;
+      (function frame(now) {
+        var t = Math.min((now - t0) / DUR, 1);
+        var x = 25 + (swish ? 4 : 12) * t, y = 34 - 52 * t + (swish ? 45 : 30) * t * t;
+        hb.setAttribute('cx', x.toFixed(1)); hb.setAttribute('cy', y.toFixed(1));
+        if (t < 1) requestAnimationFrame(frame); else done();
+      })(t0);
+    });
   }
 })();

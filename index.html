@@ -140,10 +140,9 @@
       </div>
       <ol class="track" id="track">
 
-        <!-- TODO(srujan): exact start and end dates. The script switches the label by date. -->
-        <li class="stop" id="stop-jakib" data-start="2027-01-01" data-end="2027-05-31">
+        <li class="stop is-live" id="stop-jakib">
           <article class="card">
-            <p class="when" data-when>Starts Jan 2027</p>
+            <p class="when">Jan 2027 – Present</p>
             <h3>Software Engineering Intern</h3>
             <p class="org">Jakib.AI · Columbus, OH</p>
           </article>
@@ -208,7 +207,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Final ball</h2>
-        <p>Open to internships and research collaborations.</p>
+        <p>Open to internships and research collaborations. Say hello, or hit a six first.</p>
       </div>
       <div class="card contact-card" id="contact-card">
         <ul class="contact-links">
@@ -216,6 +215,24 @@
           <li><a href="https://www.linkedin.com/in/srujan-shedimane-645a45366" rel="noopener">LinkedIn</a></li>
           <li><a href="https://github.com/Srujan57" rel="noopener">GitHub</a></li>
         </ul>
+        <div class="cricket" id="cricket" hidden>
+          <svg id="cricket-svg" viewBox="0 0 400 180" role="img" aria-label="A cricket scene: a bowler on the right, a batter on the left. Bowl, then swipe or press Swing to hit a six.">
+            <rect class="ground" x="6" y="150" width="388" height="24" rx="4"/>
+            <path class="pitch-line" d="M60 162H340M60 156V168M340 156V168"/>
+            <g class="stumps"><path d="M34 112V150M42 112V150M50 112V150"/><path d="M33 111h18" /></g>
+            <g class="person"><circle cx="84" cy="82" r="9"/><path d="M84 91V128M84 128L74 150M84 128L96 150M84 100L100 118"/></g>
+            <g class="bowler"><circle cx="372" cy="70" r="9"/><path d="M372 79V120M372 120L364 150M372 120L380 150M372 88L360 70"/></g>
+            <g id="bat" transform="rotate(-20 100 118)"><rect class="bat-blade" x="96" y="62" width="9" height="46" rx="3"/><rect x="99" y="108" width="3" height="14" rx="1"/></g>
+            <circle id="ball" cx="352" cy="62" r="6"/>
+            <text id="six" class="six" x="200" y="80" text-anchor="middle">SIX!</text>
+          </svg>
+          <div class="cricket-bar">
+            <button class="btn btn--small" type="button" id="bowl">Bowl</button>
+            <button class="btn btn--small" type="button" id="swing">Swing</button>
+            <span class="score">Sixes: <strong id="sixes">0</strong></span>
+          </div>
+          <p class="note" id="cricket-msg" aria-live="polite">Bowl, then swipe across the scene (or press Swing) as the ball reaches the bat.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -224,11 +241,16 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> Srujan Shedimane · Schaumburg, IL</span>
+    <button class="hoop" type="button" id="hoop" aria-label="Tiny basketball hoop. Press to take a shot.">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="4" width="3" height="36" rx="1.5"/><path d="M6 10h8"/><path d="M14 10h22" /><path d="M16 11l4 12M22 11v12M28 11l-4 12M34 11l-4 12" class="net"/><circle id="hoop-ball" cx="25" cy="34" r="4.5"/></svg>
+    </button>
+    <span class="hoop-msg" id="hoop-msg" aria-live="polite"></span>
     <a href="#top">Back to top</a>
   </div>
 </footer>
 
 <script src="js/app.js" defer></script>
 <script src="js/pitch.js" defer></script>
+<script src="js/cricket.js" defer></script>
 </body>
 </html>
