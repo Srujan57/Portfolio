@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Projects | Srujan Shedimane</title>
-  <meta name="description" content="Projects by Srujan Shedimane: TransferIQ (soccer player valuation, R² 0.863), CASCADE (temporal graph neural network) and IRIS (retinal OCT screening research), plus smaller projects.">
+  <meta name="description" content="Projects by Srujan Shedimane: TransferIQ (soccer player valuation, R² 0.89), CASCADE (temporal graph neural network) and IRIS (retinal OCT screening research), plus smaller projects.">
   <link rel="canonical" href="https://srujan-shedimane-portfolio.com/projects.html">
   <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
@@ -57,13 +57,13 @@
             <path class="r" data-say="Model 1 rates the player's on-pitch ability for their position." data-to="tq-avg" d="M70 36Q112 34 152 80"/>
             <path class="r" data-say="Model 2 rates how useful the player is to their club: minutes, reliability, contract." data-to="tq-avg" d="M70 85 L152 85"/>
             <path class="r" data-say="Model 3 rates how the market sees the player: prestige, league, transfer history." data-to="tq-avg" d="M70 134Q112 136 152 90"/>
-            <path class="r" data-say="The three estimates are averaged into one market value. R² 0.863 on the 2024 season it never saw." data-to="tq-val" d="M178 85 L267 85"/>
+            <path class="r" data-say="The three estimates are averaged into one market value. R² 0.89 on the 2024 season it never saw." data-to="tq-val" d="M178 85 L267 85"/>
             <g class="pn"><circle cx="56" cy="35" r="12"/><text x="56" y="60">Inherent ability</text></g>
             <g class="pn"><circle cx="56" cy="85" r="12"/><text x="56" y="110">Club utility</text></g>
             <g class="pn"><circle cx="56" cy="135" r="12"/><text x="56" y="160">Market perception</text></g>
             <g class="pn x" id="tq-avg"><path d="M153 73l24 24M177 73l-24 24"/><text x="165" y="116">Average</text></g>
             <g class="pn" id="tq-val"><circle cx="280" cy="85" r="12"/><text x="280" y="110">Value</text></g>
-            <text class="reveal" x="280" y="62">R² 0.863</text>
+            <text class="reveal" x="280" y="62">R² 0.89</text>
             <circle class="dot" r="5" cx="-20" cy="-20"/>
           </svg>
             <div class="btn-row">
@@ -77,13 +77,13 @@
             <h2>TransferIQ</h2>
             <p class="facts">Soccer player valuation · team of 3 · Python, scikit-learn, pandas, Streamlit</p>
             <p class="lead">Estimates what a soccer player is worth on the transfer market. Three models each judge a different side of the player, and their answers are averaged into one value.</p>
-            <p class="result"><strong>R² 0.863</strong> on a season it had never seen (2024). That means it explains about 86% of the differences in player values, measured on a log scale. Tied for first at BDAA's Research Gala.</p>
+            <p class="result"><strong>R² 0.89</strong> on 1,300+ returning players in a season it had never seen (2024). That means it explains about 89% of the differences in player values, measured on a log scale. It also cut the typical (median) error by 37% compared with just using each player's last-known value. Tied for first at BDAA's Research Gala.</p>
             <details>
               <summary>How it works</summary>
               <ul>
                 <li><strong>Three angles, three models.</strong> <em>Market perception</em> (prestige, league, transfer history), <em>inherent ability</em> (talent for the player's position) and <em>club utility</em> (playing time, reliability, contract leverage). Each is a gradient-boosted decision-tree model (HistGradientBoosting), and their predictions are averaged with equal weight.</li>
                 <li><strong>No peeking.</strong> It never sees a player's market value from the previous season, so each estimate uses only that season's performance and profile.</li>
-                <li><strong>The data.</strong> 11,000+ player-seasons for 3,900+ players in Europe's top five leagues. A Streamlit dashboard lets you search players and see who looks undervalued or overvalued.</li>
+                <li><strong>The data.</strong> 7 seasons of data (11,000+ player-seasons for 3,900+ players) from Europe's top five leagues. A Streamlit dashboard lets you search players and see who looks undervalued or overvalued.</li>
               </ul>
             </details>
           </div>
@@ -107,7 +107,7 @@
             <h2>CASCADE</h2>
             <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
             <p class="lead">When one market crashes, which others get hit next? CASCADE is a graph neural network, a model that learns from how things are connected. It studies 10 markets from 2015 to 2024: stocks, bonds, gold, oil, the dollar, Bitcoin and Ether.</p>
-            <p class="result"><strong>The honest result:</strong> it did not beat simpler methods across the board. On the shortest forecasts it made the smallest errors, but by too small a margin to count as a real win. Further out, a standard statistical method did as well or slightly better. It could not reliably call whether prices would rise or fall, and was right about half the time.</p>
+            <p class="result"><strong>The result:</strong> on 5-day forecasts of 2023–2024 market data it never saw in training, it cut prediction error by 52% compared with a simple correlation method. It did not beat every baseline: a standard statistical method did about as well or slightly better, and it could not reliably call whether prices would rise or fall (right about half the time). I also rebuilt an untrained comparison model and replaced placeholder results with 24 real stress tests.</p>
           </div>
         </article>
 
