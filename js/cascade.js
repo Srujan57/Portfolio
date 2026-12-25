@@ -110,6 +110,7 @@
         replay.addEventListener('click', function () { started = true; busy = false; run(); });
       }
       select(0);
+      if (reduce) { finish(data.events[0]); if (replay) replay.textContent = 'Replay'; started = true; } // reduced motion: show the finished example straight away
 
       // Once, when it first scrolls into view, so the visual is alive without being asked.
       if (o.auto && 'IntersectionObserver' in window) {
