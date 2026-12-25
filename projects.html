@@ -90,10 +90,17 @@
         </article>
 
         <!-- CASCADE: the ripple is drawn from the saved results in data/cascade.json -->
-        <article class="work" id="work-cascade-card">
-          <div class="work-art">
+        <article class="work work--cascade" id="work-cascade-card">
+          <div class="cx-head">
+            <h3>CASCADE</h3>
+            <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
+            <p class="lead">When one market gets hit, which others feel it? A graph neural network learns how 10 assets (2015–2024) pass shocks to each other, and is tested against 3 simpler baselines.</p>
+          </div>
+          <div class="cx-controls">
             <p class="howto"><span>1</span> Pick a past market shock. The white circle is where it hits. The gold circles are where CASCADE says it spreads.</p>
             <div class="chips" id="cascade-chips" role="group" aria-label="Choose a past market shock" hidden></div>
+          </div>
+          <div class="cx-art">
             <svg class="diagram" id="work-cascade" viewBox="0 0 320 236" role="img" aria-label="A market shock hits one asset in the middle. The three assets the model says feel it most light up, and a bigger circle means a bigger spillover.">
             </svg>
             <ul class="legend" aria-hidden="true">
@@ -101,17 +108,13 @@
               <li><i class="lg lg-hit"></i>Biggest ripple effects</li>
               <li><i class="lg lg-dim"></i>Barely affected</li>
             </ul>
+          </div>
+          <div class="cx-result">
             <p class="howto"><span>2</span> What the model says</p>
             <ol class="rank" id="cascade-rank" aria-live="polite"></ol>
             <p class="note" id="cascade-note" aria-live="polite">Loading the saved results…</p>
-            <div class="btn-row">
-              <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" rel="noopener">GitHub</a>
-            </div>
           </div>
-          <div class="work-text">
-            <h3>CASCADE</h3>
-            <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
-            <p class="lead">When one market gets hit, which others feel it? A graph neural network learns how 10 assets (2015–2024) pass shocks to each other, and is tested against 3 simpler baselines.</p>
+          <div class="cx-more">
             <details>
               <summary>How it did against the baselines</summary>
               <ul class="honest">
@@ -126,6 +129,9 @@
               <summary>What I fixed along the way</summary>
               <ul><li>Audited the pipeline for data-integrity issues: fixed an untrained baseline and replaced formula-generated robustness numbers with real retrains. The dashboard warns when results go out of date.</li></ul>
             </details>
+            <div class="btn-row">
+              <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" rel="noopener">GitHub</a>
+            </div>
           </div>
         </article>
 
