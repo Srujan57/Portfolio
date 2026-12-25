@@ -2,326 +2,214 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Srujan Shedimane</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Srujan Shedimane | AI/ML and full-stack developer</title>
+  <meta name="description" content="Srujan Shedimane is a Computer and Information Science student at Ohio State University (cybersecurity, class of 2028) who does AI/ML research and builds RAG chatbots, LLM pipelines, machine learning models and full-stack software.">
+  <link rel="canonical" href="https://srujan-shedimane-portfolio.com/">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Srujan Shedimane">
+  <meta property="og:title" content="Srujan Shedimane | AI/ML and full-stack developer">
+  <meta property="og:description" content="Ohio State University, Computer and Information Science (cybersecurity), class of 2028. AI/ML research, RAG chatbots, LLM pipelines and full-stack software.">
+  <meta property="og:url" content="https://srujan-shedimane-portfolio.com/">
+  <meta property="og:image" content="https://srujan-shedimane-portfolio.com/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Srujan Shedimane, AI/ML and full-stack developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Srujan Shedimane", "url": "https://srujan-shedimane-portfolio.com/", "jobTitle": "Computer and Information Science student", "affiliation": {"@type": "CollegeOrUniversity", "name": "The Ohio State University"}, "address": {"@type": "PostalAddress", "addressLocality": "Schaumburg", "addressRegion": "IL"}, "sameAs": ["https://www.linkedin.com/in/srujanshedimane", "https://github.com/Srujan57"]}</script>
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 </head>
 <body>
-<script>
-  const t = localStorage.getItem('portfolio-theme');
-  if (t === 'light') document.body.classList.add('light-mode');
-  else document.body.classList.add('dark-mode');
-</script>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- NAV -->
-<nav id="main-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">SS</a>
-    <ul class="navbar">
-      <li><a href="index.html" class="nav-link active">Home</a></li>
-      <li><a href="projects.html" class="nav-link">Projects</a></li>
-      <li><a href="https://linkedin.com/in/srujan-shedimane-645a45366" target="_blank" class="nav-icon-link" aria-label="LinkedIn">
-        <img src="img/linkedin_logo.png" alt="LinkedIn" width="20" height="19">
-      </a></li>
-      <li><a href="https://github.com/Srujan57" target="_blank" class="nav-icon-link" aria-label="GitHub">
-        <img src="img/github_logo_black.png" alt="GitHub" class="github-icon github-light" width="22" height="22">
-        <img src="img/github_logo_white.png" alt="GitHub" class="github-icon github-dark" width="22" height="22">
-      </a></li>
-      <li><button id="theme-toggle" aria-label="Toggle theme">
-        <span class="theme-sun">☀︎</span><span class="theme-moon">☽</span>
-      </button></li>
-    </ul>
+<header class="bar">
+  <nav class="tabs" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="tools">
+    <a href="https://www.linkedin.com/in/srujanshedimane" aria-label="LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 10.5v6M7.5 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.5 2.4-2.5s2.1.9 2.1 2.5v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>LinkedIn</span></a>
+    <a href="https://github.com/Srujan57" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>GitHub</span></a>
+    <button class="theme-btn" type="button" id="theme-toggle" aria-label="Switch color theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<div class="hero-outer">
-<section class="hero">
-  <div class="hero-bg-grid"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">
-      <span class="eyebrow-dot"></span>
-      <span>Computer Science @ The Ohio State University</span>
-    </div>
-    <h1 class="hero-name">Srujan<br><em>Shedimane</em></h1>
-    <p class="hero-tagline">I build <span class="tag-cycle" id="tagCycle">AI systems</span> that have an impact.</p>
-    <p class="hero-sub">Researcher · Full-stack Engineer · ML Builder<br>Graduating in 2028.</p>
-    <div class="hero-ctas">
-      <a href="projects.html" class="cta-primary">View my work</a>
-      <a href="mailto:srujanshedimane@gmail.com" class="cta-secondary">Get in touch ↗</a>
-    </div>
-  </div>
-  <div class="hero-photo-wrap">
-    <div class="hero-photo-frame">
-      <img src="img/Photo.jpg" alt="Srujan Shedimane" class="hero-photo">
-    </div>
-    <div class="hero-photo-deco"></div>
-  </div>
-</section>
-</div>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="section-inner">
-    <div class="section-label">About</div>
-    <div class="about-grid">
-      <div class="about-text">
-        <h2 class="section-title">Building at the intersection of <em>research and product.</em></h2>
-        <p>I'm a CS student at Ohio State focused on AI/ML, full-stack development, and cybersecurity. I care about building things that are both technically rigorous and actually useful.</p>
-        <p>Outside of code, I'm a competitive ex-swimmer and water polo player. I bring the same discipline to shipping software.</p>
-        
-      </div>
-      <div class="about-stats">
-        <div class="stat-card">
-          <span class="stat-num">4+</span>
-          <span class="stat-label">Research projects</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">Hemut (YC X25)</span>
-          <span class="stat-label">Current internship</span>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Ohio State University · Class of 2028 · GPA 3.95</p>
+        <h1>Srujan Shedimane</h1>
+        <p class="role">AI/ML and full-stack software developer</p>
+        <p class="sub">Computer and Information Science student (Information and Computation Assurance, cybersecurity). I do AI/ML research, build RAG chatbots, LLM pipelines and machine learning models, and ship full-stack software.</p>
+        <div class="btn-row">
+          <a class="btn btn--solid" href="projects.html">See my projects</a>
+          <a class="btn" href="#experience">Experience</a>
         </div>
       </div>
+      <aside class="now" aria-labelledby="now-title">
+        <p class="now-title" id="now-title"><i aria-hidden="true"></i>Currently</p>
+        <ul>
+          <li>
+            <span class="now-when">Jan 2027 – Present</span>
+            <strong>Software Engineering Intern</strong>
+            <span>Jakib.AI · Columbus, OH</span>
+          </li>
+          <li>
+            <span class="now-when">Mar 2026 – Present</span>
+            <strong>Undergraduate Research Assistant</strong>
+            <span>American Institutions and Methodology Lab, <span class="nw">Ohio State University</span></span>
+          </li>
+          <li>
+            <span class="now-when">Mar 2026 – Present</span>
+            <strong>Undergraduate Research Assistant</strong>
+            <span>Ohio State University</span>
+          </li>
+        </ul>
+      </aside>
     </div>
-  </div>
-</section>
+    <div class="wrap">
+      <div class="stats" aria-label="Highlights">
+        <div><b>R² 0.863</b><span>TransferIQ, my soccer player valuation model, scored on a season it never saw (2024)</span></div>
+        <div><b>319,000</b><span>Supreme Court docket entries my pipelines sorted into 8 categories at the AIM Lab</span></div>
+        <div><b>30+ reps</b><span>use the follow-up scheduling tool I built at Hemut, saving them 2–3 hours a day</span></div>
+      </div>
+    </div>
+  </section>
 
-<!-- EXPERIENCE -->
-<section class="section section-alt" id="experience">
-  <div class="section-inner">
-    <div class="section-label">Experience</div>
-    <h2 class="section-title">Where I've worked &amp; researched.</h2>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-meta">
-          <span class="timeline-date">Summer 2026</span>
-          <!-- <span class="timeline-badge badge-accent">Current</span> -->
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-role">AI & Automation Systems Intern</div>
-          <div class="timeline-org">Hemut <span class="timeline-yc">YC X25</span></div>
-          <p class="timeline-desc">Building and shipping full-stack features across a FastAPI/Python backend and Next.js/TypeScript frontend, integrating third-party APIs to power internal business tooling and automation.</p>
-          <div class="timeline-tags">
-            <span class="tag">Next.js</span><span class="tag">AI/ML</span><span class="tag">GTM Engineering</span>
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="num">01</p>
+        <h2>Experience</h2>
+        <p>Research, internships and a startup, newest first.</p>
+      </div>
+      <ol class="timeline" id="timeline">
+        <li class="stop is-live">
+          <p class="when">Jan 2027 – Present</p>
+          <div class="body">
+            <h3>Software Engineering Intern</h3>
+            <p class="org">Jakib.AI · Columbus, OH</p>
+            
           </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-meta">
-          <span class="timeline-date">Jan. 2026 - Oct. 2026</span>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-role">Founding Software Engineer</div>
-          <div class="timeline-org">ding!</div>
-          <p class="timeline-desc">Architecting multiple AI-powered agent workflows integrating OpenAI API, third-party data sources (Perplexity, POS systems), and live menu content to automate restaurant operations end-to-end.</p>
-          <div class="timeline-tags">
-            <span class="tag">AI</span><span class="tag">Supabase</span><span class="tag">Python</span><span class="tag">Next.js</span>
+        </li>
+        <li class="stop">
+          <p class="when">May – Aug 2026</p>
+          <div class="body">
+            <h3>AI &amp; Automation Systems Intern</h3>
+            <p class="org">Hemut (YC X25) · Remote</p>
+            <ul>
+              <li>Built a follow-up scheduling engine (FastAPI, Next.js/TypeScript) with a 7-layer decision hierarchy, replacing a spreadsheet. Used by 30+ reps across 5+ teams, saving them 2–3 hours a day.</li>
+              <li>Launched SEO tracking and a dashboard used by the 15+ person GTM and marketing team.</li>
+              <li>Migrated 2 production codebases from Clerk to PropelAuth to cut auth costs.</li>
+            </ul>
           </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-meta">
-          <span class="timeline-date">May 2026 – Sep. 2026</span>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-role">AI Fellow</div>
-          <div class="timeline-org">Handshake</div>
-          <p class="timeline-desc">Evaluating multi-turn model responses using rigorous logical analysis, identifying systemic failure modes and edge cases in LLM behavior across complex algorithmic reasoning and technical domains.</p>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-meta">
-          <span class="timeline-date">Mar. 2026 – Present</span>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-role">Undergraduate Research Assistant</div>
-          <div class="timeline-org">The Ohio State University</div>
-          <p class="timeline-desc">Developing AI-driven health features for a digital health application to improve cardiovascular outcomes for cancer survivors. Combining RAG pipelines, wearable data integration, and behavioral science prompting frameworks.</p>
-          <div class="timeline-tags">
-            <span class="tag">RAG</span><span class="tag">Python</span>
+        </li>
+        <li class="stop">
+          <p class="when">May – Sep 2026</p>
+          <div class="body">
+            <h3>AI Fellow</h3>
+            <p class="org">Handshake</p>
+            <ul>
+              <li>Evaluated multi-turn LLM responses for failure modes and edge cases across algorithmic reasoning and technical domains.</li>
+            </ul>
           </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-meta">
-          <span class="timeline-date">Mar. 2026 – Present</span>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-role">Undergraduate Research Assistant</div>
-          <div class="timeline-org">American Institutions and Methodology Lab</div>
-          <p class="timeline-desc">Building automated data pipelines for political science research, including web scraping, classification of documents using ML techniques, and SCOTUS data analysis.</p>
-          <div class="timeline-tags">
-            <span class="tag">Selenium</span><span class="tag">Machine Learning</span><span class="tag">Data Pipelines</span>
+        </li>
+        <li class="stop is-live">
+          <p class="when">Mar 2026 – Present</p>
+          <div class="body">
+            <h3>Undergraduate Research Assistant</h3>
+            <p class="org">American Institutions and Methodology Lab, Ohio State University</p>
+            <ul>
+              <li>Regex and LLM pipelines that sorted 319,000 Supreme Court docket entries into 8 categories, recovering 27,000 unclassified records.</li>
+              <li>A classifier that flagged 7,521 of 99,000+ petition records as truncated, plus seeded LDA topic models on 22,000+ petitions.</li>
+            </ul>
           </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-meta">
-          <span class="timeline-date">Jul. 2025 - Aug. 2025</span>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-role">Tutor</div>
-          <div class="timeline-org">Schoolhouse.world</div>
-          <p class="timeline-desc">Designed and facilitated an online SAT Math bootcamp for high school students, covering algebra, problem-solving, and test-taking strategies. Led structured lessons and interactive practice sessions, adapting teaching style to diverse learning needs.</p>
-          <div class="timeline-tags">
-            <span class="tag">Leadership</span><span class="tag">Mentoring</span><span class="tag">Adaptive Communication</span>
+        </li>
+        <li class="stop is-live">
+          <p class="when">Mar 2026 – Present</p>
+          <div class="body">
+            <h3>Undergraduate Research Assistant</h3>
+            <p class="org">Ohio State University</p>
+            <ul>
+              <li>Led a RAG chatbot over 15+ research papers in a cancer-survivor cardiovascular health app.</li>
+              <li>Ran MedSafetyBench and WildJailbreak safety evaluations.</li>
+            </ul>
           </div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-meta">
-          <span class="timeline-date">Jun. 2024</span>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-role">iOS Development Intern</div>
-          <div class="timeline-org">Discovery Partners Institute</div>
-          <p class="timeline-desc">Designed and built iOS applications using Swift, contributing to production apps with full feature ownership from concept to deployment.</p>
-          <div class="timeline-tags">
-            <span class="tag">Swift</span><span class="tag">iOS</span><span class="tag">Xcode</span>
+        </li>
+        <li class="stop">
+          <p class="when">Jan – Oct 2026</p>
+          <div class="body">
+            <h3>Founding Software Developer</h3>
+            <p class="org">ding! · Columbus, OH</p>
+            <ul>
+              <li>Shipped 5 AI reservation features for an AI restaurant co-pilot, piloted at a live restaurant.</li>
+              <li>Built an anti-hallucination layer backed by 22 unit tests.</li>
+              <li>Added field-level encryption and PII redaction across 13 sensitive data categories, with 200+ Vitest tests.</li>
+            </ul>
           </div>
-        </div>
-      </div>
-
+        </li>
+        <li class="stop">
+          <p class="when">Jul – Aug 2025</p>
+          <div class="body">
+            <h3>Tutor</h3>
+            <p class="org">Schoolhouse.world</p>
+            <ul>
+              <li>Designed and ran an online SAT Math bootcamp for high school students: algebra, problem-solving and test-taking strategies.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stop">
+          <p class="when">Jun 2024</p>
+          <div class="body">
+            <h3>iOS Development Intern</h3>
+            <p class="org">Discovery Partners Institute</p>
+            <ul>
+              <li>Designed and built iOS apps in Swift.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FEATURED PROJECTS -->
-<section class="section" id="projects">
-  <div class="section-inner">
-    <div class="section-label">Featured work</div>
-    <h2 class="section-title">Selected projects.</h2>
-    <div class="featured-grid">
-
-      <a href="projects.html" class="featured-card">
-        <div class="featured-card-inner">
-          <div class="featured-num">01</div>
-          <div class="featured-content">
-            <h3 class="featured-title">TransferIQ</h3>
-            <p class="featured-desc">Soccer player market value prediction for Europe's Big 5 leagues. Three-branch ensemble model with genuine temporal train/test split. Presented at the BDAA Research Gala, and tied for 1st place.</p>
-            <div class="featured-meta">
-              <span class="metric">R² 0.86</span>
-              <span class="metric">Big 5 leagues</span>
-              <span class="metric">🥇 BDAA Gala</span>
-            </div>
-            <div class="timeline-tags">
-              <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span><span class="tag">ML</span>
-            </div>
-          </div>
-        </div>
-        <div class="featured-arrow">→</div>
-      </a>
-
-      <a href="projects.html" class="featured-card">
-        <div class="featured-card-inner">
-          <div class="featured-num">02</div>
-          <div class="featured-content">
-            <h3 class="featured-title">IRIS</h3>
-            <p class="featured-desc">Two-stage deep learning pipeline for early eating disorder detection via retinal OCT biomarkers. U-Net segmentation of retinal layers followed by a thickness-feature classifier.</p>
-            <div class="timeline-tags">
-              <span class="tag">PyTorch</span><span class="tag">U-Net</span><span class="tag">Medical Imaging</span><span class="tag">Deep Learning</span>
-            </div>
-          </div>
-        </div>
-        <div class="featured-arrow">→</div>
-      </a>
-
-    </div>
-    <div class="view-all-wrap">
-      <a href="projects.html" class="cta-secondary">See all projects →</a>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section class="section section-alt" id="skills">
-  <div class="section-inner">
-    <div class="section-label">Skills</div>
-    <h2 class="section-title">What I work with.</h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <div class="skill-group-label">Languages</div>
-        <div class="skill-pills">
-          <span class="skill-pill">Python</span>
-          <span class="skill-pill">C/C++</span>
-          <span class="skill-pill">JavaScript</span>
-          <span class="skill-pill">Java</span>
-          <span class="skill-pill">Swift</span>
-          <span class="skill-pill">SQL</span>
-          <span class="skill-pill">HTML/CSS</span>
-        </div>
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="num">02</p>
+        <h2>Contact</h2>
       </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Frameworks &amp; Libraries</div>
-        <div class="skill-pills">
-          <span class="skill-pill">Next.js</span>
-          <span class="skill-pill">FastAPI</span>
-          <span class="skill-pill">React</span>
-          <span class="skill-pill">LangChain</span>
-          <span class="skill-pill">JavaFX</span>
-          <span class="skill-pill">Scikit-learn</span>
-          <span class="skill-pill">PyTorch</span>
-          <span class="skill-pill">Pandas</span>
-          <span class="skill-pill">NumPy</span>
+      <div class="contact-card">
+        <div class="contact-copy">
+          <p class="contact-lead">Open to internships and research collaborations.</p>
+          <p class="contact-sub">If you are building something with AI, I would like to hear about it.</p>
+          <button class="btn btn--small" type="button" id="copy-email" data-email="srujanshedimane@gmail.com" hidden>Copy email address</button>
         </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Tools &amp; Platforms</div>
-        <div class="skill-pills">
-          <span class="skill-pill">Supabase</span>
-          <span class="skill-pill">Docker</span>
-          <span class="skill-pill">ChromaDB</span>
-          <span class="skill-pill">Git</span>
-          <span class="skill-pill">Vercel</span>
-          <span class="skill-pill">XCode</span>
-          <span class="skill-pill">Linux</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <div class="skill-group-label">Areas</div>
-        <div class="skill-pills">
-          <span class="skill-pill">AI / ML</span>
-          <span class="skill-pill">RAG Systems</span>
-          <span class="skill-pill">Full-stack Dev</span>
-          <span class="skill-pill">Cybersecurity</span>
-          <span class="skill-pill">Data Pipelines</span>
-          <span class="skill-pill">iOS Development</span>
-        </div>
+        <ul class="contact-list">
+          <li><a href="mailto:srujanshedimane@gmail.com" target="_blank" rel="noopener noreferrer"><span class="k">Email</span><span class="v">srujanshedimane@gmail.com</span><span class="go" aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/srujanshedimane" target="_blank" rel="noopener noreferrer"><span class="k">LinkedIn</span><span class="v">in/srujanshedimane</span><span class="go" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/Srujan57" target="_blank" rel="noopener noreferrer"><span class="k">GitHub</span><span class="v">Srujan57</span><span class="go" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- FOOTER / CONTACT -->
-<footer id="contact">
-  <div class="footer-inner">
-    <div class="footer-left">
-      <div class="footer-name">Srujan Shedimane</div>
-      <p class="footer-tagline">Open to research collaborations and internship opportunities.</p>
-    </div>
-    <div class="footer-right">
-      <a href="mailto:srujanshedimane@gmail.com" class="cta-primary">Say hello ↗</a>
-      <div class="footer-links">
-        <a href="https://linkedin.com/in/srujan-shedimane-645a45366" target="_blank">LinkedIn</a>
-        <a href="https://github.com/Srujan57" target="_blank">GitHub</a>
-        <span class="footer-location">📍 Chicago, IL</span>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2025 Srujan Shedimane</span>
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Srujan Shedimane · Schaumburg, IL</span>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 
-<script src="js/app.js"></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
