@@ -46,7 +46,7 @@
       <div class="sec-head">
         <p class="num">01</p>
         <h1 class="page-title">Selected work</h1>
-        <p>Three projects, with the real numbers. Each diagram shows how data moves through the system.</p>
+        <p>Three projects in plain English, with the real numbers. Each diagram shows how data moves through the system; the details are one tap away.</p>
       </div>
 
       <div class="plays">
@@ -77,13 +77,14 @@
           <div class="work-text">
             <h3>TransferIQ</h3>
             <p class="facts">Soccer player valuation · team of 3 · Python, scikit-learn, pandas, Streamlit</p>
-            <p class="lead">Predicts player market values with three models averaged together. <strong>R² 0.863 (log scale)</strong> on the held-out 2024 season. Tied for first at BDAA's Research Gala.</p>
+            <p class="lead">Estimates what a soccer player is worth on the transfer market. Three models each judge a different side of the player, and their answers are averaged into one value.</p>
+            <p class="result"><strong>R² 0.863</strong> on a season it had never seen (2024). That means it explains about 86% of the differences in player values, measured on a log scale. Tied for first at BDAA's Research Gala.</p>
             <details>
               <summary>How it works</summary>
               <ul>
-                <li>Three HistGradientBoosting models, each looking at a different side of value: <strong>market perception</strong> (prestige, league, transfer history), <strong>inherent ability</strong> (position-specific talent) and <strong>club utility</strong> (playing time, reliability, contract leverage). Averaged with equal weights.</li>
-                <li>No prior-season market values as inputs, so a prediction only uses the current season's performance and profile.</li>
-                <li>11,000+ player-season records for 3,900+ players across the Big 5 European leagues. Streamlit dashboard with player search and undervalued/overvalued views.</li>
+                <li><strong>Three angles, three models.</strong> <em>Market perception</em> (prestige, league, transfer history), <em>inherent ability</em> (talent for the player's position) and <em>club utility</em> (playing time, reliability, contract leverage). Each is a gradient-boosted decision-tree model (HistGradientBoosting), and their predictions are averaged with equal weight.</li>
+                <li><strong>No peeking.</strong> It never sees a player's market value from the previous season, so each estimate uses only that season's performance and profile.</li>
+                <li><strong>The data.</strong> 11,000+ player-seasons for 3,900+ players in Europe's top five leagues. A Streamlit dashboard lets you search players and see who looks undervalued or overvalued.</li>
               </ul>
             </details>
           </div>
@@ -94,7 +95,7 @@
           <div class="cx-head">
             <h3>CASCADE</h3>
             <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
-            <p class="lead">When one market gets hit, which others feel it? A graph neural network learns how 10 assets (2015–2024) pass shocks to each other, and is tested against 3 simpler baselines.</p>
+            <p class="lead">When one financial market gets hit by a shock, which others feel it? CASCADE is a graph neural network (a model that learns from how things are connected) that forecasts returns and how shocks spread across 10 assets from 2015 to 2024: stocks, bonds, gold, oil, the dollar, Bitcoin and Ether. I led a team of 2, and we tested it against 3 simpler baselines.</p>
           </div>
           <div class="cx-controls">
             <p class="howto"><span>1</span> Pick a past market shock. The white circle is where it hits. The gold circles are where CASCADE says it spreads.</p>
@@ -116,18 +117,19 @@
           </div>
           <div class="cx-more">
             <details>
-              <summary>How it did against the baselines</summary>
+              <summary>Honest scorecard against the baselines</summary>
+              <p class="note">The baselines: <strong>VAR</strong> (a standard statistical forecasting method), <strong>rolling correlation</strong> (how assets have moved together lately) and a <strong>static graph</strong> (the same network with fixed connections). Lower error is better. Here is where CASCADE won and where it did not.</p>
               <ul class="honest">
-                <li>1 step ahead: lowest error, but not significantly better than any baseline.</li>
-                <li>5 steps ahead: significantly better than rolling correlation and the static graph, not better than VAR.</li>
-                <li>10 steps ahead: VAR and the static graph had slightly lower error (not significant). Still better than rolling correlation.</li>
-                <li>Direction of next move: 48–49% correct, no better than a coin flip.</li>
+                <li><strong>1 step ahead:</strong> lowest error of all, but the gap was not statistically significant.</li>
+                <li><strong>5 steps ahead:</strong> clearly better than rolling correlation and the static graph. Not better than VAR.</li>
+                <li><strong>10 steps ahead:</strong> VAR and the static graph were slightly ahead (not statistically significant). It still beat rolling correlation.</li>
+                <li><strong>Up or down?</strong> It called the direction of the next move right 48–49% of the time, no better than a coin flip.</li>
               </ul>
-              <p class="note">Ripple size is the model's saved spillover output, relative within each event, and comes from all snapshots, not only held-out data.</p>
+              <p class="note">The ripple bars above are the model's saved spillover output, shown relative to each other within one shock. They cover all snapshots, not only the held-out data.</p>
             </details>
             <details>
               <summary>What I fixed along the way</summary>
-              <ul><li>Audited the pipeline for data-integrity issues: fixed an untrained baseline and replaced formula-generated robustness numbers with real retrains. The dashboard warns when results go out of date.</li></ul>
+              <ul><li>I audited my own pipeline for data-integrity problems. One baseline had never actually been trained, and some robustness numbers came from a formula instead of real runs. I fixed the baseline and replaced those numbers with real retraining. The dashboard now warns you when its results are out of date.</li></ul>
             </details>
             <div class="btn-row">
               <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" rel="noopener">GitHub</a>
@@ -159,12 +161,12 @@
           <div class="work-text">
             <h3>IRIS</h3>
             <p class="facts">Intelligent Retinal Imaging Screener · team of 3 · PyTorch, U-Net</p>
-            <p class="lead">Two-stage deep learning pipeline for early eating disorder detection research from retinal OCT scans.</p>
+            <p class="lead">A research pipeline that looks for early signs of eating disorders in retinal scans. OCT (optical coherence tomography) is a non-invasive eye scan that images the layers at the back of the eye. Stage one outlines those layers; stage two uses how thick they are to make a prediction.</p>
             <details>
               <summary>How it works</summary>
               <ul>
-                <li>A U-Net segments the retinal layers (RNFL, GCL, macular, choroidal) and extracts thickness measurements.</li>
-                <li>A classifier uses them and reports per-class AUC and macro F1.</li>
+                <li><strong>Stage 1: outline the layers.</strong> A U-Net (a neural network built to outline regions in images) segments the retinal layers (RNFL, GCL, macular and choroidal) and measures their thickness.</li>
+                <li><strong>Stage 2: predict.</strong> A classifier reads those thickness measurements and is scored with standard metrics (per-class AUC and macro F1).</li>
               </ul>
             </details>
             <p class="note">Research only: no uploads and no diagnosis.</p>
@@ -226,27 +228,39 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-head"><p class="num">03</p><h2>Skills</h2><p>What I work with day to day.</p></div>
+      <div class="sec-head"><p class="num">03</p><h2>Skills</h2><p>What I work with, grouped by kind.</p></div>
       <div class="skills">
         <div class="skill-group">
-          <h3>Languages and web</h3>
-          <ul class="tags tags--skill"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>C/C++</li><li>x86-64 Assembly</li><li>Java</li><li>Swift</li><li>SQL</li><li>HTML</li><li>CSS</li><li>React</li><li>Next.js</li><li>Node.js</li></ul>
+          <h3>Languages</h3>
+          <ul class="tags tags--skill"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C/C++</li><li>x86-64 Assembly</li><li>Swift</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
         </div>
         <div class="skill-group">
-          <h3>Backend</h3>
-          <ul class="tags tags--skill"><li>FastAPI</li><li>Flask</li><li>REST APIs</li><li>Supabase (Postgres)</li><li>ChromaDB</li><li>PropelAuth</li></ul>
+          <h3>Frameworks and libraries</h3>
+          <ul class="tags tags--skill"><li>React</li><li>Next.js</li><li>Node.js</li><li>FastAPI</li><li>Flask</li><li>REST APIs</li><li>JavaFX</li><li>LangChain</li><li>scikit-learn</li><li>PyTorch</li><li>pandas</li><li>NumPy</li><li>Streamlit</li></ul>
         </div>
         <div class="skill-group">
-          <h3>AI and ML</h3>
-          <ul class="tags tags--skill"><li>RAG</li><li>LangChain</li><li>LLM evaluation</li><li>scikit-learn</li><li>PyTorch</li><li>pandas</li><li>Streamlit</li></ul>
+          <h3>AI and machine learning</h3>
+          <ul class="tags tags--skill"><li>RAG systems</li><li>LLM evaluation</li><li>LLM pipelines</li><li>Safety evaluations</li><li>Graph neural networks</li><li>Gradient boosting</li><li>U-Net segmentation</li><li>Topic modeling (LDA)</li><li>Time-series forecasting</li><li>Statistical significance testing</li></ul>
         </div>
         <div class="skill-group">
-          <h3>Tools and testing</h3>
-          <ul class="tags tags--skill"><li>Docker</li><li>Git</li><li>GitHub</li><li>Linux</li><li>Xcode</li><li>Vitest</li><li>pytest</li><li>Claude Code</li></ul>
+          <h3>Data and backend</h3>
+          <ul class="tags tags--skill"><li>Supabase (Postgres)</li><li>ChromaDB</li><li>PropelAuth</li><li>Data pipelines</li><li>Data cleaning and validation</li><li>Regex</li><li>Dashboards</li><li>SEO analytics (Search Console)</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools and platforms</h3>
+          <ul class="tags tags--skill"><li>Docker</li><li>Git</li><li>GitHub</li><li>Linux</li><li>Vercel</li><li>Xcode</li><li>Vitest</li><li>pytest</li><li>Claude Code</li></ul>
         </div>
         <div class="skill-group">
           <h3>Security</h3>
           <ul class="tags tags--skill"><li>Field-level encryption</li><li>PII redaction</li><li>Blind-index search</li><li>Token hashing</li><li>RBAC roles</li><li>API rate limiting</li><li>Prompt-injection mitigation</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Focus areas</h3>
+          <ul class="tags tags--skill"><li>AI/ML</li><li>Full-stack development</li><li>Cybersecurity</li><li>Data pipelines</li><li>iOS development</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Beyond the code</h3>
+          <ul class="tags tags--skill"><li>Team leadership</li><li>Teaching and tutoring</li><li>Event organizing</li><li>Kannada (speak, read, write)</li></ul>
         </div>
       </div>
     </div>
