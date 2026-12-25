@@ -81,8 +81,8 @@
             <details>
               <summary>How it works</summary>
               <ul>
-                <li><strong>Three angles, three models.</strong> <em>Market perception</em> (prestige, league, transfer history), <em>inherent ability</em> (talent for the player's position) and <em>club utility</em> (playing time, reliability, contract leverage). Each is a gradient-boosted decision-tree model (HistGradientBoosting), and their predictions are averaged with equal weight.</li>
-                <li><strong>No peeking.</strong> It never sees a player's market value from the previous season, so each estimate uses only that season's performance and profile.</li>
+                <li><strong>Three angles, three models.</strong> <em>Market perception</em> (international profile, league, transfer history), <em>inherent ability</em> (goals, assists, expected goals, dribbling and passing output, with a separate model for each position) and <em>club utility</em> (playing time, starts, reliability and discipline). Each is a gradient-boosted decision-tree model (HistGradientBoosting), and their predictions are averaged with equal weight.</li>
+                <li><strong>A season it never saw.</strong> The models train on seasons through 2023 and are scored on 2024. All three also see a player's last-known market value, peak value and career rating, so the result above is for the 1,300+ returning players who have that history, and the 37% is measured against simply reusing that last-known value.</li>
                 <li><strong>The data.</strong> 7 seasons of data (11,000+ player-seasons for 3,900+ players) from Europe's top five leagues. A Streamlit dashboard lets you search players and see who looks undervalued or overvalued.</li>
               </ul>
             </details>
