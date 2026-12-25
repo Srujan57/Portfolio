@@ -65,62 +65,14 @@
         <p class="num">01</p>
         <h2>Beyond the code</h2>
       </div>
-      <ul class="locker" id="locker">
-        <li>
-          <button type="button" class="obj" data-i="0" aria-haspopup="dialog">
-            <span class="obj-no" aria-hidden="true">01</span>
-            <img src="img/locker/cap.svg" alt="A blue water polo cap with the number 7" width="400" height="400" loading="lazy" decoding="async">
-            <span class="obj-text"><span class="obj-name">Cap number 7</span><span class="obj-line">Water polo all through high school.</span></span>
-            <span class="obj-go" aria-hidden="true">↗</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="obj" data-i="1" aria-haspopup="dialog">
-            <span class="obj-no" aria-hidden="true">02</span>
-            <img src="img/locker/stopwatch.svg" alt="A stopwatch" width="400" height="400" loading="lazy" decoding="async">
-            <span class="obj-text"><span class="obj-name">Stopwatch</span><span class="obj-line">Swimming: 50 free, 100 free, 50 back, 50 fly.</span></span>
-            <span class="obj-go" aria-hidden="true">↗</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="obj" data-i="2" aria-haspopup="dialog">
-            <span class="obj-no" aria-hidden="true">03</span>
-            <img src="img/locker/bat.svg" alt="A cricket bat and ball" width="400" height="400" loading="lazy" decoding="async">
-            <span class="obj-text"><span class="obj-name">Cricket bat</span><span class="obj-line">Cricket, and a big Virat Kohli fan.</span></span>
-            <span class="obj-go" aria-hidden="true">↗</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="obj" data-i="3" aria-haspopup="dialog">
-            <span class="obj-no" aria-hidden="true">04</span>
-            <img src="img/locker/balls.svg" alt="A basketball and an American football" width="400" height="400" loading="lazy" decoding="async">
-            <span class="obj-text"><span class="obj-name">Basketball and football</span><span class="obj-line">Basketball and American football.</span></span>
-            <span class="obj-go" aria-hidden="true">↗</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="obj" data-i="4" aria-haspopup="dialog">
-            <span class="obj-no" aria-hidden="true">05</span>
-            <img src="img/locker/keys.svg" alt="A car key fob on a ring with a key" width="400" height="400" loading="lazy" decoding="async">
-            <span class="obj-text"><span class="obj-name">Car keys</span><span class="obj-line">F1 and supercars.</span></span>
-            <span class="obj-go" aria-hidden="true">↗</span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="obj" data-i="5" aria-haspopup="dialog">
-            <span class="obj-no" aria-hidden="true">06</span>
-            <img src="img/locker/kannada.svg" alt="A yellow sticky note with the word Kannada written in Kannada script" width="400" height="400" loading="lazy" decoding="async">
-            <span class="obj-text"><span class="obj-name">Kannada note</span><span class="obj-line">Lived in Bangalore. I speak, read and write Kannada.</span></span>
-            <span class="obj-go" aria-hidden="true">↗</span>
-          </button>
-        </li>
-      </ul>
-      <dialog id="locker-dialog" aria-labelledby="dlg-title">
-        <div class="dlg-art" id="dlg-art"></div>
-        <h3 id="dlg-title"></h3>
-        <p id="dlg-line"></p>
-        <button class="btn btn--small" type="button" id="dlg-close">Close</button>
-      </dialog>
+      <dl class="beyond">
+        <div><dt>Water polo</dt><dd>Cap number 7, all through high school.</dd></div>
+        <div><dt>Swimming</dt><dd>50 free, 100 free, 50 back, 50 fly.</dd></div>
+        <div><dt>Cricket</dt><dd>And a big Virat Kohli fan.</dd></div>
+        <div><dt>Basketball</dt><dd>And American football.</dd></div>
+        <div><dt>Formula 1</dt><dd>And supercars.</dd></div>
+        <div><dt>Kannada</dt><dd>Lived in Bangalore. I speak, read and write Kannada.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -148,6 +100,5 @@
 </footer>
 
 <script src="js/app.js" defer></script>
-<script src="js/locker.js" defer></script>
 </body>
 </html>
