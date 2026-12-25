@@ -69,7 +69,7 @@ section { padding-block: 3.2rem; }
 }
 .tabs { display: flex; flex: 1 1 auto; gap: 4px; min-width: 0; }
 .tabs a {
-  flex: 1 1 0; min-width: 0; min-height: var(--tap); display: grid; place-items: center; padding: 0 0.3rem;
+  flex: 1 1 0; min-width: var(--tap); min-height: var(--tap); display: grid; place-items: center; padding: 0 0.3rem;
   font: 500 0.95rem var(--sans); color: var(--muted); text-decoration: none; white-space: nowrap; border-radius: 11px;
 }
 .tabs a:hover { background: var(--surface-2); color: var(--text); }
@@ -83,10 +83,12 @@ section { padding-block: 3.2rem; }
 .tools a svg, .theme-btn svg { width: 22px; height: 22px; flex: none; }
 .tools a span { display: none; }
 .theme-btn .moon { display: none; }
+html:not(.js) .theme-btn { display: none; }
 :root[data-theme='dark'] .theme-btn .sun { display: none; }
 :root[data-theme='dark'] .theme-btn .moon { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .theme-btn .sun { display: none; } :root:not([data-theme='light']) .theme-btn .moon { display: block; } }
 @media (max-width: 400px) { .tabs a { font-size: 0.9rem; padding: 0 0.1rem; } .bar { gap: 0.2rem; } }
+@media (max-width: 360px) { .bar { left: 0.25rem; right: 0.25rem; padding: 3px; } .tabs { gap: 2px; } .tools { gap: 0; } }
 @media (min-width: 760px) { .tools a { padding: 0 0.6rem; } .tools a span { display: inline; } }
 
 /* 4. Buttons and small parts */
@@ -235,6 +237,7 @@ section { padding-block: 3.2rem; }
 .lg { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-2); background: var(--surface-2); }
 .lg-src { background: var(--text); border-color: var(--text); }
 .lg-hit { background: var(--accent); border-color: var(--accent); }
+.diagram:empty, .diagram:empty + .legend { display: none; } /* CASCADE needs its script; without it the empty box is hidden */
 .diagram text { fill: var(--muted); font: 500 11px var(--sans); text-anchor: middle; }
 .diagram .pn.on text { fill: var(--text); }
 .diagram .reveal { fill: var(--accent); font: 700 14px var(--serif); opacity: 0; transition: opacity 0.4s; }
