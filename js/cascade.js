@@ -1,12 +1,12 @@
 /* CASCADE shock network, drawn from the saved model outputs in data/cascade.json.
    One asset is hit, and the three assets the model says feel it most light up.
-   Choosing a shock plays it (and one plays by itself when it first scrolls into view), then it stops.
+   One example (the COVID crash) plays when it first scrolls into view, and again on request, then it stops.
    Nothing here is a live prediction. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NAMES = { SPY: 'Stocks', EEM: 'Emerging mkts', HYG: 'Junk bonds', LQD: 'Corp. bonds', TLT: 'Treasuries', GLD: 'Gold', USO: 'Oil', DXY: 'Dollar', ETH: 'Ether', BTC: 'Bitcoin' };
+  var NAMES = { SPY: 'Stocks', EEM: 'Overseas stocks', HYG: 'Risky bonds', LQD: 'Company bonds', TLT: 'Gov. bonds', GLD: 'Gold', USO: 'Oil', DXY: 'Dollar', ETH: 'Ether', BTC: 'Bitcoin' };
   var dataPromise = null;
 
   function el(name, attrs, parent) {
@@ -21,7 +21,7 @@
   }
 
   window.mountCascade = function (o) {
-    var svg = o.svg, note = o.note, chipsBox = o.chips, rank = o.rank;
+    var svg = o.svg, note = o.note, replay = o.replay;
     if (!svg) return;
     var vb = svg.viewBox.baseVal, W = vb.width, H = vb.height;
     var CX = W / 2, CY = H / 2, RX = W * 0.37, RY = H * 0.31;
@@ -30,9 +30,8 @@
     load().then(function (data) {
       var assets = data.assets.slice(), current = 0, busy = false, raf = 0, started = false;
       var gLines = el('g', {}, svg), gRings = el('g', {}, svg), gNodes = el('g', {}, svg);
-      var nodeEl = {}, pos = {}, lineEl = {}, chips = [];
+      var nodeEl = {}, pos = {}, lineEl = {};
 
-      function pct(x) { return (x < 0 ? '−' : '+') + Math.abs(x * 100).toFixed(1) + '%'; }
       function top3(e) {
         return Object.keys(e.spillover).filter(function (a) { return a !== e.source; })
           .sort(function (x, y) { return e.spillover[y] - e.spillover[x]; }).slice(0, 3);
@@ -40,20 +39,6 @@
       function names(list) { return list.map(function (a) { return NAMES[a] || a; }).join(', '); }
       function size(e, a) { var m = Math.max.apply(null, top3(e).map(function (k) { return e.spillover[k]; })); return e.spillover[a] / m; }
 
-      function fillRank(e, show) {
-        if (!rank) return;
-        rank.textContent = '';
-        if (!show) return; // nothing to rank until it has run
-        top3(e).forEach(function (a, i) {
-          var li = document.createElement('li');
-          var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = NAMES[a] || a;
-          var bar = document.createElement('span'); bar.className = 'meter';
-          var fill = document.createElement('i'); fill.style.width = show ? Math.round(size(e, a) * 100) + '%' : '0%';
-          var pc = document.createElement('span'); pc.className = 'pct'; pc.textContent = Math.round(size(e, a) * 100) + '%';
-          bar.appendChild(fill); li.appendChild(nm); li.appendChild(bar); li.appendChild(pc); rank.appendChild(li);
-        });
-        rank.dataset.shown = show ? '1' : '';
-      }
       function select(i) {
         cancelAnimationFrame(raf); busy = false; current = i;
         var e = data.events[i];
@@ -76,9 +61,7 @@
         top3(e).forEach(function (a) {
           lineEl[a] = el('line', { x1: pos[e.source].x, y1: pos[e.source].y, x2: pos[a].x, y2: pos[a].y, 'class': 'cl' }, gLines);
         });
-        chips.forEach(function (c, k) { c.setAttribute('aria-pressed', String(k === i)); });
-        note.textContent = e.name + ' (' + e.date + '): a shock of ' + pct(e.shock) + ' hits ' + (NAMES[e.source] || e.source) + '.';
-        fillRank(e, false);
+        note.textContent = 'Example: the ' + e.name + ' hits ' + (NAMES[e.source] || e.source) + '.';
       }
       function finish(e) {
         var t3 = top3(e);
@@ -87,12 +70,12 @@
           lineEl[a].classList.add('lit'); lineEl[a].style.strokeDasharray = ''; lineEl[a].style.strokeDashoffset = '';
         });
         nodeEl[e.source].classList.add('on');
-        note.textContent = e.name + ': the model says the biggest knock-on effects land on ' + names(t3) + '.';
-        fillRank(e, true);
+        note.textContent = 'The model says ' + names(t3) + ' feel it most.';
         busy = false;
       }
       function run() {
         if (busy) return;
+        if (replay) replay.textContent = 'Replay';
         select(current);
         var e = data.events[current];
         if (reduce) { finish(e); return; }
@@ -122,14 +105,9 @@
         })(t0);
       }
 
-      if (chipsBox) {
-        data.events.forEach(function (e, i) {
-          var b = document.createElement('button');
-          b.type = 'button'; b.textContent = e.name; b.setAttribute('aria-pressed', 'false');
-          b.addEventListener('click', function () { current = i; started = true; busy = false; run(); }); // choosing a shock always plays it, even mid-animation // choosing a shock plays it
-          chipsBox.appendChild(b); chips.push(b);
-        });
-        chipsBox.hidden = false;
+      if (replay) {
+        replay.hidden = false;
+        replay.addEventListener('click', function () { started = true; busy = false; run(); });
       }
       select(0);
 

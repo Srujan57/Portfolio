@@ -83,8 +83,7 @@
   var cs = document.getElementById('work-cascade');
   if (cs && window.mountCascade) {
     window.mountCascade({
-      svg: cs, note: document.getElementById('cascade-note'), chips: document.getElementById('cascade-chips'),
-      rank: document.getElementById('cascade-rank'), auto: true
+      svg: cs, note: document.getElementById('cascade-note'), replay: document.getElementById('cascade-replay'), auto: true
     });
   }
 })();

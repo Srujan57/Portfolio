@@ -89,50 +89,26 @@
           </div>
         </article>
 
-        <!-- CASCADE: the ripple is drawn from the saved results in data/cascade.json -->
-        <article class="work work--cascade" id="work-cascade-card">
-          <div class="cx-head">
-            <h3>CASCADE</h3>
-            <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
-            <p class="lead">When one financial market gets hit by a shock, which others feel it? CASCADE is a graph neural network (a model that learns from how things are connected) that forecasts returns and how shocks spread between 10 assets from 2015 to 2024: stocks, bonds, gold, oil, the dollar, Bitcoin and Ether. I led a team of 2, and we tested it against 3 simpler baselines.</p>
-          </div>
-          <div class="cx-controls">
-            <p class="howto"><span>1</span> Pick a past market shock. The white circle is the market that gets hit. The gold circles are the three that CASCADE says feel it most.</p>
-            <div class="chips" id="cascade-chips" role="group" aria-label="Choose a past market shock" hidden></div>
-          </div>
-          <div class="cx-art">
-            <svg class="diagram" id="work-cascade" viewBox="0 0 320 236" role="img" aria-label="A market shock hits one asset in the middle. The three assets the model says feel it most light up, and a bigger circle means a bigger knock-on effect.">
+        <!-- CASCADE: the example is drawn from the saved results in data/cascade.json -->
+        <article class="work" id="work-cascade-card">
+          <div class="work-art">
+            <svg class="diagram" id="work-cascade" viewBox="0 0 320 236" role="img" aria-label="Diagram: one market, in the middle, gets hit by a crash. The three markets the model says feel it most light up and connect to it.">
             </svg>
             <ul class="legend" aria-hidden="true">
-              <li><i class="lg lg-src"></i>Where the shock hits</li>
-              <li><i class="lg lg-hit"></i>Feel it most (bigger = stronger)</li>
-              <li><i class="lg lg-dim"></i>Barely affected</li>
+              <li><i class="lg lg-src"></i>Hit first</li>
+              <li><i class="lg lg-hit"></i>Feels it most</li>
             </ul>
-          </div>
-          <div class="cx-result">
-            <p class="howto"><span>2</span> What the model says. The strongest knock-on effect is 100%, and the others are shown as a share of it.</p>
-            <ol class="rank" id="cascade-rank" aria-live="polite"></ol>
-            <p class="note" id="cascade-note" aria-live="polite"></p>
-          </div>
-          <div class="cx-more">
-            <details>
-              <summary>Results against the baselines</summary>
-              <p class="note">The baselines: <strong>VAR</strong> (a standard statistical forecasting method), <strong>rolling correlation</strong> (how assets have moved together lately) and a <strong>static graph</strong> (the same network with fixed connections). Lower error is better.</p>
-              <ul class="honest">
-                <li><strong>1 step ahead:</strong> lowest error of all, but the gap was not statistically significant.</li>
-                <li><strong>5 steps ahead:</strong> clearly better than rolling correlation and the static graph. Not better than VAR.</li>
-                <li><strong>10 steps ahead:</strong> VAR and the static graph were slightly ahead (not statistically significant). It still beat rolling correlation.</li>
-                <li><strong>Up or down?</strong> It called the direction of the next move right 48–49% of the time, no better than a coin flip.</li>
-              </ul>
-              <p class="note">The bars come from the model's saved output. They compare markets within one shock, not across shocks, and cover all snapshots, not only held-out data.</p>
-            </details>
-            <details>
-              <summary>What I fixed along the way</summary>
-              <ul><li>I audited my own pipeline for data-integrity problems. One baseline had never actually been trained, and some robustness numbers came from a formula instead of real runs. I fixed the baseline and replaced those numbers with real retraining. The dashboard now warns you when its results are out of date.</li></ul>
-            </details>
             <div class="btn-row">
+              <button class="btn btn--small" id="cascade-replay" type="button" hidden>Play example</button>
               <a class="btn btn--small" href="https://github.com/Srujan57/CASCADE-Cross-Asset-Shock-Contagion-via-Adaptive-Dynamic-Edges" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
+            <p class="note" id="cascade-note" aria-live="polite"></p>
+          </div>
+          <div class="work-text">
+            <h3>CASCADE</h3>
+            <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
+            <p class="lead">When one market crashes, which others get hit next? CASCADE is a graph neural network, a model that learns from how things are connected. It studies 10 markets from 2015 to 2024: stocks, bonds, gold, oil, the dollar, Bitcoin and Ether.</p>
+            <p class="result"><strong>The honest result:</strong> it did not beat simpler methods across the board. On the shortest forecasts it made the smallest errors, but by too small a margin to count as a real win. Further out, a standard statistical method did as well or slightly better. It could not reliably call whether prices would rise or fall, and was right about half the time.</p>
           </div>
         </article>
 
