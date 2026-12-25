@@ -1,5 +1,5 @@
-/* About page: tap a locker object to open it in a dialog. Without JavaScript
-   the one-line description is simply visible under each object. */
+/* About page: tap a row in "Beyond the code" to see its illustration larger in a dialog.
+   The title and line are always visible in the list itself, so this is only a bonus. */
 (function () {
   'use strict';
   var list = document.getElementById('locker');
@@ -7,7 +7,6 @@
   if (!list || !dlg) return;
 
   list.classList.add('js');
-  document.getElementById('locker-hint').hidden = false;
   var art = document.getElementById('dlg-art');
   var title = document.getElementById('dlg-title');
   var line = document.getElementById('dlg-line');
@@ -19,7 +18,7 @@
     big.src = src.getAttribute('src'); big.alt = src.alt; big.width = 400; big.height = 400;
     art.appendChild(big);
     title.textContent = btn.querySelector('.obj-name').textContent;
-    line.textContent = btn.parentNode.querySelector('.obj-line').textContent;
+    line.textContent = btn.querySelector('.obj-line').textContent;
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }
   function close() {

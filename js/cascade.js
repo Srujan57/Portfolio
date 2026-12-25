@@ -76,7 +76,7 @@
           lineEl[a] = el('line', { x1: pos[e.source].x, y1: pos[e.source].y, x2: pos[a].x, y2: pos[a].y, 'class': 'cl' }, gLines);
         });
         chips.forEach(function (c, k) { c.setAttribute('aria-pressed', String(k === i)); });
-        note.textContent = e.name + ' (' + e.date + '): a shock of ' + pct(e.shock) + ' hits ' + (NAMES[e.source] || e.source) + '. Watch where it spreads.';
+        note.textContent = e.name + ' (' + e.date + '): a shock of ' + pct(e.shock) + ' hits ' + (NAMES[e.source] || e.source) + '.';
         fillRank(e, false);
       }
       function finish(e) {
@@ -86,7 +86,7 @@
           lineEl[a].classList.add('lit'); lineEl[a].style.strokeDasharray = ''; lineEl[a].style.strokeDashoffset = '';
         });
         nodeEl[e.source].classList.add('on');
-        note.textContent = e.name + ': the biggest ripples reach ' + names(t3) + '. Longer bars mean a bigger spillover. Pick another shock above to compare.';
+        note.textContent = e.name + ': the biggest ripples reach ' + names(t3) + '.';
         fillRank(e, true);
         busy = false;
       }
