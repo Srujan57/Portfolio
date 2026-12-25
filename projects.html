@@ -94,23 +94,23 @@
           <div class="cx-head">
             <h3>CASCADE</h3>
             <p class="facts">Temporal graph neural network · I led a team of 2 · Python, PyTorch, Streamlit</p>
-            <p class="lead">When one financial market gets hit by a shock, which others feel it? CASCADE is a graph neural network (a model that learns from how things are connected) that forecasts returns and how shocks spread across 10 assets from 2015 to 2024: stocks, bonds, gold, oil, the dollar, Bitcoin and Ether. I led a team of 2, and we tested it against 3 simpler baselines.</p>
+            <p class="lead">When one financial market gets hit by a shock, which others feel it? CASCADE is a graph neural network (a model that learns from how things are connected) that forecasts returns and how shocks spread between 10 assets from 2015 to 2024: stocks, bonds, gold, oil, the dollar, Bitcoin and Ether. I led a team of 2, and we tested it against 3 simpler baselines.</p>
           </div>
           <div class="cx-controls">
-            <p class="howto"><span>1</span> Pick a past market shock. The white circle is where it hits. The gold circles are where CASCADE says it spreads.</p>
+            <p class="howto"><span>1</span> Pick a past market shock. The white circle is the market that gets hit. The gold circles are the three that CASCADE says feel it most.</p>
             <div class="chips" id="cascade-chips" role="group" aria-label="Choose a past market shock" hidden></div>
           </div>
           <div class="cx-art">
-            <svg class="diagram" id="work-cascade" viewBox="0 0 320 236" role="img" aria-label="A market shock hits one asset in the middle. The three assets the model says feel it most light up, and a bigger circle means a bigger spillover.">
+            <svg class="diagram" id="work-cascade" viewBox="0 0 320 236" role="img" aria-label="A market shock hits one asset in the middle. The three assets the model says feel it most light up, and a bigger circle means a bigger knock-on effect.">
             </svg>
             <ul class="legend" aria-hidden="true">
               <li><i class="lg lg-src"></i>Where the shock hits</li>
-              <li><i class="lg lg-hit"></i>Biggest ripple effects</li>
+              <li><i class="lg lg-hit"></i>Feel it most (bigger = stronger)</li>
               <li><i class="lg lg-dim"></i>Barely affected</li>
             </ul>
           </div>
           <div class="cx-result">
-            <p class="howto"><span>2</span> What the model says. Longer bars mean a bigger spillover.</p>
+            <p class="howto"><span>2</span> What the model says. The strongest knock-on effect is 100%, and the others are shown as a share of it.</p>
             <ol class="rank" id="cascade-rank" aria-live="polite"></ol>
             <p class="note" id="cascade-note" aria-live="polite"></p>
           </div>
@@ -124,7 +124,7 @@
                 <li><strong>10 steps ahead:</strong> VAR and the static graph were slightly ahead (not statistically significant). It still beat rolling correlation.</li>
                 <li><strong>Up or down?</strong> It called the direction of the next move right 48–49% of the time, no better than a coin flip.</li>
               </ul>
-              <p class="note">The ripple bars are the model's saved spillover output, relative within one shock. They cover all snapshots, not only held-out data.</p>
+              <p class="note">The bars come from the model's saved output. They compare markets within one shock, not across shocks, and cover all snapshots, not only held-out data.</p>
             </details>
             <details>
               <summary>What I fixed along the way</summary>

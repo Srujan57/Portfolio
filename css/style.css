@@ -206,8 +206,14 @@ section { padding-block: 3.2rem; }
 .work details { border-top: 1px solid var(--line); padding: 0.1rem 0; }
 .work summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; gap: 0.6rem; font: 600 0.95rem var(--sans); color: var(--accent); list-style: none; }
 .work summary::-webkit-details-marker { display: none; }
-.work summary::before { content: '+'; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border: 1px solid currentColor; border-radius: 50%; font: 1rem/1 var(--sans); }
-.work details[open] summary::before { content: '–'; }
+.work summary::before {
+  content: ''; flex: none; box-sizing: border-box; width: 1.3rem; height: 1.3rem; border: 1px solid currentColor; border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) center / 0.6rem 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 0.6rem no-repeat;
+  transition: background-size 0.2s;
+}
+.work details[open] summary::before { background-size: 0.6rem 1.5px, 0 0; }
 .work details ul { margin: 0 0 0.8rem; padding-left: 1.1rem; color: var(--muted); }
 .work details li { margin-bottom: 0.35rem; }
 .work details strong { color: var(--text); }
@@ -240,8 +246,8 @@ section { padding-block: 3.2rem; }
 }
 .chips button:hover { color: var(--text); border-color: var(--accent); }
 .chips button[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: transparent; }
-.howto { display: flex; gap: 0.7rem; align-items: baseline; margin: 0 0 0.8rem; font-size: 0.95rem; color: var(--muted); }
-.howto span { flex: none; display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 0.78rem var(--mono); }
+.howto { display: flex; gap: 0.7rem; align-items: flex-start; line-height: 1.5; margin: 0 0 0.8rem; font-size: 0.95rem; color: var(--muted); }
+.howto span { flex: none; display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 0.78rem/1 var(--mono); }
 .work-art .chips { margin-bottom: 0.9rem; }
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.8rem 0 1.1rem; padding: 0; font-size: 0.82rem; color: var(--muted); }
 .legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
@@ -249,8 +255,9 @@ section { padding-block: 3.2rem; }
 .lg-src { background: var(--text); border-color: var(--text); }
 .lg-hit { background: var(--accent); border-color: var(--accent); }
 .rank { list-style: none; counter-reset: r; margin: 0 0 0.4rem; padding: 0; min-height: 6.6rem; }
-.rank li { counter-increment: r; display: grid; grid-template-columns: 1.4rem 8rem 1fr; align-items: center; gap: 0.5rem; padding: 0.35rem 0; font-size: 0.95rem; }
+.rank li { counter-increment: r; display: grid; grid-template-columns: 1.4rem 8rem 1fr 2.8rem; align-items: center; gap: 0.5rem; padding: 0.35rem 0; font-size: 0.95rem; }
 .rank li::before { content: counter(r); font: 600 0.8rem var(--mono); color: var(--accent); }
+.rank .pct { font: 500 0.8rem var(--mono); color: var(--muted); text-align: right; }
 .rank .meter { height: 8px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
 .rank .meter i { display: block; height: 100%; border-radius: 8px; background: var(--accent); transition: width 0.7s ease; }
 .diagram text { fill: var(--muted); font: 500 11px var(--sans); text-anchor: middle; }
@@ -305,7 +312,7 @@ section { padding-block: 3.2rem; }
 @media (min-width: 760px) { .clubs { grid-template-columns: repeat(2, 1fr); gap: 1.1rem; } }
 .clubs li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; transition: border-color 0.2s; }
 .clubs li:hover { border-color: var(--line-2); }
-.mono-badge { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font: 600 0.9rem var(--mono); letter-spacing: 0.04em; }
+.mono-badge { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font: 600 0.9rem/1 var(--mono); letter-spacing: 0.04em; text-indent: 0.04em; }
 .clubs div { display: grid; gap: 0.2rem; min-width: 0; }
 .clubs strong { font: 600 1.15rem var(--serif); }
 .club-role { font: 500 0.74rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }

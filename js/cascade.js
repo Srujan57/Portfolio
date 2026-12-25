@@ -49,7 +49,8 @@
           var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = NAMES[a] || a;
           var bar = document.createElement('span'); bar.className = 'meter';
           var fill = document.createElement('i'); fill.style.width = show ? Math.round(size(e, a) * 100) + '%' : '0%';
-          bar.appendChild(fill); li.appendChild(nm); li.appendChild(bar); rank.appendChild(li);
+          var pc = document.createElement('span'); pc.className = 'pct'; pc.textContent = Math.round(size(e, a) * 100) + '%';
+          bar.appendChild(fill); li.appendChild(nm); li.appendChild(bar); li.appendChild(pc); rank.appendChild(li);
         });
         rank.dataset.shown = show ? '1' : '';
       }
@@ -86,7 +87,7 @@
           lineEl[a].classList.add('lit'); lineEl[a].style.strokeDasharray = ''; lineEl[a].style.strokeDashoffset = '';
         });
         nodeEl[e.source].classList.add('on');
-        note.textContent = e.name + ': the biggest ripples reach ' + names(t3) + '.';
+        note.textContent = e.name + ': the model says the biggest knock-on effects land on ' + names(t3) + '.';
         fillRank(e, true);
         busy = false;
       }
